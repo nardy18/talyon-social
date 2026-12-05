@@ -1,0 +1,162 @@
+<carosello sfondo="grafite" serie="Verso la gara">
+<style>
+  /* Stili solo per questo carosello */
+  .conto { display: flex; flex-direction: column; gap: 22px; width: 100%; }
+  .conto .tacche { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+  .conto .tacche span { height: 120px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font-size: 26px; font-weight: 600; color: rgba(255,255,255,.6); }
+  .conto .tacche span.v { background: rgba(255,255,255,.10); }
+  .conto .tacche span.i { background: rgba(255,255,255,.16); height: 120px; }
+  .conto .tacche span.p { background: rgba(255,255,255,.24); color: #FFFFFF; }
+  .conto .tacche span.s { background: rgba(217,142,74,.16); border: 2px solid #D98E4A; color: #FFFFFF; }
+  .conto .righello { display: flex; justify-content: space-between; font-size: 24px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+  .blocchi { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+  .blocchi .blocco { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 28px; padding: 16px 32px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .blocchi .blocco .sett { font-size: 26px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .blocchi .blocco .cosa { display: flex; flex-direction: column; gap: 4px; }
+  .blocchi .blocco .cosa strong { font-size: 40px; font-weight: 700; font-stretch: 85%; line-height: 1.1; }
+  .blocchi .blocco .cosa small { font-size: 28px; font-weight: 500; color: rgba(255,255,255,.66); }
+  .blocchi .blocco.scarico { border-color: rgba(217,142,74,.8); background: rgba(255,255,255,.09); }
+
+  .volume .riga { font-size: 32px; }
+  .volume .valore { color: #FFFFFF; font-weight: 600; }
+  .volume .rpe { font-size: 24px; font-weight: 500; color: rgba(255,255,255,.6); }
+
+  .grafico { width: 100%; }
+  .grafico text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .prove { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+  .prove .card { flex-direction: row; align-items: center; gap: 30px; padding: 16px 30px; }
+  .prove .card .nome { font-size: 34px; }
+  .prove .card .dettaglio { font-size: 26px; }
+  .prove .card .quando { width: 150px; flex-shrink: 0; font-size: 26px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .prove .card .colonna { gap: 4px; }
+  .prove .card.pedana { background: rgba(255,255,255,.03); border-style: dashed; box-shadow: none; }
+
+  .builder .riga { font-size: 30px; padding: 16px 0; }
+  .builder .chip { font-size: 22px; padding: 6px 18px; }
+  .builder .intestazione small { font-stretch: 100%; }
+  .builder .nota { margin-top: 20px; font-size: 27px; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <div class="conto">
+    <div class="tacche">
+      <span class="v">12</span><span class="v">11</span><span class="v">10</span><span class="v">9</span>
+      <span class="i">8</span><span class="i">7</span><span class="i">6</span><span class="i">5</span>
+      <span class="p">4</span><span class="p">3</span><span class="p">2</span><span class="s">1</span>
+    </div>
+    <div class="righello"><span>Settimane alla gara</span><span>Poi la gara</span></div>
+  </div>
+  <p class="etichetta">Streetlifting</p>
+  <h1>12 settimane prima della gara.</h1>
+  <p class="sottotitolo">Volume, intensità, picco e scarico: come dividere la preparazione.</p>
+</section>
+
+<!-- 02 · I blocchi -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Il piano</p>
+  <h1>Parti dalla gara e torna indietro.</h1>
+  <div class="visual">
+    <div class="blocchi">
+      <div class="blocco"><span class="sett">Sett. 12–9</span><div class="cosa"><strong>Volume</strong><small>tanto lavoro, lontano dal massimale</small></div></div>
+      <div class="blocco"><span class="sett">Sett. 8–5</span><div class="cosa"><strong>Intensità</strong><small>carichi più alti, meno ripetizioni</small></div></div>
+      <div class="blocco"><span class="sett">Sett. 4–2</span><div class="cosa"><strong>Picco</strong><small>singole sui carichi di gara</small></div></div>
+      <div class="blocco scarico"><span class="sett">Sett. 1</span><div class="cosa"><strong>Scarico</strong><small>meno lavoro, più recupero</small></div></div>
+    </div>
+  </div>
+  <p class="testo">Un esempio, da adattare al tuo atleta. <b>Ogni blocco ha un compito solo e prepara quello dopo.</b></p>
+</section>
+
+<!-- 03 · Volume -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Settimane 12–9</p>
+  <h1>Prima costruisci il lavoro.</h1>
+  <div class="visual">
+    <div class="pannello volume">
+      <div class="intestazione"><span>Luca · Blocco volume</span><small>Esempio</small></div>
+      <div class="riga"><span>Trazione zavorrata</span><div class="colonna" style="gap:2px;align-items:flex-end"><span class="valore">5 × 5 · +35 kg</span><span class="rpe">RPE 7</span></div></div>
+      <div class="riga"><span>Dip zavorrato</span><div class="colonna" style="gap:2px;align-items:flex-end"><span class="valore">5 × 5 · +55 kg</span><span class="rpe">RPE 7</span></div></div>
+      <div class="riga"><span>Squat</span><div class="colonna" style="gap:2px;align-items:flex-end"><span class="valore">5 × 5 · 135 kg</span><span class="rpe">RPE 7</span></div></div>
+    </div>
+  </div>
+  <p class="testo">Più serie, ripetizioni medie, fatica moderata. <b>L’atleta accumula lavoro pulito, lontano dal massimale.</b></p>
+</section>
+
+<!-- 04 · Intensità -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Settimane 8–5</p>
+  <h1>Poi sale il carico, scende il volume.</h1>
+  <div class="visual">
+    <svg class="grafico" viewBox="0 0 888 430" aria-hidden="true">
+      <line x1="0" y1="350" x2="888" y2="350" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <rect x="40" y="110" width="150" height="240" rx="14" fill="rgba(255,255,255,.18)"/>
+      <rect x="255" y="160" width="150" height="190" rx="14" fill="rgba(255,255,255,.14)"/>
+      <rect x="470" y="225" width="150" height="125" rx="14" fill="rgba(255,255,255,.11)"/>
+      <rect x="685" y="285" width="150" height="65" rx="14" fill="rgba(255,255,255,.08)"/>
+      <polyline points="115,250 330,175 545,105 760,150" fill="none" stroke="#D98E4A" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="115" cy="250" r="9" fill="#D98E4A"/>
+      <circle cx="330" cy="175" r="9" fill="#D98E4A"/>
+      <circle cx="545" cy="105" r="9" fill="#D98E4A"/>
+      <circle cx="760" cy="150" r="9" fill="#D98E4A"/>
+      <text x="115" y="395" text-anchor="middle" font-size="26" fill-opacity=".7">Volume</text>
+      <text x="330" y="395" text-anchor="middle" font-size="26" fill-opacity=".7">Intensità</text>
+      <text x="545" y="395" text-anchor="middle" font-size="26" fill-opacity=".7">Picco</text>
+      <text x="760" y="395" text-anchor="middle" font-size="26" fill-opacity=".7">Scarico</text>
+      <rect x="40" y="22" width="28" height="20" rx="5" fill="rgba(255,255,255,.18)"/>
+      <text x="82" y="40" font-size="24" fill-opacity=".8">serie a settimana</text>
+      <line x1="370" y1="32" x2="410" y2="32" stroke="#D98E4A" stroke-width="3"/>
+      <text x="424" y="40" font-size="24" fill-opacity=".8">carico della top</text>
+    </svg>
+  </div>
+  <p class="testo">Top single ad RPE 8, poi back-off. <b>L’atleta si abitua a carichi vicini a quelli di gara.</b></p>
+</section>
+
+<!-- 05 · Picco -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Settimane 4–2</p>
+  <h1>Il picco: si provano i carichi di gara.</h1>
+  <div class="visual">
+    <div class="prove">
+      <div class="card"><span class="quando">Sett. 4</span><div class="colonna"><span class="nome">Opener per 2</span><span class="dettaglio">deve sembrare facile</span></div></div>
+      <div class="card"><span class="quando">Sett. 3</span><div class="colonna"><span class="nome">Singola sulla seconda</span><span class="dettaglio">il carico del totale</span></div></div>
+      <div class="card"><span class="quando">Sett. 2</span><div class="colonna"><span class="nome">Opener, poco volume</span><span class="dettaglio">l’ultima prova pesante</span></div></div>
+      <div class="card pedana"><span class="quando">Gara</span><div class="colonna"><span class="nome">La terza</span><span class="dettaglio">si tiene per la pedana</span></div></div>
+    </div>
+  </div>
+  <p class="testo">Poche serie, pesanti e pulite. <b>La terza prova non si cerca in allenamento.</b></p>
+</section>
+
+<!-- 06 · Scarico -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Settimana 1</p>
+  <h1>L’ultima settimana si toglie, non si aggiunge.</h1>
+  <div class="linea"></div>
+  <p class="testo">Meno serie, qualche singola leggera, tanto recupero. <b>La forza c’è già: lo scarico la lascia uscire il giorno della gara.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Dodici settimane, un blocco alla volta.</h1>
+  <div class="visual">
+    <div class="pannello builder">
+      <div class="intestazione"><span>Luca · Verso la gara</span><small>Builder</small></div>
+      <div class="riga"><span>Sett. 12–9 · Volume</span><span class="chip">duplica settimana</span></div>
+      <div class="riga"><span>Sett. 8–5 · Intensità</span><span class="valore">top + back-off</span></div>
+      <div class="riga"><span>Sett. 4–2 · Picco</span><span class="valore">singole · RPE</span></div>
+      <div class="riga"><span>Sett. 1 · Scarico</span><span class="valore">poche serie</span></div>
+      <div class="nota">Atleti da seguire: Luca fatica più del previsto</div>
+    </div>
+  </div>
+  <p class="testo">Scrivi il blocco dal computer e duplica la settimana. <b>Chi fatica più del previsto è tra gli Atleti da seguire.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>La gara si prepara dodici settimane prima.</h1>
+  <p class="testo">Volume, intensità, picco, scarico: un compito per blocco.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+</carosello>
