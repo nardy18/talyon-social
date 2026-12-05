@@ -1,0 +1,11 @@
+Talyon · reel «una card che si trasforma», versione 2 (5 dicembre 2026)
+
+composition.html  l'animazione: una pagina HTML calcolata fotogramma per fotogramma (window.render(t)), 1080×1920, 30 s.
+music.py          la musica originale (120 BPM, 30 s, loop): python3 music.py out/musica.wav
+render.py         il render di un pezzo: python3 render.py 0 900 out/part1.mp4 (Chrome + ffmpeg, 60 fps)
+preview.py        fotogrammi di prova: python3 preview.py 21.6,28.0 out/prova.jpg 2 0.4
+crop.py           ritagli a misura piena: python3 crop.py 20.6,21.1 90,600,560,800 out/ritaglio.jpg
+fonts/            Manrope e Barlow Condensed (pacchetti @fontsource, come nell'app)
+
+Unione: ffmpeg concat delle due parti (0-900 e 900-1800), poi l'audio con -c:v copy
+(vedi claude/video-card-che-si-trasforma.md nel progetto Talyon).

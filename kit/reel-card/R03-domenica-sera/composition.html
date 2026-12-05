@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Talyon · R03 «Domenica sera, venti schede» · card che si trasforma</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  --bg: #eef0e9; --card: #ffffff; --well: #eef0e9; --surface2: #e4e8dd; --border: #d3d9c9; --border-strong: #8e9a80;
+  --text: #1b2115; --muted: #545e49; --brand: #41502f; --copper: #bd7b40;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: 'Manrope', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.abs { position: absolute; }
+#box { position: absolute; z-index: 1; }
+#thread { position: absolute; z-index: 2; border-radius: 6px; overflow: hidden; }
+#thread .track { position: absolute; inset: 0; background: rgba(255,255,255,0.16); }
+#thread .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.scene { position: absolute; z-index: 3; left: 0; top: 0; }
+.scene > * { position: absolute; }
+.logo { position: absolute; z-index: 4; overflow: visible; }
+#cursor { position: absolute; z-index: 20; left: 0; top: 0; width: 46px; height: 64px; transform-origin: 4px 4px; }
+
+/* testi */
+.lbl { font-size: 28px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 78px; line-height: 1; letter-spacing: 0.005em; white-space: nowrap; }
+.rowlbl { font-size: 32px; font-weight: 700; white-space: nowrap; }
+.rowsub { font-size: 28px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.pilltext { color: #fff; font-size: 34px; font-weight: 650; white-space: nowrap; letter-spacing: 0.005em; }
+.num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; line-height: 1; white-space: nowrap; }
+
+/* pulsanti */
+.btn { height: 88px; padding: 0 40px; border-radius: 44px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 31px; font-weight: 700; white-space: nowrap; background: var(--brand); color: #fff;
+  box-shadow: 0 14px 26px -14px rgba(65,80,47,0.75); }
+.sep { height: 2px; background: var(--surface2); }
+.okc { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.checkcircle { width: 48px; height: 48px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; }
+
+/* griglia del builder */
+.colh { font-size: 26px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.cell { position: absolute; top: 19px; font-size: 31px; font-weight: 700; white-space: pre; color: var(--text); }
+#hl2 { border: 3px solid #41502f; border-radius: 14px; background: rgba(65,80,47,0.07); }
+.dayh { font-size: 26px; font-weight: 800; color: #41502f; letter-spacing: 0.01em; white-space: nowrap; }
+.grow { left: 48px; width: 804px; height: 50px; border-bottom: 2px solid var(--surface2); }
+.grow.last { border-bottom: none; }
+.cell2 { position: absolute; top: 6px; font-size: 28px; font-weight: 700; white-space: pre; color: var(--text); }
+#hlRow { left: 34px; width: 832px; height: 44px; border-radius: 12px; border: 2px solid rgba(65,80,47,0.35); background: rgba(65,80,47,0.06); }
+.wk { width: 56px; height: 56px; border-radius: 28px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 27px; font-weight: 800; border: 2px solid var(--border); background: var(--well); color: var(--text); }
+.wk.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* finestra Assegna */
+.field { position: absolute; left: 252px; top: 0; width: 552px; height: 76px; border-radius: 22px; background: var(--well);
+  border: 2px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 20px 0 22px; font-size: 30px; font-weight: 700; white-space: nowrap; }
+
+/* atleti */
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; color: var(--text); }
+.av { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;
+  color: var(--text); background: var(--surface2); border: 4px solid #fff; flex: none; }
+.mini { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
+  color: var(--text); background: var(--surface2); border: 3px solid #fff; margin-left: -12px; flex: none; }
+
+/* chiusura: sito e pulsante */
+#site { position: absolute; z-index: 4; left: 0; top: 0; width: 1080px; text-align: center; font-size: 46px; font-weight: 800;
+  letter-spacing: 0.01em; color: var(--text); white-space: nowrap; }
+#cta { position: absolute; z-index: 4; left: 0; top: 0; height: 100px; padding: 0 52px 0 42px; border-radius: 50px; display: flex; align-items: center;
+  gap: 16px; background: var(--brand); color: #fff; font-size: 38px; font-weight: 800; white-space: nowrap; overflow: hidden;
+  box-shadow: 0 18px 32px -16px rgba(65,80,47,0.8); }
+#ctaShine { position: absolute; left: 0; top: -24px; bottom: -24px; width: 96px; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.34), rgba(255,255,255,0)); }
+#ctaRing { position: absolute; z-index: 3; left: 0; top: 0; border: 4px solid rgba(65,80,47,0.5); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Logo: simbolo e scritta del lockup verticale per fondo chiaro -->
+  <svg id="mark" class="logo" viewBox="16 14.92 88 89.59" aria-hidden="true">
+    <defs>
+      <linearGradient id="cuBar" gradientUnits="userSpaceOnUse" x1="0" y1="22.6" x2="0" y2="28.6"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="cuRim" gradientUnits="userSpaceOnUse" x1="51.5" y1="85.5" x2="68.5" y2="102.5"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="cuFace" gradientUnits="userSpaceOnUse" x1="53" y1="87" x2="67" y2="101"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M26.98 22.6L20 22.6A3 3 0 0 0 20 28.6L28.62 28.6ZM40.19 22.6L79.81 22.6L78.68 28.6L41.32 28.6ZM93.02 22.6L100 22.6A3 3 0 0 1 100 28.6L91.38 28.6Z" fill="url(#cuBar)"/>
+    <path d="M50.5 94.01a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM57.7 94.01a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z" fill="url(#cuRim)" fill-rule="evenodd"/>
+    <path d="M52.4 94.01a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0ZM56.6 94.01a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="url(#cuFace)" fill-rule="evenodd"/>
+    <path d="M60 55.55L42.55 43.13L38.13 19.8A5 5 0 0 0 28.39 22.05L35.03 46.36A4 4 0 0 0 36.63 48.73L51.76 59.16L54.66 84.4A11 11 0 0 1 65.34 84.4L68.24 59.16L83.37 48.73A4 4 0 0 0 84.97 46.36L91.61 22.05A5 5 0 0 0 81.87 19.8L77.45 43.13Z" fill="#242B1D"/>
+  </svg>
+  <svg id="word" class="logo" viewBox="-2 -12 225.2 67" aria-hidden="true">
+    <defs>
+      <linearGradient id="wmBar" gradientUnits="userSpaceOnUse" x1="0" y1="-5.2" x2="0" y2="0"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="wmRim" gradientUnits="userSpaceOnUse" x1="110.8" y1="40.9" x2="122.2" y2="52.3"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="wmFace" gradientUnits="userSpaceOnUse" x1="112" y1="42.1" x2="121" y2="51.1"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M95.16 -5.2L93.09 -5.2A2.6 2.6 0 0 0 93.09 0L96.52 0ZM106.15 -5.2L126.83 -5.2L125.79 0L107.19 0ZM137.82 -5.2L139.89 -5.2A2.6 2.6 0 0 1 139.89 0L136.46 0Z" fill="url(#wmBar)"/>
+    <path d="M110.09 46.6a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM114.89 46.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z" fill="url(#wmRim)" fill-rule="evenodd"/>
+    <path d="M111.39 46.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0ZM114.09 46.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#wmFace)" fill-rule="evenodd"/>
+    <path d="M0 0L36 0L36 6.4L21.6 6.4L21.6 40L14.4 40L14.4 6.4L0 6.4ZM31.85 40L48.15 0L55.55 0L71.85 40L64.29 40L60.87 31.6L42.83 31.6L39.41 40ZM51.85 9.47L58.34 25.4L45.36 25.4ZM76.1 0L83.3 0L83.3 33.6L103.1 33.6L103.1 40L76.1 40ZM187.19 0L195.52 0L213.99 28.78L213.99 0L221.19 0L221.19 40L212.86 40L194.39 11.22L194.39 40L187.19 40ZM138.54 20a20.6 20.6 0 1 0 41.2 0a20.6 20.6 0 1 0 -41.2 0ZM145.94 20a13.2 13.2 0 1 0 26.4 0a13.2 13.2 0 1 0 -26.4 0Z" fill="#242B1D" fill-rule="evenodd"/>
+    <path d="M116.49 17.6L108.16 11L104.44 -7.65A4.2 4.2 0 0 0 96.25 -5.76L101.38 13.81A3.6 3.6 0 0 0 102.68 15.84L111.99 23.01L112.79 39.97A7.6 7.6 0 0 1 120.19 39.97L120.99 23.01L130.3 15.84A3.6 3.6 0 0 0 131.6 13.81L136.73 -5.76A4.2 4.2 0 0 0 128.54 -7.65L124.82 11Z" fill="#242B1D"/>
+  </svg>
+
+  <!-- chiusura: sito e pulsante -->
+  <div id="site">talyon.it</div>
+  <div id="ctaRing"></div>
+  <div id="cta">
+    <svg width="40" height="40" viewBox="0 0 26 24" aria-hidden="true">
+      <circle cx="10" cy="7.6" r="4.3" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M2.4 21.2c0-4.3 3.4-6.9 7.6-6.9s7.6 2.6 7.6 6.9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M21.2 6.4v7.2M17.6 10h7.2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>Seguici<div id="ctaShine"></div>
+  </div>
+
+  <div id="box"></div>
+  <div id="thread"><div class="track"></div><div class="fill"></div></div>
+
+  <!-- S1 · pillola: il gancio -->
+  <div class="scene" id="s1" style="width:820px;height:132px">
+    <div class="in" id="hookA" style="left:0;top:0;width:820px;height:132px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#fff"/></svg>
+      <span class="pilltext">Domenica, 21:30</span>
+    </div>
+    <div id="hookB" style="left:0;top:0;width:820px;height:132px;display:flex;align-items:center;justify-content:center;gap:16px">
+      <span id="hook20" style="height:66px;min-width:88px;padding:0 18px;border-radius:33px;background:#fff;color:#41502f;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:1;display:flex;align-items:center;justify-content:center">20</span>
+      <span class="pilltext">schede da scrivere</span>
+    </div>
+  </div>
+
+  <!-- S2 · la settimana nella griglia del builder: tre giorni, poi «Duplica settimana» -->
+  <div class="scene" id="s2" style="width:900px;height:1000px">
+    <div class="in lbl" style="left:48px;top:40px">Modello · Settimana 1</div>
+    <div class="in title" style="left:46px;top:74px;font-size:70px">Forza</div>
+    <div class="in" style="left:0;top:172px;width:900px;height:30px">
+      <span class="abs colh" style="left:48px">Esercizio</span><span class="abs colh" style="left:330px">Serie</span><span class="abs colh" style="left:430px">Rep</span><span class="abs colh" style="left:530px">RPE / RIR</span><span class="abs colh" style="left:690px">Carico</span>
+    </div>
+    <div id="hl2"></div>
+    <div id="hlRow"></div>
+    <div class="in dayh" style="left:48px;top:212px">Giorno 1</div>
+    <div class="dayh" id="d2h" style="left:48px;top:414px">Giorno 2</div>
+    <div class="dayh" id="d3h" style="left:48px;top:666px">Giorno 3</div>
+    <div class="grow in" id="gr0" style="top:248px"><span class="cell2" id="c0" style="left:0px"></span><span class="cell2" id="c1" style="left:282px"></span><span class="cell2" id="c2" style="left:382px"></span><span class="cell2" id="c3" style="left:482px"></span><span class="cell2" id="c4" style="left:642px"></span></div>
+    <div class="grow in" id="gr1" style="top:298px"><span class="cell2" id="c5" style="left:0px"></span><span class="cell2" id="c6" style="left:282px"></span><span class="cell2" id="c7" style="left:382px"></span><span class="cell2" id="c8" style="left:482px"></span><span class="cell2" id="c9" style="left:642px"></span></div>
+    <div class="grow last in" id="gr2" style="top:348px"><span class="cell2" id="c10" style="left:0px"></span><span class="cell2" id="c11" style="left:282px"></span><span class="cell2" id="c12" style="left:382px"></span><span class="cell2" id="c13" style="left:482px"></span><span class="cell2" id="c14" style="left:642px"></span></div>
+    <div class="grow" id="gr3" style="top:450px"><span class="cell2" id="c15" style="left:0px"></span><span class="cell2" id="c16" style="left:282px"></span><span class="cell2" id="c17" style="left:382px"></span><span class="cell2" id="c18" style="left:482px"></span><span class="cell2" id="c19" style="left:642px"></span></div>
+    <div class="grow" id="gr4" style="top:500px"><span class="cell2" id="c20" style="left:0px"></span><span class="cell2" id="c21" style="left:282px"></span><span class="cell2" id="c22" style="left:382px"></span><span class="cell2" id="c23" style="left:482px"></span><span class="cell2" id="c24" style="left:642px"></span></div>
+    <div class="grow" id="gr5" style="top:550px"><span class="cell2" id="c25" style="left:0px"></span><span class="cell2" id="c26" style="left:282px"></span><span class="cell2" id="c27" style="left:382px"></span><span class="cell2" id="c28" style="left:482px"></span><span class="cell2" id="c29" style="left:642px"></span></div>
+    <div class="grow last" id="gr6" style="top:600px"><span class="cell2" id="c30" style="left:0px"></span><span class="cell2" id="c31" style="left:282px"></span><span class="cell2" id="c32" style="left:382px"></span><span class="cell2" id="c33" style="left:482px"></span><span class="cell2" id="c34" style="left:642px"></span></div>
+    <div class="grow" id="gr7" style="top:702px"><span class="cell2" id="c35" style="left:0px"></span><span class="cell2" id="c36" style="left:282px"></span><span class="cell2" id="c37" style="left:382px"></span><span class="cell2" id="c38" style="left:482px"></span><span class="cell2" id="c39" style="left:642px"></span></div>
+    <div class="grow" id="gr8" style="top:752px"><span class="cell2" id="c40" style="left:0px"></span><span class="cell2" id="c41" style="left:282px"></span><span class="cell2" id="c42" style="left:382px"></span><span class="cell2" id="c43" style="left:482px"></span><span class="cell2" id="c44" style="left:642px"></span></div>
+    <div class="grow last" id="gr9" style="top:802px"><span class="cell2" id="c45" style="left:0px"></span><span class="cell2" id="c46" style="left:282px"></span><span class="cell2" id="c47" style="left:382px"></span><span class="cell2" id="c48" style="left:482px"></span><span class="cell2" id="c49" style="left:642px"></span></div>
+    <div class="in" id="s2bottom" style="left:48px;top:418px;width:804px;height:88px">
+      <div class="abs" style="left:0;top:16px;display:flex;align-items:center;gap:10px">
+        <span class="rowsub" style="margin-right:8px">Settimane</span>
+        <span class="wk on">1</span><span class="wk" id="w2">2</span><span class="wk" id="w3">3</span><span class="wk" id="w4">4</span>
+      </div>
+      <div class="abs btn" id="dupBtn" style="right:0;top:0">Duplica settimana</div>
+    </div>
+  </div>
+
+  <!-- S3 · pillola: il modello si salva -->
+  <div class="scene" id="s3" style="width:760px;height:132px">
+    <div class="in" id="save1" style="left:0;top:0;width:760px;height:110px;display:flex;align-items:center;justify-content:center">
+      <span class="pilltext">Salvo il modello…</span>
+    </div>
+    <div id="save2" style="left:0;top:0;width:760px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="saveChk"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#41502f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="pilltext">Modello salvato · 4 settimane</span>
+    </div>
+  </div>
+
+  <!-- S4 · Assegna un programma -->
+  <div class="scene" id="s4" style="width:900px;height:640px">
+    <div class="in lbl" style="left:48px;top:46px">Forza · 4 settimane · 3 giorni a settimana</div>
+    <div class="in title" style="left:46px;top:86px">Assegna un programma</div>
+    <div class="in" style="left:48px;top:204px;width:804px;height:76px">
+      <span class="abs rowsub" style="left:0;top:20px">Programma</span>
+      <div class="field">Forza · 4 settimane<svg width="26" height="26" viewBox="0 0 24 24" style="margin-left:auto"><path d="M6 9l6 6 6-6" fill="none" stroke="#545e49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="in" style="left:48px;top:296px;width:804px;height:76px">
+      <span class="abs rowsub" style="left:0;top:20px">Atleta</span>
+      <div class="field"><span class="avatar" style="width:50px;height:50px;font-size:22px;background:#fff">L</span>Luca<svg width="26" height="26" viewBox="0 0 24 24" style="margin-left:auto"><path d="M6 9l6 6 6-6" fill="none" stroke="#545e49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="in" style="left:48px;top:388px;width:804px;height:76px">
+      <span class="abs rowsub" style="left:0;top:20px">Inizio</span>
+      <div class="field"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#41502f" stroke-width="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#41502f" stroke-width="2.2" stroke-linecap="round"/></svg>lunedì<svg width="26" height="26" viewBox="0 0 24 24" style="margin-left:auto"><path d="M6 9l6 6 6-6" fill="none" stroke="#545e49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="in" style="left:48px;top:500px;width:804px;height:88px">
+      <div class="abs rowsub" style="left:0;top:28px">Diventa una copia tutta sua</div>
+      <div class="abs btn" id="assignBtn" style="right:0;top:0">Assegna</div>
+    </div>
+  </div>
+
+  <!-- S5 · pillola: assegnato -->
+  <div class="scene" id="s5" style="width:760px;height:132px">
+    <div class="in" style="left:0;top:0;width:760px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="okChk"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#41502f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="pilltext">Programma assegnato a Luca.</span>
+    </div>
+  </div>
+
+  <!-- S6 · Assegnati -->
+  <div class="scene" id="s6" style="width:900px;height:690px">
+    <div class="in lbl" style="left:48px;top:46px">Programmi · Forza · 4 settimane</div>
+    <div class="in title" style="left:46px;top:86px">Assegnati</div>
+    <div id="rowHl" style="left:24px;top:194px;width:852px;height:98px;border-radius:26px;background:rgba(65,80,47,0.09)"></div>
+    <div class="in" id="ar0" style="left:48px;top:196px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">L</div>
+      <div class="abs rowlbl" style="left:96px;top:10px;font-size:34px">Luca</div>
+      <div class="abs rowsub" style="left:96px;top:54px">Forza · inizia lunedì</div>
+      <div class="abs checkcircle" id="k0" style="right:0;top:24px"><svg width="26" height="26" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="sep" id="as1" style="left:48px;top:292px;width:804px"></div>
+    <div id="ar1" style="left:48px;top:294px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">A</div>
+      <div class="abs rowlbl" style="left:96px;top:10px;font-size:34px">Anna</div>
+      <div class="abs rowsub" style="left:96px;top:54px">Forza · inizia lunedì</div>
+      <div class="abs checkcircle" id="k1" style="right:0;top:24px"><svg width="26" height="26" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="sep" id="as2" style="left:48px;top:390px;width:804px"></div>
+    <div id="ar2" style="left:48px;top:392px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">T</div>
+      <div class="abs rowlbl" style="left:96px;top:10px;font-size:34px">Teo</div>
+      <div class="abs rowsub" style="left:96px;top:54px">Forza · inizia lunedì</div>
+      <div class="abs checkcircle" id="k2" style="right:0;top:24px"><svg width="26" height="26" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="sep" id="as3" style="left:48px;top:488px;width:804px"></div>
+    <div id="ar3" style="left:48px;top:490px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">M</div>
+      <div class="abs rowlbl" style="left:96px;top:10px;font-size:34px">Marco R</div>
+      <div class="abs rowsub" style="left:96px;top:54px">Forza · inizia lunedì</div>
+      <div class="abs checkcircle" id="k3" style="right:0;top:24px"><svg width="26" height="26" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div id="arMore" style="left:48px;top:604px;height:50px;display:flex;align-items:center">
+      <span class="mini" style="margin-left:0">G</span><span class="mini">S</span><span class="mini">F</span><span class="mini">D</span>
+      <span class="rowlbl" style="margin-left:18px;font-size:30px;color:var(--muted)">+ altri 16 atleti</span>
+    </div>
+  </div>
+
+  <!-- S7 · il culmine: venti schede -->
+  <div class="scene" id="s7" style="width:900px;height:540px">
+    <div id="big20" class="num" style="left:40px;top:44px;font-size:220px">20</div>
+    <div id="readyT" class="title" style="left:286px;top:92px;font-size:68px">schede pronte</div>
+    <div id="readyS" class="rowsub" style="left:288px;top:172px;font-size:32px">per lunedì</div>
+    <div id="avs" style="left:48px;top:322px;height:72px;display:flex;align-items:center">
+      <span class="av">L</span><span class="av" style="margin-left:-18px">A</span><span class="av" style="margin-left:-18px">T</span><span class="av" style="margin-left:-18px">M</span><span class="av" style="margin-left:-18px">G</span><span class="av" style="margin-left:-18px">S</span><span class="av" style="margin-left:-18px">F</span><span class="av" style="margin-left:-18px">D</span><span class="av" style="margin-left:-18px">C</span><span class="av" style="margin-left:-18px">E</span>
+      <span class="av" style="margin-left:14px;width:auto;padding:0 16px;border-radius:32px;border:2px solid var(--border);background:var(--well);color:var(--muted)">+10</span>
+    </div>
+    <div id="oneModel" class="rowlbl" style="left:48px;top:426px;font-size:34px">Un modello, venti atleti.</div>
+  </div>
+
+  <!-- S8 · pillola: buona serata -->
+  <div class="scene" id="s8" style="width:640px;height:132px">
+    <div class="in" style="left:0;top:0;width:640px;height:110px;display:flex;align-items:center;justify-content:center;gap:16px">
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#fff"/></svg>
+      <span class="pilltext">Buona serata, coach</span>
+    </div>
+  </div>
+
+  <div id="cursor">
+    <svg width="46" height="64" viewBox="0 0 46 64">
+      <path d="M4 4 L4 50 L15.5 39 L23.5 57 L32 53.5 L24.2 36 L40 36 Z" fill="#111410" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CX = 540, CY = 760;
+const E = {
+  lin: x => x,
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+  inCubic: x => x * x * x,
+  inOutCubic: x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outBack: x => { const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+};
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b, e = E.outCubic) => (t <= a ? 0 : t >= b ? 1 : e((t - a) / (b - a)));
+const lerp = (a, b, u) => a + (b - a) * u;
+const $ = id => document.getElementById(id);
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(c1, c2, u) { const a = rgb(c1), b = rgb(c2); return `rgb(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))})`; }
+// «Schiacciata» di un pulsante attorno al clic: scende in 0,06 s e torna in 0,14 s
+function press(t, tc, depth = 0.045) {
+  if (t < tc - 0.06 || t > tc + 0.16) return 1;
+  if (t < tc) return 1 - depth * E.outCubic((t - (tc - 0.06)) / 0.06);
+  return 1 - depth * (1 - E.outCubic((t - tc) / 0.16));
+}
+
+/* ---------- la card (box): 30 s, i cambi partono in levare e si posano sul battito ---------- */
+const ST = {
+  dot: { w: 132, h: 132, r: 66, d: 1 },
+  p1:  { w: 820, h: 132, r: 66, d: 1 },
+  c2a: { w: 900, h: 546, r: 44, d: 0 },
+  c2b: { w: 900, h: 798, r: 44, d: 0 },
+  c2c: { w: 900, h: 1000, r: 44, d: 0 },
+  p3:  { w: 760, h: 132, r: 66, d: 1 },
+  c4:  { w: 900, h: 640, r: 44, d: 0 },
+  p5:  { w: 760, h: 132, r: 66, d: 1 },
+  c6:  { w: 900, h: 690, r: 44, d: 0 },
+  c7:  { w: 900, h: 540, r: 44, d: 0 },
+  p8:  { w: 640, h: 132, r: 66, d: 1 },
+};
+const TR = [
+  [0.12, 0.36, 'dot', 'p1'],
+  [3.00, 3.28, 'p1', 'c2a'],
+  [7.00, 7.25, 'c2a', 'c2b'],
+  [8.50, 8.75, 'c2b', 'c2c'],
+  [13.00, 13.25, 'c2c', 'p3'],
+  [14.00, 14.28, 'p3', 'c4'],
+  [17.50, 17.75, 'c4', 'p5'],
+  [18.50, 18.78, 'p5', 'c6'],
+  [22.00, 22.25, 'c6', 'c7'],
+  [26.50, 26.75, 'c7', 'p8'],
+  [28.00, 28.18, 'p8', 'dot'],
+];
+function boxAt(t) {
+  let cur = TR[0][2];
+  for (const [a, b, f, to] of TR) {
+    if (t < a) return { cy: CY, ...ST[cur] };
+    if (t <= b) {
+      const A = ST[f], B = ST[to];
+      const u = E.outQuint((t - a) / (b - a));
+      const ud = E.inOutCubic(clamp((t - a) / ((b - a) * 0.8)));
+      return { w: lerp(A.w, B.w, u), h: lerp(A.h, B.h, u), r: lerp(A.r, B.r, u), d: lerp(A.d, B.d, ud), cy: lerp(A.cy ?? CY, B.cy ?? CY, u) };
+    }
+    cur = to;
+  }
+  return { cy: CY, ...ST[cur] };
+}
+
+/* ---------- il filo in rame ---------- */
+const DIV = (w, h, off) => ({ x: CX - w / 2 + 48, y: CY - h / 2 + off, w: 804, h: 2, p: 1, tr: 0 });
+const TH = {};
+function thStates(bar) {
+  Object.assign(TH, {
+    hide: { x: CX - 210, y: CY + 26, w: 420, h: 6, p: 0, tr: 1, o: 0 },
+    c2a:  DIV(900, 546, 156),
+    c2b:  DIV(900, 798, 156),
+    c2c:  DIV(900, 1000, 156),
+    p3a:  { x: CX - 180, y: CY + 26, w: 360, h: 6, p: 0.12, tr: 1 },
+    p3:   { x: CX - 180, y: CY + 26, w: 360, h: 6, p: 1, tr: 1 },
+    c4:   DIV(900, 640, 176),
+    p5:   { x: CX - 190, y: CY + 26, w: 380, h: 6, p: 1, tr: 1 },
+    c6:   DIV(900, 690, 176),
+    c7:   DIV(900, 540, 290),
+    p8:   { x: CX - 170, y: CY + 26, w: 340, h: 6, p: 1, tr: 1 },
+    bar:  bar,
+  });
+}
+const THT = [
+  [3.00, 3.28, 'hide', 'c2a'],
+  [7.00, 7.25, 'c2a', 'c2b'],
+  [8.50, 8.75, 'c2b', 'c2c'],
+  [13.00, 13.25, 'c2c', 'p3a'],
+  [14.00, 14.28, 'p3', 'c4'],
+  [17.50, 17.75, 'c4', 'p5'],
+  [18.50, 18.78, 'p5', 'c6'],
+  [22.00, 22.25, 'c6', 'c7'],
+  [26.50, 26.75, 'c7', 'p8'],
+  [28.00, 28.30, 'p8', 'bar'],
+];
+function threadAt(t) {
+  let cur = 'hide';
+  let st = null;
+  for (const [a, b, f, to] of THT) {
+    if (t < a) { st = { ...TH[cur] }; break; }
+    if (t <= b) {
+      const A = TH[f], B = TH[to];
+      const u = E.outQuint((t - a) / (b - a));
+      st = {};
+      for (const k of ['x', 'y', 'w', 'h', 'tr']) st[k] = lerp(A[k], B[k], u);
+      st.o = lerp(A.o === undefined ? 1 : A.o, B.o === undefined ? 1 : B.o, prog(t, a, a + (b - a) * 0.5, E.lin));
+      break;
+    }
+    cur = to;
+  }
+  if (!st) st = { ...TH[cur] };
+  if (st.o === undefined) st.o = 1;
+  // riempimento: pieno come linea delle card; nella pillola del salvataggio si accorcia e si riempie
+  if (t < 13.0) st.p = 1;
+  else if (t < 13.25) st.p = lerp(1, 0.12, E.outQuint((t - 13.0) / 0.25));
+  else if (t < 14.0) st.p = lerp(0.12, 1, prog(t, 13.25, 13.62, E.inOutCubic));
+  else st.p = 1;
+  // il filo diventa la sbarra del simbolo, poi la sbarra vera prende il suo posto
+  if (t >= 28.30) st.o = 1 - prog(t, 28.30, 28.42, E.lin);
+  if (t < 3.0) st.o = 0;
+  return st;
+}
+
+/* ---------- scene: entrata e uscita ---------- */
+const SC = [
+  ['s1', 0.26, 3.00], ['s2', 3.14, 13.00], ['s3', 13.14, 14.00], ['s4', 14.14, 17.50], ['s5', 17.64, 18.50],
+  ['s6', 18.66, 22.00], ['s7', 22.14, 26.50], ['s8', 26.64, 28.00],
+];
+const SCW = { s1: 820, s2: 900, s3: 760, s4: 900, s5: 760, s6: 900, s7: 900, s8: 640 };
+const kids = {};
+for (const [id] of SC) kids[id] = Array.from($(id).querySelectorAll(':scope > .in'));
+function enter(el, t, t0, dur = 0.26, dy = 14, blur = 10) {
+  const u = prog(t, t0, t0 + dur, E.outCubic);
+  el.style.opacity = u.toFixed(4);
+  el.style.filter = u < 1 ? `blur(${((1 - u) * blur).toFixed(2)}px)` : 'none';
+  el.style.translate = `0 ${((1 - u) * dy).toFixed(2)}px`;
+  return u;
+}
+function pop(el, t, t0, dur = 0.22, from = 0.86) {
+  const u = clamp((t - t0) / dur);
+  const s = u <= 0 ? from : lerp(from, 1, E.outBack(u));
+  el.style.opacity = clamp(u * 1.6).toFixed(4);
+  el.style.scale = s.toFixed(4);
+  return u;
+}
+
+/* ---------- logo ---------- */
+const LK = { s: 400 / 136.701, left: CX - 200, top: CY - 147.95 * (400 / 136.701) / 2 };
+function placeLogo() {
+  const s = LK.s;
+  const mk = $('mark'), wd = $('word');
+  const mx = LK.left + (16 + 8.571 - 0.218) * s, my = LK.top + (14.92 - 14.92) * s;
+  Object.assign(mk.style, { left: mx + 'px', top: my + 'px', width: 88 * s + 'px', height: 89.59 * s + 'px' });
+  const ws = 0.609 * s;
+  const wx = LK.left + (1.218 - 2 * 0.609 - 0.218) * s, wy = LK.top + (129.594 - 12 * 0.609 - 14.92) * s;
+  Object.assign(wd.style, { left: wx + 'px', top: wy + 'px', width: 225.2 * ws + 'px', height: 67 * ws + 'px' });
+  // sbarra del simbolo in coordinate del palco (x da 17 a 103, y da 22,6 a 28,6 nel simbolo)
+  return { x: mx + (17 - 16) * s, y: my + (22.6 - 14.92) * s, w: 86 * s, h: 6 * s, p: 1, tr: 0 };
+}
+
+/* ---------- chiusura: sito e pulsante sotto il logo ---------- */
+const END = { shift: 0, siteTop: 0, ctaTop: 0, ctaLeft: 0, ctaW: 0, ctaH: 100 };
+function placeEnd() {
+  const s = LK.s, ws = 0.609 * s;
+  const markTop = parseFloat($('mark').style.top) + (17 - 14.92) * s;   // cima delle braccia del simbolo
+  const wordBottom = parseFloat($('word').style.top) + (53 + 12) * ws; // fondo del disco nella scritta
+  const site = $('site'), cta = $('cta');
+  END.siteTop = wordBottom + 50;
+  END.ctaTop = END.siteTop + site.offsetHeight + 34;
+  END.ctaW = cta.offsetWidth; END.ctaH = cta.offsetHeight;
+  END.ctaLeft = CX - END.ctaW / 2;
+  // il gruppo logo + sito + pulsante resta centrato dove stanno le card
+  END.shift = Math.round((markTop + END.ctaTop + END.ctaH) / 2 - CY);
+}
+// spostamento verso l'alto per far posto, poi ritorno alla posa dell'inizio (il loop resta senza stacchi)
+const endShift = t => -END.shift * (prog(t, 28.90, 29.40, E.inOutCubic) - prog(t, 31.44, 31.86, E.inOutCubic));
+
+/* ---------- griglia: la settimana scritta con la tastiera, tre giorni ---------- */
+const COLS = [{ x: 34, w: 276 }, { x: 316, w: 94 }, { x: 416, w: 94 }, { x: 516, w: 154 }, { x: 676, w: 176 }];
+const ROWS = [248, 298, 348, 450, 500, 550, 600, 702, 752, 802];
+const GRID = [
+  ['Trazioni', '3', '3', '@8', '+55 kg'], ['Dip', '4', '5', 'RIR 2', '+60 kg'], ['Squat', '5', '3', '@7', '140 kg'],
+  ['Muscle-up', '5', '2', '@7', '+10 kg'], ['Dip', '4', '6', '@7', '+45 kg'], ['Trazioni', '4', '6', 'RIR 2', '+30 kg'], ['Squat', '4', '5', '@7', '125 kg'],
+  ['Trazioni', '5', '2', '@8', '+60 kg'], ['Dip', '5', '3', '@8', '+70 kg'], ['Squat', '3', '5', '@6', '120 kg'],
+];
+// giorno 1 cella per cella; giorni 2 e 3 una riga per mezzo battito, come chi scrive di fretta
+const T_TYPE = 3.86, SLOT = 0.21;
+const FAST = { 3: 7.25, 4: 7.50, 5: 7.75, 6: 8.00, 7: 8.75, 8: 9.00, 9: 9.25 };
+const cellBox = k => { const c = COLS[k % 5]; return { x: c.x, y: ROWS[Math.floor(k / 5)] + 4, w: c.w, h: 42 }; };
+
+/* ---------- cursore ---------- */
+let TGT = {};
+let WP = [];
+function buildPath() {
+  const P = n => (typeof n === 'string' ? TGT[n] : n);
+  WP = [
+    { t: 0.00, p: [720, 1200], o: 0 }, { t: 3.20, p: [720, 1200], o: 0 }, { t: 3.42, p: [600, 1120], o: 1 },
+    { t: 3.70, p: 'cell0', o: 1 }, { t: 3.95, p: 'cell0', o: 1 }, { t: 4.40, p: [880, 1296], o: 1 },
+    { t: 10.80, p: [880, 1296], o: 1 }, { t: 11.20, p: 'dup', o: 1 }, { t: 12.50, p: 'dup', o: 1 },
+    { t: 12.96, p: [880, 1300], o: 1 }, { t: 16.70, p: [880, 1300], o: 1 }, { t: 17.20, p: 'assign', o: 1 },
+    { t: 17.54, p: 'assign', o: 1 }, { t: 18.02, p: [700, 1060], o: 0 }, { t: 99, p: [700, 1060], o: 0 },
+  ].map(w => ({ ...w, p: P(w.p) }));
+}
+const CLICKS = [3.75, 11.25, 11.75, 12.25, 17.25];
+function cursorAt(t) {
+  for (let i = 0; i < WP.length - 1; i++) {
+    const a = WP[i], b = WP[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const u = (t - a.t) / (b.t - a.t);
+      const e = E.inOutCubic(u);
+      let x = lerp(a.p[0], b.p[0], e), y = lerp(a.p[1], b.p[1], e);
+      const dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], dist = Math.hypot(dx, dy);
+      if (dist > 1) { const k = Math.sin(Math.PI * e) * dist * 0.08; x += (-dy / dist) * k; y += (dx / dist) * k; }
+      return { x, y, o: lerp(a.o, b.o, E.inOutCubic(u)) };
+    }
+  }
+  const l = WP[WP.length - 1];
+  return { x: l.p[0], y: l.p[1], o: l.o };
+}
+
+function render(t) {
+  /* box */
+  const b = boxAt(t);
+  const box = $('box');
+  const boxOpacity = t < 0.09 ? 0 : t < 0.15 ? (t - 0.09) / 0.06 : (t > 28.14 ? 1 - prog(t, 28.14, 28.30, E.lin) : 1);
+  const endScale = t > 28.14 ? lerp(1, 0.55, prog(t, 28.14, 28.32, E.inCubic)) : 1;
+  Object.assign(box.style, {
+    left: (CX - b.w / 2) + 'px', top: (b.cy - b.h / 2) + 'px', width: b.w + 'px', height: b.h + 'px',
+    borderRadius: b.r + 'px', background: mix('#ffffff', '#41502f', b.d), opacity: boxOpacity.toFixed(4),
+    border: `2px solid rgba(211,217,201,${(1 - b.d).toFixed(3)})`,
+    boxShadow: `0 2px 4px rgba(20,24,16,${(0.05 * (1 - b.d)).toFixed(3)}), 0 44px 80px -40px rgba(${Math.round(lerp(20, 65, b.d))},${Math.round(lerp(24, 80, b.d))},${Math.round(lerp(16, 47, b.d))},${lerp(0.30, 0.6, b.d).toFixed(3)})`,
+    scale: endScale.toFixed(4), filter: t > 28.14 ? `blur(${(prog(t, 28.14, 28.30, E.lin) * 8).toFixed(2)}px)` : 'none',
+  });
+  const top = b.cy - b.h / 2;
+
+  /* filo in rame */
+  const th = threadAt(t);
+  const thr = $('thread');
+  Object.assign(thr.style, { left: th.x + 'px', top: th.y + 'px', width: th.w + 'px', height: th.h + 'px', opacity: th.o.toFixed(4), borderRadius: (th.h / 2) + 'px' });
+  thr.firstElementChild.style.opacity = th.tr.toFixed(3);
+  thr.lastElementChild.style.width = (th.p * 100).toFixed(3) + '%';
+  thr.lastElementChild.style.background = `linear-gradient(90deg, ${mix('#d9a06a', '#f2b879', b.d)} 0%, ${mix('#c4864b', '#d98e4a', b.d)} 55%, ${mix('#b0703a', '#bd7b40', b.d)} 100%)`;
+
+  /* scene */
+  for (const [id, tin, tout] of SC) {
+    const el = $(id);
+    const on = t >= tin - 0.01 && t <= tout + 0.14;
+    el.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    el.style.left = (CX - SCW[id] / 2) + 'px';
+    el.style.top = top + 'px';
+    const sh = parseFloat(el.style.height);
+    const ix = Math.max(0, (SCW[id] - b.w) / 2), ib = Math.max(0, sh - b.h);
+    el.style.clipPath = `inset(0px ${ix.toFixed(2)}px ${ib.toFixed(2)}px ${ix.toFixed(2)}px round ${b.r.toFixed(2)}px)`;
+    const out = prog(t, tout, tout + 0.12, E.lin);
+    el.style.opacity = (1 - out).toFixed(4);
+    el.style.filter = out > 0 ? `blur(${(out * 12).toFixed(2)}px)` : 'none';
+    kids[id].forEach((k, i) => enter(k, t, tin + i * 0.045));
+  }
+
+  /* S1: «Domenica, 21:30» diventa «20 schede da scrivere» */
+  {
+    const sw = prog(t, 1.55, 1.69, E.lin);
+    const a = $('hookA');
+    if (t >= 1.55) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('hookB'), bi = prog(t, 1.59, 1.75, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+    pop($('hook20'), t, 1.62, 0.28, 0.6);
+  }
+
+  /* S2: giorno 1 cella per cella, giorni 2 e 3 riga per riga, poi «Duplica settimana» tre volte */
+  {
+    for (let r = 0; r < 10; r++) {
+      for (let j = 0; j < 5; j++) {
+        const k = r * 5 + j, txt = GRID[r][j];
+        const st = r < 3 ? T_TYPE + SLOT * k + 0.03 : FAST[r] + 0.035 * j;
+        const dur = r < 3 ? 0.12 : 0.09;
+        $('c' + k).textContent = txt.slice(0, Math.floor(clamp((t - st) / dur) * txt.length + 1e-9));
+      }
+      if (r >= 3) enter($('gr' + r), t, FAST[r] - 0.04, 0.16, 8, 6);
+    }
+    enter($('d2h'), t, 7.10, 0.24, 12, 8);
+    enter($('d3h'), t, 8.60, 0.24, 12, 8);
+    // cella attiva del giorno 1
+    const hl = $('hl2');
+    const kc = clamp(Math.floor((t - T_TYPE) / SLOT), 0, 14);
+    const A = cellBox(Math.max(0, kc - 1)), B = cellBox(kc);
+    const u = kc === 0 ? 1 : prog(t, T_TYPE + SLOT * kc, T_TYPE + SLOT * kc + 0.07, E.outCubic);
+    Object.assign(hl.style, { left: lerp(A.x, B.x, u) + 'px', top: lerp(A.y, B.y, u) + 'px', width: lerp(A.w, B.w, u) + 'px', height: '42px' });
+    const hlIn = prog(t, 3.75, 3.87, E.outCubic), hlOut = prog(t, 7.06, 7.22, E.lin);
+    hl.style.opacity = (hlIn * (1 - hlOut)).toFixed(3);
+    hl.style.scale = lerp(0.92, 1, hlIn).toFixed(4);
+    // riga attiva dei giorni 2 e 3
+    const hr = $('hlRow');
+    const fr = [3, 4, 5, 6, 7, 8, 9].filter(r => t >= FAST[r]);
+    const rc = fr.length ? fr[fr.length - 1] : 3, rp = fr.length > 1 ? fr[fr.length - 2] : rc;
+    const ur = prog(t, FAST[rc], FAST[rc] + 0.08, E.outCubic);
+    hr.style.top = (lerp(ROWS[rp], ROWS[rc], rc === rp ? 1 : ur) + 3) + 'px';
+    hr.style.opacity = (prog(t, 7.21, 7.30, E.lin) * (1 - prog(t, 9.42, 9.58, E.lin))).toFixed(3);
+    // la riga in fondo segue il bordo della card che cresce
+    $('s2bottom').style.top = (b.h - 128) + 'px';
+    $('dupBtn').style.scale = Math.min(press(t, 11.25), press(t, 11.75), press(t, 12.25)).toFixed(4);
+    [['w2', 11.30], ['w3', 11.80], ['w4', 12.30]].forEach(([id, t0]) => pop($(id), t, t0, 0.26, 0.5));
+  }
+
+  /* S3: «Salvo il modello…» diventa «Modello salvato · 4 settimane» */
+  {
+    const sw = prog(t, 13.62, 13.76, E.lin);
+    const s1 = $('save1');
+    if (t >= 13.62) { s1.style.opacity = (1 - sw).toFixed(3); s1.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const s2 = $('save2'), si = prog(t, 13.66, 13.82, E.lin);
+    s2.style.opacity = si.toFixed(3);
+    s2.style.filter = si < 1 ? `blur(${((1 - si) * 8).toFixed(2)}px)` : 'none';
+    pop($('saveChk'), t, 13.70, 0.26, 0.5);
+  }
+
+  /* S4: clic su «Assegna» */
+  $('assignBtn').style.scale = press(t, 17.25).toFixed(4);
+
+  /* S5: spunta */
+  pop($('okChk'), t, 17.80, 0.26, 0.5);
+
+  /* S6: la lista si riempie, un atleta alla volta sul battito */
+  {
+    $('rowHl').style.opacity = (prog(t, 18.80, 19.00, E.lin) * (1 - prog(t, 19.45, 19.95, E.lin))).toFixed(3);
+    pop($('k0'), t, 18.96, 0.24, 0.5);
+    [[1, 19.75], [2, 20.25], [3, 20.75]].forEach(([i, t0]) => {
+      enter($('ar' + i), t, t0, 0.26, 18, 10);
+      $('as' + i).style.opacity = prog(t, t0, t0 + 0.2, E.lin).toFixed(3);
+      pop($('k' + i), t, t0 + 0.10, 0.24, 0.5);
+    });
+    enter($('arMore'), t, 21.25, 0.28, 18, 10);
+  }
+
+  /* S7: il numero sul colpo, poi gli atleti */
+  {
+    const n = $('big20');
+    const u = clamp((t - 22.25) / 0.34);
+    n.style.opacity = clamp(u * 1.8).toFixed(4);
+    n.style.scale = (u <= 0 ? 0.8 : lerp(0.8, 1, E.outBack(u))).toFixed(4);
+    n.style.filter = u < 0.5 ? `blur(${((1 - u * 2) * 10).toFixed(2)}px)` : 'none';
+    n.style.transformOrigin = '30% 60%';
+    enter($('readyT'), t, 22.42, 0.28, 16, 10);
+    enter($('readyS'), t, 22.54, 0.28, 12, 8);
+    Array.from($('avs').children).forEach((el, i) => pop(el, t, 22.72 + i * 0.05, 0.24, 0.4));
+    enter($('oneModel'), t, 23.62, 0.3, 14, 10);
+  }
+
+  /* logo all'inizio e alla fine */
+  {
+    const mk = $('mark'), wd = $('word');
+    if (t < 1) {
+      const u = prog(t, 0.04, 0.17, E.inCubic);
+      for (const el of [mk, wd]) { el.style.opacity = (1 - u).toFixed(4); el.style.scale = lerp(1, 0.86, u).toFixed(4); el.style.filter = u > 0 ? `blur(${(u * 14).toFixed(2)}px)` : 'none'; el.style.translate = '0 0'; }
+      mk.style.transformOrigin = `${(CX - parseFloat(mk.style.left))}px ${(CY - parseFloat(mk.style.top))}px`;
+      wd.style.transformOrigin = `${(CX - parseFloat(wd.style.left))}px ${(CY - parseFloat(wd.style.top))}px`;
+    } else {
+      const sh = endShift(t);
+      const m = clamp((t - 28.12) / 0.40);
+      mk.style.opacity = prog(t, 28.12, 28.28, E.lin).toFixed(4);
+      mk.style.scale = (m <= 0 ? 0.72 : lerp(0.72, 1, E.outBack(m))).toFixed(4);
+      mk.style.filter = t < 28.36 ? `blur(${((1 - prog(t, 28.12, 28.36, E.outCubic)) * 10).toFixed(2)}px)` : 'none';
+      mk.style.transformOrigin = '50% 50%';
+      mk.style.translate = `0 ${sh.toFixed(2)}px`;
+      const w = prog(t, 28.62, 28.90, E.outCubic);
+      wd.style.opacity = w.toFixed(4);
+      wd.style.scale = '1';
+      wd.style.translate = `0 ${((1 - w) * 26 + sh).toFixed(2)}px`;
+      wd.style.filter = w < 1 ? `blur(${((1 - w) * 8).toFixed(2)}px)` : 'none';
+    }
+  }
+
+  /* chiusura: talyon.it e pulsante «Seguici», poi via prima del loop */
+  {
+    const sh = endShift(t);
+    const site = $('site'), cta = $('cta'), ring = $('ctaRing'), shine = $('ctaShine');
+    const si = prog(t, 29.12, 29.42, E.outCubic), so = prog(t, 31.38, 31.56, E.lin);
+    site.style.top = (END.siteTop + sh).toFixed(2) + 'px';
+    site.style.opacity = (si * (1 - so)).toFixed(4);
+    site.style.filter = si < 1 || so > 0 ? `blur(${((1 - si) * 10 + so * 10).toFixed(2)}px)` : 'none';
+    site.style.translate = `0 ${((1 - si) * 18).toFixed(2)}px`;
+    const ci = clamp((t - 29.36) / 0.28), co = prog(t, 31.36, 31.54, E.lin);
+    const beat = 1 + 0.035 * Math.sin(Math.PI * clamp((t - 30.25) / 0.3));   // piccolo battito sul crash
+    const cs = (ci <= 0 ? 0.8 : lerp(0.8, 1, E.outBack(ci))) * beat * (1 - 0.06 * co);
+    Object.assign(cta.style, {
+      left: END.ctaLeft + 'px', top: (END.ctaTop + sh).toFixed(2) + 'px',
+      opacity: (clamp(ci * 1.6) * (1 - co)).toFixed(4), scale: cs.toFixed(4),
+      filter: co > 0 ? `blur(${(co * 10).toFixed(2)}px)` : 'none',
+    });
+    // riflesso che attraversa il pulsante e anello che si allarga, sul battere del crash
+    const sx = prog(t, 30.25, 30.80, E.inOutCubic);
+    shine.style.translate = `${lerp(-150, END.ctaW + 60, sx).toFixed(1)}px 0`;
+    shine.style.opacity = t > 30.25 && t < 30.80 ? 1 : 0;
+    const ru = clamp((t - 30.25) / 0.75), g = 30 * E.outCubic(ru);
+    Object.assign(ring.style, {
+      left: (END.ctaLeft - g).toFixed(2) + 'px', top: (END.ctaTop + sh - g).toFixed(2) + 'px',
+      width: (END.ctaW + 2 * g).toFixed(2) + 'px', height: (END.ctaH + 2 * g).toFixed(2) + 'px',
+      borderRadius: (END.ctaH / 2 + g).toFixed(2) + 'px',
+      opacity: t < 30.25 || ru >= 1 ? '0' : (0.9 * (1 - ru)).toFixed(3),
+    });
+  }
+
+  /* cursore */
+  {
+    const c = cursorAt(t);
+    const cur = $('cursor');
+    let s = 1;
+    for (const tc of CLICKS) s = Math.min(s, press(t, tc, 0.14));
+    Object.assign(cur.style, { left: (c.x - 4) + 'px', top: (c.y - 4) + 'px', opacity: c.o.toFixed(3), scale: s.toFixed(3) });
+  }
+}
+
+/* misure: centri dei bersagli nelle pose ferme */
+function centerOf(id) { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function measure() {
+  render(3.6); { const r = $('s2').getBoundingClientRect(), c = cellBox(0); TGT.cell0 = [r.left + c.x + 70, r.top + c.y + c.h / 2]; }
+  render(10.6); TGT.dup = centerOf('dupBtn');
+  render(16.6); TGT.assign = centerOf('assignBtn');
+}
+
+window.render = render;
+document.fonts.ready.then(() => {
+  const bar = placeLogo();
+  thStates(bar);
+  placeEnd();
+  const mk = $('mark');
+  ST.dot.cy = parseFloat(mk.style.top) + parseFloat(mk.style.height) / 2;
+  WP = [{ t: 0, p: [0, 0], o: 0 }, { t: 99, p: [0, 0], o: 0 }];
+  measure();
+  buildPath();
+  const q = new URLSearchParams(location.search);
+  render(q.has('t') ? parseFloat(q.get('t')) : 0);
+  window.__targets = TGT;
+  window.__ready = true;
+});
+</script>
+</body>
+</html>
