@@ -15,7 +15,7 @@ L'attività del sabato prende sempre il **primo tema «da fare»** dall'alto. Pe
 | 3 | verde | Domenica sera, venti schede | la settimana scritta dal computer, duplicata e assegnata da un modello | builder | griglia | in bozza | mer 9 dic 2026 | prova del modello, in `reel/R03-domenica-sera/`; spostato di una settimana per fare posto alla scrivania (scelta di Emanuele) |
 | 4 | grafite | Palestra senza campo | l'allenamento sul telefono dell'atleta: serie già compilate, un tocco, recupero che parte da solo, anche senza rete | sessione | cronometro | programmato | mer 16 dic 2026 | in `reel/R04-palestra-senza-campo/`; ok di Emanuele il 21 nov |
 | 5 | verde | Lunedì mattina, chi seguire | Atleti da seguire: chi non si allena, chi fatica, la scheda in scadenza | seguire | notifiche | programmato | mer 23 dic 2026 | in `reel/R05-lunedi-mattina-chi-seguire/`; ok di Emanuele il 28 nov |
-| 6 | grafite | Più difficile, più facile | ogni serie colorata rispetto a quella scritta; tocchi la cella e rivedi il prescritto | celle | fogli | da fare | | |
+| 6 | grafite | Più difficile, più facile | ogni serie colorata rispetto a quella scritta; tocchi la cella e rivedi il prescritto | celle | fogli | in bozza | mer 30 dic 2026 | in `reel/R06-piu-difficile-piu-facile/` |
 | 7 | verde | Il record lo confermi tu | l'atleta propone, il coach conferma; record e stima restano separati | record | notifiche | da fare | | |
 | 8 | grafite | Dal link alla prima scheda | link e QR della palestra, la richiesta, il sì del coach, la scheda pronta | inviti | fogli | da fare | | |
 | 9 | verde | La nota che si vede | la nota del coach sull'esercizio, in evidenza nell'app dell'atleta | note | griglia | da fare | | |
