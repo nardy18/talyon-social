@@ -3,7 +3,8 @@
 Questa cartella è per Claude. Lo stile è quello scelto da Emanuele il 5 dicembre 2026 per tutti i reel: una sola card al centro che cambia misura e contenuto, tema chiaro dell'app, 60 fps, musica fatta in codice, chiusura con il logo, talyon.it e il pulsante «Seguici». Qui ci sono i sorgenti dei due reel fatti finora:
 
 - `S02-card-che-si-trasforma/`: fuori serie S2 (30 s), pubblicato il 5 dicembre 2026.
-- `R03-domenica-sera/`: R03 «Domenica sera, venti schede» (32 s), in bozza per il 9 dicembre 2026.
+- `R03-domenica-sera/`: R03 «Domenica sera, venti schede» (32 s), programmato per il 9 dicembre 2026.
+- `R04-palestra-senza-campo/`: R04 «Palestra senza campo» (28 s), programmato per il 16 dicembre 2026: l'allenamento dell'atleta sul telefono, senza campo.
 
 Non è ancora un passo dell'attività del sabato (vedi il passo 6 di `kit/LEGGIMI.md`). Nella settimana del 7 dicembre Emanuele e Claude rifanno R04–R06 partendo da qui; poi si scrive come fare i reel del sabato.
 

@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Talyon · R04 «Palestra senza campo» · card che si trasforma</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  --bg: #eef0e9; --card: #ffffff; --well: #eef0e9; --surface2: #e4e8dd; --border: #d3d9c9; --border-strong: #8e9a80;
+  --text: #1b2115; --muted: #545e49; --brand: #41502f; --copper: #bd7b40; --ghost: #8e9a80;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: 'Manrope', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.abs { position: absolute; }
+#box { position: absolute; z-index: 1; }
+#thread { position: absolute; z-index: 2; border-radius: 6px; overflow: hidden; }
+#thread .track { position: absolute; inset: 0; background: rgba(255,255,255,0.16); }
+#thread .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.scene { position: absolute; z-index: 3; left: 0; top: 0; }
+.scene > * { position: absolute; }
+.logo { position: absolute; z-index: 4; overflow: visible; }
+#touch, #ripple { position: absolute; z-index: 19; border-radius: 50%; left: 0; top: 0; }
+#touch { width: 64px; height: 64px; background: rgba(27,33,21,0.16); border: 2px solid rgba(27,33,21,0.20); }
+#ripple { width: 64px; height: 64px; border: 4px solid rgba(65,80,47,0.55); }
+
+/* testi */
+.lbl { font-size: 28px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; letter-spacing: 0.005em; white-space: nowrap; }
+.rowlbl { font-size: 30px; font-weight: 700; white-space: nowrap; }
+.rowsub { font-size: 26px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.pilltext { color: #fff; font-size: 34px; font-weight: 650; white-space: nowrap; letter-spacing: 0.005em; }
+.num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; line-height: 1; white-space: nowrap; }
+.dayh { font-size: 26px; font-weight: 800; color: #41502f; letter-spacing: 0.01em; white-space: nowrap; }
+
+/* telefono */
+.notch { left: 255px; top: 22px; width: 130px; height: 36px; border-radius: 18px; background: #1b2115; }
+.clock { left: 44px; top: 30px; font-size: 26px; font-weight: 800; letter-spacing: 0.01em; }
+.status { right: 40px; top: 30px; display: flex; align-items: center; gap: 12px; }
+.well { background: var(--well); border-radius: 24px; }
+.btn { height: 96px; border-radius: 48px; display: flex; align-items: center; justify-content: center; gap: 14px;
+  font-size: 32px; font-weight: 800; white-space: nowrap; background: var(--brand); color: #fff;
+  box-shadow: 0 14px 26px -14px rgba(65,80,47,0.75); }
+.chip { height: 52px; padding: 0 18px 0 14px; border-radius: 26px; display: flex; align-items: center; gap: 10px;
+  font-size: 26px; font-weight: 700; color: var(--muted); background: rgba(27,33,21,0.06); border: 2px solid rgba(27,33,21,0.12); white-space: nowrap; }
+.okc { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* serie dell'allenamento */
+.colh { font-size: 26px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; text-align: center; }
+.setrow { left: 20px; width: 600px; height: 92px; }
+.setlbl { position: absolute; left: 18px; top: 29px; font-size: 27px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.toptag { position: absolute; left: 12px; top: 23px; height: 46px; padding: 0 14px; border-radius: 23px; display: flex; align-items: center;
+  font-size: 26px; font-weight: 800; color: var(--text); background: #fff; border: 2px solid var(--border); white-space: nowrap; }
+.field { position: absolute; top: 14px; height: 64px; border-radius: 18px; background: #fff; border: 2px solid var(--border);
+  overflow: hidden; }
+.fval { position: absolute; left: 0; right: 0; top: 0; height: 60px; line-height: 60px; text-align: center;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 36px; color: var(--ghost); white-space: nowrap; }
+.chk { position: absolute; left: 516px; top: 14px; width: 64px; height: 64px; border-radius: 50%; background: #fff;
+  border: 3px solid var(--border); display: flex; align-items: center; justify-content: center; }
+.roll { position: absolute; left: 0; right: 0; top: 0; height: 60px; }
+.roll > span { display: block; height: 60px; line-height: 60px; text-align: center; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 36px; }
+
+/* barra del recupero */
+#restBar { left: 20px; width: 600px; height: 64px; border-radius: 32px; background: #41502f; overflow: hidden;
+  box-shadow: 0 14px 26px -14px rgba(65,80,47,0.75); }
+
+/* chiusura: sito e pulsante */
+#site { position: absolute; z-index: 4; left: 0; top: 0; width: 1080px; text-align: center; font-size: 46px; font-weight: 800;
+  letter-spacing: 0.01em; color: var(--text); white-space: nowrap; }
+#cta { position: absolute; z-index: 4; left: 0; top: 0; height: 100px; padding: 0 52px 0 42px; border-radius: 50px; display: flex; align-items: center;
+  gap: 16px; background: var(--brand); color: #fff; font-size: 38px; font-weight: 800; white-space: nowrap; overflow: hidden;
+  box-shadow: 0 18px 32px -16px rgba(65,80,47,0.8); }
+#ctaShine { position: absolute; left: 0; top: -24px; bottom: -24px; width: 96px; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.34), rgba(255,255,255,0)); }
+#ctaRing { position: absolute; z-index: 3; left: 0; top: 0; border: 4px solid rgba(65,80,47,0.5); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Logo: simbolo e scritta del lockup verticale per fondo chiaro -->
+  <svg id="mark" class="logo" viewBox="16 14.92 88 89.59" aria-hidden="true">
+    <defs>
+      <linearGradient id="cuBar" gradientUnits="userSpaceOnUse" x1="0" y1="22.6" x2="0" y2="28.6"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="cuRim" gradientUnits="userSpaceOnUse" x1="51.5" y1="85.5" x2="68.5" y2="102.5"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="cuFace" gradientUnits="userSpaceOnUse" x1="53" y1="87" x2="67" y2="101"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M26.98 22.6L20 22.6A3 3 0 0 0 20 28.6L28.62 28.6ZM40.19 22.6L79.81 22.6L78.68 28.6L41.32 28.6ZM93.02 22.6L100 22.6A3 3 0 0 1 100 28.6L91.38 28.6Z" fill="url(#cuBar)"/>
+    <path d="M50.5 94.01a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM57.7 94.01a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z" fill="url(#cuRim)" fill-rule="evenodd"/>
+    <path d="M52.4 94.01a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0ZM56.6 94.01a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="url(#cuFace)" fill-rule="evenodd"/>
+    <path d="M60 55.55L42.55 43.13L38.13 19.8A5 5 0 0 0 28.39 22.05L35.03 46.36A4 4 0 0 0 36.63 48.73L51.76 59.16L54.66 84.4A11 11 0 0 1 65.34 84.4L68.24 59.16L83.37 48.73A4 4 0 0 0 84.97 46.36L91.61 22.05A5 5 0 0 0 81.87 19.8L77.45 43.13Z" fill="#242B1D"/>
+  </svg>
+  <svg id="word" class="logo" viewBox="-2 -12 225.2 67" aria-hidden="true">
+    <defs>
+      <linearGradient id="wmBar" gradientUnits="userSpaceOnUse" x1="0" y1="-5.2" x2="0" y2="0"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="wmRim" gradientUnits="userSpaceOnUse" x1="110.8" y1="40.9" x2="122.2" y2="52.3"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="wmFace" gradientUnits="userSpaceOnUse" x1="112" y1="42.1" x2="121" y2="51.1"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M95.16 -5.2L93.09 -5.2A2.6 2.6 0 0 0 93.09 0L96.52 0ZM106.15 -5.2L126.83 -5.2L125.79 0L107.19 0ZM137.82 -5.2L139.89 -5.2A2.6 2.6 0 0 1 139.89 0L136.46 0Z" fill="url(#wmBar)"/>
+    <path d="M110.09 46.6a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM114.89 46.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z" fill="url(#wmRim)" fill-rule="evenodd"/>
+    <path d="M111.39 46.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0ZM114.09 46.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#wmFace)" fill-rule="evenodd"/>
+    <path d="M0 0L36 0L36 6.4L21.6 6.4L21.6 40L14.4 40L14.4 6.4L0 6.4ZM31.85 40L48.15 0L55.55 0L71.85 40L64.29 40L60.87 31.6L42.83 31.6L39.41 40ZM51.85 9.47L58.34 25.4L45.36 25.4ZM76.1 0L83.3 0L83.3 33.6L103.1 33.6L103.1 40L76.1 40ZM187.19 0L195.52 0L213.99 28.78L213.99 0L221.19 0L221.19 40L212.86 40L194.39 11.22L194.39 40L187.19 40ZM138.54 20a20.6 20.6 0 1 0 41.2 0a20.6 20.6 0 1 0 -41.2 0ZM145.94 20a13.2 13.2 0 1 0 26.4 0a13.2 13.2 0 1 0 -26.4 0Z" fill="#242B1D" fill-rule="evenodd"/>
+    <path d="M116.49 17.6L108.16 11L104.44 -7.65A4.2 4.2 0 0 0 96.25 -5.76L101.38 13.81A3.6 3.6 0 0 0 102.68 15.84L111.99 23.01L112.79 39.97A7.6 7.6 0 0 1 120.19 39.97L120.99 23.01L130.3 15.84A3.6 3.6 0 0 0 131.6 13.81L136.73 -5.76A4.2 4.2 0 0 0 128.54 -7.65L124.82 11Z" fill="#242B1D"/>
+  </svg>
+
+  <!-- chiusura: sito e pulsante -->
+  <div id="site">talyon.it</div>
+  <div id="ctaRing"></div>
+  <div id="cta">
+    <svg width="40" height="40" viewBox="0 0 26 24" aria-hidden="true">
+      <circle cx="10" cy="7.6" r="4.3" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M2.4 21.2c0-4.3 3.4-6.9 7.6-6.9s7.6 2.6 7.6 6.9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M21.2 6.4v7.2M17.6 10h7.2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>Seguici<div id="ctaShine"></div>
+  </div>
+
+  <div id="box"></div>
+  <div id="thread"><div class="track"></div><div class="fill"></div></div>
+
+  <!-- S1 · pillola: il gancio -->
+  <div class="scene" id="s1" style="width:720px;height:132px">
+    <div class="in" id="hookA" style="left:0;top:0;width:720px;height:132px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <svg width="44" height="34" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="6" y="10.4" width="20" height="3.2" rx="1.6" fill="#fff"/>
+        <rect x="3.2" y="4.5" width="4.6" height="15" rx="2" fill="#fff"/><rect x="24.2" y="4.5" width="4.6" height="15" rx="2" fill="#fff"/>
+        <rect x="0.4" y="7.8" width="3.4" height="8.4" rx="1.6" fill="#fff"/><rect x="28.2" y="7.8" width="3.4" height="8.4" rx="1.6" fill="#fff"/>
+      </svg>
+      <span class="pilltext">Palestra in cantina</span>
+    </div>
+    <div id="hookB" style="left:0;top:0;width:720px;height:132px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="hookIcon"><svg width="34" height="26" viewBox="0 0 40 28" aria-hidden="true">
+        <rect x="2" y="18" width="6" height="8" rx="1.5" fill="#c9d0bd"/><rect x="11" y="13" width="6" height="13" rx="1.5" fill="#c9d0bd"/>
+        <rect x="20" y="8" width="6" height="18" rx="1.5" fill="#c9d0bd"/><rect x="29" y="3" width="6" height="23" rx="1.5" fill="#c9d0bd"/>
+        <path d="M3 2L37 27" stroke="#41502f" stroke-width="3.6" stroke-linecap="round"/>
+      </svg></span>
+      <span class="pilltext">Nessun campo</span>
+    </div>
+  </div>
+
+  <!-- S2 · la Home dell'atleta, senza campo -->
+  <div class="scene" id="s2" style="width:640px;height:820px">
+    <div class="in notch"></div>
+    <div class="in clock">18:30</div>
+    <div class="in status">
+      <svg class="sigOff" width="40" height="28" viewBox="0 0 40 28" aria-hidden="true">
+        <rect x="2" y="18" width="6" height="8" rx="1.5" fill="#d3d9c9"/><rect x="11" y="13" width="6" height="13" rx="1.5" fill="#d3d9c9"/>
+        <rect x="20" y="8" width="6" height="18" rx="1.5" fill="#d3d9c9"/><rect x="29" y="3" width="6" height="23" rx="1.5" fill="#d3d9c9"/>
+        <path d="M3 2L37 27" stroke="#545e49" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><rect x="1.5" y="2.5" width="38" height="19" rx="5" fill="none" stroke="#1b2115" stroke-width="2.4"/><rect x="5" y="6" width="24" height="12" rx="2.5" fill="#1b2115"/><rect x="41.5" y="8.5" width="3" height="7" rx="1.5" fill="#1b2115"/></svg>
+    </div>
+    <div class="in lbl" style="left:44px;top:92px">Ciao, Luca</div>
+    <div class="in title" style="left:42px;top:126px;font-size:66px">Oggi: Giorno 2</div>
+    <div class="in rowsub" style="left:44px;top:198px">Forza · Settimana 3 di 5</div>
+    <div class="in dayh" style="left:44px;top:270px">Allenamento di oggi</div>
+    <div class="well" id="hr0" style="left:24px;top:310px;width:592px;height:132px">
+      <div class="abs rowlbl" style="left:26px;top:14px">Trazioni</div>
+      <div class="abs rowsub" style="left:26px;top:56px">Ramp 1 → @8</div>
+      <div class="abs rowsub" style="left:26px;top:90px">Back-off 3 × 3 · −10 kg dal ramping</div>
+    </div>
+    <div class="well" id="hr1" style="left:24px;top:454px;width:592px;height:96px">
+      <div class="abs rowlbl" style="left:26px;top:12px">Dip</div>
+      <div class="abs rowsub" style="left:26px;top:54px">4 × 5 · +45 kg · @7</div>
+    </div>
+    <div class="well" id="hr2" style="left:24px;top:562px;width:592px;height:96px">
+      <div class="abs rowlbl" style="left:26px;top:12px">Squat</div>
+      <div class="abs rowsub" style="left:26px;top:54px">4 × 5 · 125 kg · @7</div>
+    </div>
+    <div id="startRing" style="left:24px;top:690px;width:592px;height:96px;border-radius:48px;border:4px solid rgba(65,80,47,0.5)"></div>
+    <div class="btn" id="startBtn" style="left:24px;top:690px;width:592px">
+      <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 3.5v21a1.6 1.6 0 0 0 2.4 1.4l17-10.5a1.6 1.6 0 0 0 0-2.8l-17-10.5A1.6 1.6 0 0 0 5 3.5z" fill="#fff"/></svg>
+      Inizia allenamento
+    </div>
+  </div>
+
+  <!-- S3 · pillola: l'allenamento si prepara sul telefono -->
+  <div class="scene" id="s3" style="width:820px;height:132px">
+    <div class="in" id="prep1" style="left:0;top:0;width:820px;height:110px;display:flex;align-items:center;justify-content:center">
+      <span class="pilltext">Preparo l'allenamento sul telefono…</span>
+    </div>
+    <div id="prep2" style="left:0;top:0;width:820px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="prepChk"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#41502f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="pilltext">Pronto, anche senza rete</span>
+    </div>
+  </div>
+
+  <!-- S4 · l'allenamento: le serie già scritte, un tocco, il recupero -->
+  <div class="scene" id="s4" style="width:640px;height:1000px">
+    <div class="in notch"></div>
+    <div class="in clock">18:42</div>
+    <div class="in status">
+      <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true">
+        <rect x="2" y="18" width="6" height="8" rx="1.5" fill="#d3d9c9"/><rect x="11" y="13" width="6" height="13" rx="1.5" fill="#d3d9c9"/>
+        <rect x="20" y="8" width="6" height="18" rx="1.5" fill="#d3d9c9"/><rect x="29" y="3" width="6" height="23" rx="1.5" fill="#d3d9c9"/>
+        <path d="M3 2L37 27" stroke="#545e49" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><rect x="1.5" y="2.5" width="38" height="19" rx="5" fill="none" stroke="#1b2115" stroke-width="2.4"/><rect x="5" y="6" width="22" height="12" rx="2.5" fill="#1b2115"/><rect x="41.5" y="8.5" width="3" height="7" rx="1.5" fill="#1b2115"/></svg>
+    </div>
+    <div class="in" style="left:40px;top:92px;height:40px;display:flex;align-items:center;gap:6px;font-size:28px;font-weight:700;color:var(--muted)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#545e49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Home
+    </div>
+    <div class="chip" id="syncChip" style="right:24px;top:86px">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.5h10a4 4 0 0 0 1.2-7.8 5.6 5.6 0 0 0-10.6-1.7A4.8 4.8 0 0 0 7.2 18.5z" fill="none" stroke="#545e49" stroke-width="2.1" stroke-linejoin="round"/><path d="M3.5 3.5l17 17" stroke="#545e49" stroke-width="2.3" stroke-linecap="round"/></svg>
+      Salvato sul telefono
+    </div>
+    <div class="in lbl" style="left:44px;top:160px">Esercizio 1 di 3</div>
+    <div class="in title" style="left:42px;top:194px">Trazioni</div>
+    <div class="in rowsub" style="left:44px;top:270px">Recupero 2:00</div>
+    <div class="in" style="left:0;top:340px;width:640px;height:30px">
+      <span class="abs colh" style="left:170px;width:160px">Zavorra</span><span class="abs colh" style="left:342px;width:80px">Rep</span><span class="abs colh" style="left:434px;width:80px">RPE</span>
+    </div>
+    <div class="in dayh" style="left:44px;top:384px">Ramping · sali fino a @8</div>
+    <div class="in well setrow" id="row0" style="top:422px">
+      <span class="toptag">Top @8</span>
+      <div class="field" id="f0z" style="left:150px;width:160px"><span class="fval" id="v0z">+62,5 kg</span></div>
+      <div class="field" style="left:322px;width:80px"><span class="fval" id="v0r">1</span></div>
+      <div class="field" style="left:414px;width:80px"><span class="fval" id="v0e">8</span></div>
+      <div class="chk" id="k0"><svg width="32" height="32" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></div>
+    </div>
+    <div class="in dayh" style="left:44px;top:534px">Back-off · −10 kg dalla top</div>
+    <div class="in rowsub" id="boHint" style="left:44px;top:570px">−10 kg dalla top (+62,5 kg) → +52,5 kg</div>
+    <div id="hintLine" style="left:44px;top:606px;height:3px;width:0;border-radius:2px;background:linear-gradient(90deg,#d98e4a,#bd7b40)"></div>
+    <div class="in well setrow" id="row1" style="top:614px">
+      <span class="setlbl">Serie 2</span>
+      <div class="field" id="f1z" style="left:150px;width:160px"><span class="fval" id="v1z">+52,5 kg</span></div>
+      <div class="field" style="left:322px;width:80px"><span class="fval" id="v1r">3</span></div>
+      <div class="field" style="left:414px;width:80px"><span class="fval"></span></div>
+      <div class="chk" id="k1"><svg width="32" height="32" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></div>
+    </div>
+    <div class="in well setrow" id="row2" style="top:716px">
+      <span class="setlbl">Serie 3</span>
+      <div class="field" id="f2z" style="left:150px;width:160px"><span class="fval" id="v2z">+52,5 kg</span></div>
+      <div class="field" id="rep2" style="left:322px;width:80px"><div class="roll" id="rep2roll"><span id="rep2a">3</span><span id="rep2b">2</span></div></div>
+      <div class="field" style="left:414px;width:80px"><span class="fval"></span></div>
+      <div class="chk" id="k2"><svg width="32" height="32" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></div>
+    </div>
+    <div class="in well setrow" id="row3" style="top:818px">
+      <span class="setlbl">Serie 4</span>
+      <div class="field" id="f3z" style="left:150px;width:160px"><span class="fval" id="v3z">+52,5 kg</span></div>
+      <div class="field" style="left:322px;width:80px"><span class="fval" id="v3r">3</span></div>
+      <div class="field" style="left:414px;width:80px"><span class="fval"></span></div>
+      <div class="chk" id="k3"><svg width="32" height="32" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></div>
+    </div>
+    <div id="restBar" style="top:918px">
+      <svg class="abs" style="left:24px;top:16px" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 9v4.4l2.6 1.6M9.5 2.8h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="abs" style="left:68px;top:13px;font-size:28px;font-weight:700;color:#fff">Recupero</div>
+      <div class="abs num" id="restTime" style="right:30px;top:11px;font-size:42px;color:#fff;transform-origin:100% 50%">2:00</div>
+      <div class="abs" style="left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,0.16)"></div>
+      <div class="abs" id="restLine" style="left:0;bottom:0;height:5px;width:600px;background:linear-gradient(90deg,#d98e4a,#f2b879)"></div>
+    </div>
+  </div>
+
+  <!-- S5 · fine allenamento, ancora senza campo -->
+  <div class="scene" id="s5" style="width:640px;height:720px">
+    <div class="in notch"></div>
+    <div class="in clock">19:10</div>
+    <div class="in status">
+      <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true">
+        <rect x="2" y="18" width="6" height="8" rx="1.5" fill="#d3d9c9"/><rect x="11" y="13" width="6" height="13" rx="1.5" fill="#d3d9c9"/>
+        <rect x="20" y="8" width="6" height="18" rx="1.5" fill="#d3d9c9"/><rect x="29" y="3" width="6" height="23" rx="1.5" fill="#d3d9c9"/>
+        <path d="M3 2L37 27" stroke="#545e49" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true"><rect x="1.5" y="2.5" width="38" height="19" rx="5" fill="none" stroke="#1b2115" stroke-width="2.4"/><rect x="5" y="6" width="18" height="12" rx="2.5" fill="#1b2115"/><rect x="41.5" y="8.5" width="3" height="7" rx="1.5" fill="#1b2115"/></svg>
+    </div>
+    <div class="in title" style="left:42px;top:96px;font-size:62px">Termina allenamento</div>
+    <div class="in rowsub" style="left:44px;top:166px">Forza · Settimana 3 · Giorno 2</div>
+    <div class="in well" style="left:24px;top:250px;width:592px;height:100px">
+      <div class="abs rowlbl" style="left:26px;top:31px">Esercizi completati</div>
+      <div class="abs num" id="sumA" style="right:28px;top:26px;font-size:48px">3 di 3</div>
+    </div>
+    <div class="in well" style="left:24px;top:364px;width:592px;height:100px">
+      <div class="abs rowlbl" style="left:26px;top:31px">Serie fatte</div>
+      <div class="abs num" id="sumB" style="right:28px;top:26px;font-size:48px">12 di 12</div>
+    </div>
+    <div class="chip" id="syncChip2" style="left:24px;top:490px">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.5h10a4 4 0 0 0 1.2-7.8 5.6 5.6 0 0 0-10.6-1.7A4.8 4.8 0 0 0 7.2 18.5z" fill="none" stroke="#545e49" stroke-width="2.1" stroke-linejoin="round"/><path d="M3.5 3.5l17 17" stroke="#545e49" stroke-width="2.3" stroke-linecap="round"/></svg>
+      Salvato sul telefono
+    </div>
+    <div class="in btn" id="finishBtn" style="left:24px;top:584px;width:592px">Termina</div>
+  </div>
+
+  <!-- S6 · pillola: torna il campo, le serie partono -->
+  <div class="scene" id="s6" style="width:640px;height:132px">
+    <div class="in" id="netA" style="left:0;top:0;width:640px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <svg width="44" height="32" viewBox="0 0 40 28" aria-hidden="true">
+        <rect id="nb0" x="2" y="18" width="6" height="8" rx="1.5" fill="#fff"/><rect id="nb1" x="11" y="13" width="6" height="13" rx="1.5" fill="#fff"/>
+        <rect id="nb2" x="20" y="8" width="6" height="18" rx="1.5" fill="#fff"/><rect id="nb3" x="29" y="3" width="6" height="23" rx="1.5" fill="#fff"/>
+      </svg>
+      <span class="pilltext">Torna il campo</span>
+    </div>
+    <div id="netB" style="left:0;top:0;width:640px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="netChk"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#41502f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="pilltext">Serie inviate al coach</span>
+    </div>
+  </div>
+
+  <div id="touch"></div><div id="ripple"></div>
+</div>
+
+<script>
+'use strict';
+const CX = 540, CY = 760;
+const LOOP = 28.0;
+const E = {
+  lin: x => x,
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+  inCubic: x => x * x * x,
+  inQuad: x => x * x,
+  inOutCubic: x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outBack: x => { const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+};
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b, e = E.outCubic) => (t <= a ? 0 : t >= b ? 1 : e((t - a) / (b - a)));
+const lerp = (a, b, u) => a + (b - a) * u;
+const $ = id => document.getElementById(id);
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(c1, c2, u) { const a = rgb(c1), b = rgb(c2); return `rgb(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))})`; }
+// «Schiacciata» di un pulsante attorno al tocco: scende in 0,06 s e torna in 0,14 s
+function press(t, tc, depth = 0.045) {
+  if (t < tc - 0.06 || t > tc + 0.16) return 1;
+  if (t < tc) return 1 - depth * E.outCubic((t - (tc - 0.06)) / 0.06);
+  return 1 - depth * (1 - E.outCubic((t - tc) / 0.16));
+}
+
+/* ---------- la card (box): 28 s, i cambi partono in levare e si posano sul battito ---------- */
+const ST = {
+  dot: { w: 132, h: 132, r: 66, d: 1 },
+  p1:  { w: 720, h: 132, r: 66, d: 1 },
+  c2:  { w: 640, h: 820, r: 44, d: 0 },
+  p3:  { w: 820, h: 132, r: 66, d: 1 },
+  c4:  { w: 640, h: 1000, r: 44, d: 0 },
+  c5:  { w: 640, h: 720, r: 44, d: 0 },
+  p6:  { w: 640, h: 132, r: 66, d: 1 },
+};
+const TR = [
+  [0.12, 0.36, 'dot', 'p1'],
+  [3.00, 3.28, 'p1', 'c2'],
+  [6.50, 6.75, 'c2', 'p3'],
+  [8.50, 8.78, 'p3', 'c4'],
+  [17.50, 17.78, 'c4', 'c5'],
+  [21.00, 21.25, 'c5', 'p6'],
+  [24.00, 24.18, 'p6', 'dot'],
+];
+function boxAt(t) {
+  let cur = TR[0][2];
+  for (const [a, b, f, to] of TR) {
+    if (t < a) return { cy: CY, ...ST[cur] };
+    if (t <= b) {
+      const A = ST[f], B = ST[to];
+      const u = E.outQuint((t - a) / (b - a));
+      const ud = E.inOutCubic(clamp((t - a) / ((b - a) * 0.8)));
+      return { w: lerp(A.w, B.w, u), h: lerp(A.h, B.h, u), r: lerp(A.r, B.r, u), d: lerp(A.d, B.d, ud), cy: lerp(A.cy ?? CY, B.cy ?? CY, u) };
+    }
+    cur = to;
+  }
+  return { cy: CY, ...ST[cur] };
+}
+
+/* ---------- il filo in rame ---------- */
+const PH = (h, off) => ({ x: CX - 320 + 44, y: CY - h / 2 + off, w: 552, h: 2, p: 1, tr: 0 });
+const TH = {};
+function thStates(bar) {
+  Object.assign(TH, {
+    hide: { x: CX - 210, y: CY + 26, w: 420, h: 6, p: 0, tr: 1, o: 0 },
+    c2:   PH(820, 246),
+    p3a:  { x: CX - 200, y: CY + 26, w: 400, h: 6, p: 0.12, tr: 1 },
+    p3:   { x: CX - 200, y: CY + 26, w: 400, h: 6, p: 1, tr: 1 },
+    c4:   PH(1000, 318),
+    c5:   PH(720, 224),
+    p6a:  { x: CX - 170, y: CY + 26, w: 340, h: 6, p: 0.12, tr: 1 },
+    p6:   { x: CX - 170, y: CY + 26, w: 340, h: 6, p: 1, tr: 1 },
+    bar:  bar,
+  });
+}
+const THT = [
+  [3.00, 3.28, 'hide', 'c2'],
+  [6.50, 6.75, 'c2', 'p3a'],
+  [8.50, 8.78, 'p3', 'c4'],
+  [17.50, 17.78, 'c4', 'c5'],
+  [21.00, 21.25, 'c5', 'p6a'],
+  [24.00, 24.30, 'p6', 'bar'],
+];
+function threadAt(t) {
+  let cur = 'hide';
+  let st = null;
+  for (const [a, b, f, to] of THT) {
+    if (t < a) { st = { ...TH[cur] }; break; }
+    if (t <= b) {
+      const A = TH[f], B = TH[to];
+      const u = E.outQuint((t - a) / (b - a));
+      st = {};
+      for (const k of ['x', 'y', 'w', 'h', 'tr']) st[k] = lerp(A[k], B[k], u);
+      st.o = lerp(A.o === undefined ? 1 : A.o, B.o === undefined ? 1 : B.o, prog(t, a, a + (b - a) * 0.5, E.lin));
+      break;
+    }
+    cur = to;
+  }
+  if (!st) st = { ...TH[cur] };
+  if (st.o === undefined) st.o = 1;
+  // riempimento: pieno come linea delle card; nelle pillole si accorcia e si riempie
+  if (t < 6.50) st.p = 1;
+  else if (t < 6.75) st.p = lerp(1, 0.12, E.outQuint((t - 6.50) / 0.25));
+  else if (t < 8.50) st.p = lerp(0.12, 1, prog(t, 6.80, 7.62, E.inOutCubic));
+  else if (t < 21.00) st.p = 1;
+  else if (t < 21.25) st.p = lerp(1, 0.12, E.outQuint((t - 21.00) / 0.25));
+  else st.p = lerp(0.12, 1, prog(t, 21.25, 22.20, E.inOutCubic));
+  // il filo diventa la sbarra del simbolo, poi la sbarra vera prende il suo posto
+  if (t >= 24.30) st.o = 1 - prog(t, 24.30, 24.42, E.lin);
+  if (t < 3.0) st.o = 0;
+  return st;
+}
+
+/* ---------- scene: entrata e uscita ---------- */
+const SC = [
+  ['s1', 0.26, 3.00], ['s2', 3.14, 6.50], ['s3', 6.64, 8.50], ['s4', 8.64, 17.50], ['s5', 17.64, 21.00], ['s6', 21.14, 24.00],
+];
+const SCW = { s1: 720, s2: 640, s3: 820, s4: 640, s5: 640, s6: 640 };
+const kids = {};
+for (const [id] of SC) kids[id] = Array.from($(id).querySelectorAll(':scope > .in'));
+function enter(el, t, t0, dur = 0.26, dy = 14, blur = 10) {
+  const u = prog(t, t0, t0 + dur, E.outCubic);
+  el.style.opacity = u.toFixed(4);
+  el.style.filter = u < 1 ? `blur(${((1 - u) * blur).toFixed(2)}px)` : 'none';
+  el.style.translate = `0 ${((1 - u) * dy).toFixed(2)}px`;
+  return u;
+}
+function pop(el, t, t0, dur = 0.22, from = 0.86) {
+  const u = clamp((t - t0) / dur);
+  const s = u <= 0 ? from : lerp(from, 1, E.outBack(u));
+  el.style.opacity = clamp(u * 1.6).toFixed(4);
+  el.style.scale = s.toFixed(4);
+  return u;
+}
+
+/* ---------- logo ---------- */
+const LK = { s: 400 / 136.701, left: CX - 200, top: CY - 147.95 * (400 / 136.701) / 2 };
+function placeLogo() {
+  const s = LK.s;
+  const mk = $('mark'), wd = $('word');
+  const mx = LK.left + (16 + 8.571 - 0.218) * s, my = LK.top + (14.92 - 14.92) * s;
+  Object.assign(mk.style, { left: mx + 'px', top: my + 'px', width: 88 * s + 'px', height: 89.59 * s + 'px' });
+  const ws = 0.609 * s;
+  const wx = LK.left + (1.218 - 2 * 0.609 - 0.218) * s, wy = LK.top + (129.594 - 12 * 0.609 - 14.92) * s;
+  Object.assign(wd.style, { left: wx + 'px', top: wy + 'px', width: 225.2 * ws + 'px', height: 67 * ws + 'px' });
+  // sbarra del simbolo in coordinate del palco (x da 17 a 103, y da 22,6 a 28,6 nel simbolo)
+  return { x: mx + (17 - 16) * s, y: my + (22.6 - 14.92) * s, w: 86 * s, h: 6 * s, p: 1, tr: 0 };
+}
+
+/* ---------- chiusura: sito e pulsante sotto il logo ---------- */
+const END = { shift: 0, siteTop: 0, ctaTop: 0, ctaLeft: 0, ctaW: 0, ctaH: 100 };
+function placeEnd() {
+  const s = LK.s, ws = 0.609 * s;
+  const markTop = parseFloat($('mark').style.top) + (17 - 14.92) * s;   // cima delle braccia del simbolo
+  const wordBottom = parseFloat($('word').style.top) + (53 + 12) * ws; // fondo del disco nella scritta
+  const site = $('site'), cta = $('cta');
+  END.siteTop = wordBottom + 50;
+  END.ctaTop = END.siteTop + site.offsetHeight + 34;
+  END.ctaW = cta.offsetWidth; END.ctaH = cta.offsetHeight;
+  END.ctaLeft = CX - END.ctaW / 2;
+  // il gruppo logo + sito + pulsante resta centrato dove stanno le card
+  END.shift = Math.round((markTop + END.ctaTop + END.ctaH) / 2 - CY);
+}
+// spostamento verso l'alto per far posto, poi ritorno alla posa dell'inizio (il loop resta senza stacchi)
+const endShift = t => -END.shift * (prog(t, 24.90, 25.40, E.inOutCubic) - prog(t, 27.44, 27.86, E.inOutCubic));
+
+/* ---------- tocchi sul telefono ---------- */
+const TAPS = [
+  { t: 6.25, n: 'start' }, { t: 10.75, n: 'k0' }, { t: 12.25, n: 'k1' }, { t: 13.25, n: 'rep2' },
+  { t: 14.25, n: 'k2' }, { t: 15.25, n: 'k3' }, { t: 20.75, n: 'finish' },
+];
+let TGT = {};
+// spunte delle serie e partenze del recupero (la spunta fa ripartire il recupero scritto dal coach)
+const CHECKS = [10.75, 12.25, 14.25, 15.25];
+const REST_FROM = CHECKS.map(c => c + 0.10);
+const REST_S = 120;
+
+function render(t) {
+  /* box */
+  const b = boxAt(t);
+  const box = $('box');
+  const boxOpacity = t < 0.09 ? 0 : t < 0.15 ? (t - 0.09) / 0.06 : (t > 24.14 ? 1 - prog(t, 24.14, 24.30, E.lin) : 1);
+  const endScale = t > 24.14 ? lerp(1, 0.55, prog(t, 24.14, 24.32, E.inCubic)) : 1;
+  Object.assign(box.style, {
+    left: (CX - b.w / 2) + 'px', top: (b.cy - b.h / 2) + 'px', width: b.w + 'px', height: b.h + 'px',
+    borderRadius: b.r + 'px', background: mix('#ffffff', '#41502f', b.d), opacity: boxOpacity.toFixed(4),
+    border: `2px solid rgba(211,217,201,${(1 - b.d).toFixed(3)})`,
+    boxShadow: `0 2px 4px rgba(20,24,16,${(0.05 * (1 - b.d)).toFixed(3)}), 0 44px 80px -40px rgba(${Math.round(lerp(20, 65, b.d))},${Math.round(lerp(24, 80, b.d))},${Math.round(lerp(16, 47, b.d))},${lerp(0.30, 0.6, b.d).toFixed(3)})`,
+    scale: endScale.toFixed(4), filter: t > 24.14 ? `blur(${(prog(t, 24.14, 24.30, E.lin) * 8).toFixed(2)}px)` : 'none',
+  });
+  const top = b.cy - b.h / 2;
+
+  /* filo in rame */
+  const th = threadAt(t);
+  const thr = $('thread');
+  Object.assign(thr.style, { left: th.x + 'px', top: th.y + 'px', width: th.w + 'px', height: th.h + 'px', opacity: th.o.toFixed(4), borderRadius: (th.h / 2) + 'px' });
+  thr.firstElementChild.style.opacity = th.tr.toFixed(3);
+  thr.lastElementChild.style.width = (th.p * 100).toFixed(3) + '%';
+  thr.lastElementChild.style.background = `linear-gradient(90deg, ${mix('#d9a06a', '#f2b879', b.d)} 0%, ${mix('#c4864b', '#d98e4a', b.d)} 55%, ${mix('#b0703a', '#bd7b40', b.d)} 100%)`;
+
+  /* scene */
+  for (const [id, tin, tout] of SC) {
+    const el = $(id);
+    const on = t >= tin - 0.01 && t <= tout + 0.14;
+    el.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    el.style.left = (CX - SCW[id] / 2) + 'px';
+    el.style.top = top + 'px';
+    const sh = parseFloat(el.style.height);
+    const ix = Math.max(0, (SCW[id] - b.w) / 2), ib = Math.max(0, sh - b.h);
+    el.style.clipPath = `inset(0px ${ix.toFixed(2)}px ${ib.toFixed(2)}px ${ix.toFixed(2)}px round ${b.r.toFixed(2)}px)`;
+    const out = prog(t, tout, tout + 0.12, E.lin);
+    el.style.opacity = (1 - out).toFixed(4);
+    el.style.filter = out > 0 ? `blur(${(out * 12).toFixed(2)}px)` : 'none';
+    kids[id].forEach((k, i) => enter(k, t, tin + i * 0.045));
+  }
+
+  /* S1: «Palestra in cantina» diventa «Nessun campo» */
+  {
+    const sw = prog(t, 1.55, 1.69, E.lin);
+    const a = $('hookA');
+    if (t >= 1.55) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('hookB'), bi = prog(t, 1.59, 1.75, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+    pop($('hookIcon'), t, 1.62, 0.28, 0.6);
+  }
+
+  /* S2: l'icona senza campo lampeggia, gli esercizi entrano uno per battito, poi il pulsante e il tocco */
+  {
+    const sig = document.querySelector('#s2 .sigOff');
+    const blink = (t > 3.45 && t < 3.95) ? 0.3 + 0.7 * Math.abs(Math.cos(Math.PI * (t - 3.45) * 2)) : 1;
+    sig.style.opacity = blink.toFixed(3);
+    [3.75, 4.25, 4.75].forEach((t0, i) => enter($('hr' + i), t, t0 - 0.06, 0.30, 34, 10));
+    const btn = $('startBtn');
+    const bu = clamp((t - 5.19) / 0.30);
+    btn.style.opacity = clamp(bu * 1.8).toFixed(4);
+    btn.style.scale = ((bu <= 0 ? 0.82 : lerp(0.82, 1, E.outBack(bu))) * press(t, 6.25, 0.05)).toFixed(4);
+    // un anello che si allarga dal pulsante, come un invito al tocco
+    const ru = clamp((t - 5.75) / 0.45), g = 20 * E.outCubic(ru);
+    Object.assign($('startRing').style, {
+      left: (24 - g).toFixed(2) + 'px', top: (690 - g).toFixed(2) + 'px',
+      width: (592 + 2 * g).toFixed(2) + 'px', height: (96 + 2 * g).toFixed(2) + 'px',
+      borderRadius: (48 + g).toFixed(2) + 'px',
+      opacity: t < 5.75 || ru >= 1 ? '0' : (0.9 * (1 - ru)).toFixed(3),
+    });
+  }
+
+  /* S3: «Preparo l'allenamento sul telefono…» diventa «Pronto, anche senza rete» */
+  {
+    const sw = prog(t, 7.62, 7.76, E.lin);
+    const p1 = $('prep1');
+    if (t >= 7.62) { p1.style.opacity = (1 - sw).toFixed(3); p1.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const p2 = $('prep2'), pi = prog(t, 7.66, 7.82, E.lin);
+    p2.style.opacity = pi.toFixed(3);
+    p2.style.filter = pi < 1 ? `blur(${((1 - pi) * 8).toFixed(2)}px)` : 'none';
+    pop($('prepChk'), t, 7.70, 0.26, 0.5);
+  }
+
+  /* S4: le serie già scritte in grigio, un tocco per serie, il recupero che riparte */
+  {
+    // il back-off calcolato dalla top: il bordo della top in rame, la riga sotto la spiegazione, poi i tre carichi
+    const hot = (a, b) => prog(t, a, a + 0.15, E.outCubic) * (1 - prog(t, b, b + 0.2, E.lin));
+    $('f0z').style.borderColor = mix('#d3d9c9', '#bd7b40', hot(9.75, 10.55));
+    const hw = $('boHint').offsetWidth;
+    $('hintLine').style.width = (hw * prog(t, 9.90, 10.22, E.inOutCubic)).toFixed(2) + 'px';
+    $('hintLine').style.opacity = (1 - prog(t, 11.55, 11.85, E.lin)).toFixed(3);
+    for (const i of [1, 2, 3]) {
+      $('f' + i + 'z').style.borderColor = mix('#d3d9c9', '#bd7b40', hot(10.12 + (i - 1) * 0.06, 10.55));
+      const k = 1 + 0.07 * Math.sin(Math.PI * clamp((t - 10.12 - (i - 1) * 0.06) / 0.3));
+      $('v' + i + 'z').style.scale = k.toFixed(4);
+    }
+    // spunte: il cerchio si riempie, i numeri grigi diventano scuri
+    const rows = [['v0z', 'v0r', 'v0e'], ['v1z', 'v1r'], ['v2z'], ['v3z', 'v3r']];
+    CHECKS.forEach((tc, i) => {
+      const k = $('k' + i);
+      const f = prog(t, tc, tc + 0.14, E.outCubic);
+      k.style.background = mix('#ffffff', '#41502f', f);
+      k.style.borderColor = mix('#d3d9c9', '#41502f', f);
+      k.style.scale = (press(t, tc, 0.10) * (1 + 0.08 * Math.sin(Math.PI * clamp((t - tc - 0.04) / 0.24)))).toFixed(4);
+      k.querySelector('path').setAttribute('stroke-dashoffset', (30 * (1 - prog(t, tc + 0.05, tc + 0.22, E.outCubic))).toFixed(2));
+      const dark = prog(t, tc, tc + 0.12, E.lin);
+      for (const id of rows[i]) $(id).style.color = mix('#8e9a80', '#1b2115', dark);
+    });
+    // serie 3: tocco sulle rep, il 3 scorre via e arriva il 2 (scritto dall'atleta: subito scuro)
+    const r2 = $('rep2');
+    const focus = prog(t, 13.25, 13.33, E.lin) * (1 - prog(t, 14.15, 14.30, E.lin));
+    r2.style.borderColor = mix('#d3d9c9', '#41502f', focus);
+    r2.style.borderWidth = focus > 0.01 ? '3px' : '2px';
+    const roll = prog(t, 13.40, 13.60, E.inOutCubic);
+    $('rep2roll').style.translate = `0 ${(-60 * roll).toFixed(2)}px`;
+    $('rep2a').style.color = '#8e9a80';
+    $('rep2b').style.color = '#1b2115';
+    // «Salvato sul telefono» alla prima spunta
+    const chip = $('syncChip');
+    pop(chip, t, 10.90, 0.26, 0.7);
+    // barra del recupero: entra alla prima spunta e riparte a ogni serie
+    const bar = $('restBar');
+    const bi = prog(t, 10.95, 11.25, E.outCubic);
+    bar.style.opacity = clamp(bi * 1.4).toFixed(3);
+    bar.style.translate = `0 ${((1 - bi) * 46).toFixed(2)}px`;
+    let from = REST_FROM[0];
+    for (const r of REST_FROM) if (t >= r) from = r;
+    const el = Math.max(0, t - from);
+    const secs = REST_S - Math.floor(el);
+    $('restTime').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+    let pulse = 1;
+    for (const r of REST_FROM.slice(1)) pulse = Math.max(pulse, 1 + 0.12 * Math.sin(Math.PI * clamp((t - r) / 0.28)));
+    $('restTime').style.scale = pulse.toFixed(4);
+    $('restLine').style.width = (600 * (1 - el / REST_S)).toFixed(2) + 'px';
+  }
+
+  /* S5: il riepilogo, poi il tocco su «Termina» */
+  {
+    pop($('sumA'), t, 18.25, 0.28, 0.7);
+    pop($('sumB'), t, 18.75, 0.28, 0.7);
+    pop($('syncChip2'), t, 19.25, 0.26, 0.7);
+    $('finishBtn').style.scale = press(t, 20.75, 0.05).toFixed(4);
+  }
+
+  /* S6: le tacche del campo si accendono, poi «Serie inviate al coach» */
+  {
+    [21.40, 21.58, 21.76, 21.94].forEach((t0, i) => {
+      const u = prog(t, t0, t0 + 0.14, E.outCubic);
+      const el = $('nb' + i);
+      el.style.opacity = lerp(0.32, 1, u).toFixed(3);
+    });
+    const sw = prog(t, 22.25, 22.39, E.lin);
+    const a = $('netA');
+    if (t >= 22.25) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('netB'), bi = prog(t, 22.29, 22.45, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+    pop($('netChk'), t, 22.33, 0.26, 0.5);
+  }
+
+  /* logo all'inizio e alla fine */
+  {
+    const mk = $('mark'), wd = $('word');
+    if (t < 1) {
+      const u = prog(t, 0.04, 0.17, E.inCubic);
+      for (const el of [mk, wd]) { el.style.opacity = (1 - u).toFixed(4); el.style.scale = lerp(1, 0.86, u).toFixed(4); el.style.filter = u > 0 ? `blur(${(u * 14).toFixed(2)}px)` : 'none'; el.style.translate = '0 0'; }
+      mk.style.transformOrigin = `${(CX - parseFloat(mk.style.left))}px ${(CY - parseFloat(mk.style.top))}px`;
+      wd.style.transformOrigin = `${(CX - parseFloat(wd.style.left))}px ${(CY - parseFloat(wd.style.top))}px`;
+    } else {
+      const sh = endShift(t);
+      const m = clamp((t - 24.12) / 0.40);
+      mk.style.opacity = prog(t, 24.12, 24.28, E.lin).toFixed(4);
+      mk.style.scale = (m <= 0 ? 0.72 : lerp(0.72, 1, E.outBack(m))).toFixed(4);
+      mk.style.filter = t < 24.36 ? `blur(${((1 - prog(t, 24.12, 24.36, E.outCubic)) * 10).toFixed(2)}px)` : 'none';
+      mk.style.transformOrigin = '50% 50%';
+      mk.style.translate = `0 ${sh.toFixed(2)}px`;
+      const w = prog(t, 24.62, 24.90, E.outCubic);
+      wd.style.opacity = w.toFixed(4);
+      wd.style.scale = '1';
+      wd.style.translate = `0 ${((1 - w) * 26 + sh).toFixed(2)}px`;
+      wd.style.filter = w < 1 ? `blur(${((1 - w) * 8).toFixed(2)}px)` : 'none';
+    }
+  }
+
+  /* chiusura: talyon.it e pulsante «Seguici», poi via prima del loop */
+  {
+    const sh = endShift(t);
+    const site = $('site'), cta = $('cta'), ring = $('ctaRing'), shine = $('ctaShine');
+    const si = prog(t, 25.12, 25.42, E.outCubic), so = prog(t, 27.38, 27.56, E.lin);
+    site.style.top = (END.siteTop + sh).toFixed(2) + 'px';
+    site.style.opacity = (si * (1 - so)).toFixed(4);
+    site.style.filter = si < 1 || so > 0 ? `blur(${((1 - si) * 10 + so * 10).toFixed(2)}px)` : 'none';
+    site.style.translate = `0 ${((1 - si) * 18).toFixed(2)}px`;
+    const ci = clamp((t - 25.36) / 0.28), co = prog(t, 27.36, 27.54, E.lin);
+    const beat = 1 + 0.035 * Math.sin(Math.PI * clamp((t - 26.25) / 0.3));   // piccolo battito sul crash
+    const cs = (ci <= 0 ? 0.8 : lerp(0.8, 1, E.outBack(ci))) * beat * (1 - 0.06 * co);
+    Object.assign(cta.style, {
+      left: END.ctaLeft + 'px', top: (END.ctaTop + sh).toFixed(2) + 'px',
+      opacity: (clamp(ci * 1.6) * (1 - co)).toFixed(4), scale: cs.toFixed(4),
+      filter: co > 0 ? `blur(${(co * 10).toFixed(2)}px)` : 'none',
+    });
+    // riflesso che attraversa il pulsante e anello che si allarga, sul battere del crash
+    const sx = prog(t, 26.25, 26.80, E.inOutCubic);
+    shine.style.translate = `${lerp(-150, END.ctaW + 60, sx).toFixed(1)}px 0`;
+    shine.style.opacity = t > 26.25 && t < 26.80 ? 1 : 0;
+    const ru = clamp((t - 26.25) / 0.75), g = 30 * E.outCubic(ru);
+    Object.assign(ring.style, {
+      left: (END.ctaLeft - g).toFixed(2) + 'px', top: (END.ctaTop + sh - g).toFixed(2) + 'px',
+      width: (END.ctaW + 2 * g).toFixed(2) + 'px', height: (END.ctaH + 2 * g).toFixed(2) + 'px',
+      borderRadius: (END.ctaH / 2 + g).toFixed(2) + 'px',
+      opacity: t < 26.25 || ru >= 1 ? '0' : (0.9 * (1 - ru)).toFixed(3),
+    });
+  }
+
+  /* tocchi */
+  {
+    const touch = $('touch'), rip = $('ripple');
+    touch.style.opacity = 0; rip.style.opacity = 0;
+    for (const tp of TAPS) {
+      const p = TGT[tp.n];
+      if (!p) continue;
+      if (t >= tp.t - 0.30 && t <= tp.t + 0.30) {
+        const a = prog(t, tp.t - 0.30, tp.t - 0.14, E.outCubic) * (1 - prog(t, tp.t + 0.06, tp.t + 0.24, E.lin));
+        const s = (t < tp.t ? lerp(1.25, 1, prog(t, tp.t - 0.30, tp.t - 0.04, E.outCubic)) : 1) * press(t, tp.t, 0.14);
+        Object.assign(touch.style, { left: (p[0] - 32) + 'px', top: (p[1] - 32) + 'px', opacity: a.toFixed(3), scale: s.toFixed(3) });
+      }
+      if (t >= tp.t && t <= tp.t + 0.36) {
+        const u = clamp((t - tp.t) / 0.36);
+        const sz = lerp(60, 160, E.outCubic(u));
+        Object.assign(rip.style, { left: (p[0] - sz / 2) + 'px', top: (p[1] - sz / 2) + 'px', width: sz + 'px', height: sz + 'px', opacity: (0.9 * (1 - u)).toFixed(3) });
+      }
+    }
+  }
+}
+
+/* misure: centri dei bersagli nelle pose ferme */
+function centerOf(id) { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function measure() {
+  render(6.0); TGT.start = centerOf('startBtn');
+  render(10.5); for (let i = 0; i < 4; i++) TGT['k' + i] = centerOf('k' + i); TGT.rep2 = centerOf('rep2');
+  render(20.5); TGT.finish = centerOf('finishBtn');
+}
+
+window.render = render;
+document.fonts.ready.then(() => {
+  const bar = placeLogo();
+  thStates(bar);
+  placeEnd();
+  const mk = $('mark');
+  ST.dot.cy = parseFloat(mk.style.top) + parseFloat(mk.style.height) / 2;
+  measure();
+  const q = new URLSearchParams(location.search);
+  render(q.has('t') ? parseFloat(q.get('t')) : 0);
+  window.__targets = TGT;
+  window.__ready = true;
+});
+</script>
+</body>
+</html>

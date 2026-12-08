@@ -1,0 +1,20 @@
+Talyon · R04 «Palestra senza campo» nello stile «card che si trasforma» (8 dicembre 2026)
+
+composition.html  l'animazione: una pagina HTML calcolata fotogramma per fotogramma (window.render(t)), 1080×1920, 28 s.
+                  Luca si allena senza campo: Home, «Inizia allenamento», le serie già scritte in grigio, una spunta per
+                  serie con il recupero che riparte, «Salvato sul telefono», «Termina», poi torna il campo e le serie partono.
+music.py          la musica (120 BPM, fa maggiore, 28 s, loop, disturbo su «Nessun campo», tocchi sulle spunte):
+                  python3 music.py out/musica.wav
+render.py         il render di un pezzo: python3 render.py 0 840 out/part1.mp4 (Chrome + ffmpeg, 60 fps)
+preview.py        fotogrammi di prova: python3 preview.py 10.3,16.5 out/prova.jpg 2 0.4
+crop.py           ritagli a misura piena: python3 crop.py 10.3,16.5 200,250,880,1270 out/ritaglio.jpg
+fonts/            Manrope e Barlow Condensed (pacchetti @fontsource, come nell'app)
+
+Unione: ffmpeg concat delle due parti (0-840 e 840-1680), poi l'audio in AAC 256k con -c:v copy.
+Copertina: il fotogramma a 16,5 s (le quattro serie spuntate, «Salvato sul telefono» e il recupero).
+
+Testi dell'app usati (src/locales/it.json): «Ciao, Luca», «Oggi: Giorno 2», «Allenamento di oggi», «Inizia allenamento»,
+«Home», «Esercizio 1 di 3», «Recupero 2:00», «Ramping · sali fino a @8», «Top @8», «Back-off · −10 kg dalla top»,
+«−10 kg dalla top (+62,5 kg) → +52,5 kg», «Serie 2», «Zavorra», «Rep», «RPE», «Recupero», «Salvato sul telefono»,
+«Termina allenamento», «Esercizi completati», «Serie fatte», «3 di 3», «Termina». Le righe compatte della Home
+(«Ramp 1 → @8», «Back-off 3 × 3 · −10 kg dal ramping») seguono src/features/programs/compact.ts.
