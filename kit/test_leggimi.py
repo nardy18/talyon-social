@@ -35,6 +35,16 @@ class TestLeggimi(unittest.TestCase):
         self.assertNotIn("non fare il reel", passo(6))
         self.assertTrue((pathlib.Path(__file__).resolve().parent / "reel-card" / "strumenti" / "video.py").exists())
 
+    def test_serie_come_nell_app(self):
+        """Nei caroselli «più dura» in rosso, «più facile» in blu e «diverso» in viola, come la revisione della sessione."""
+        stile = (pathlib.Path(__file__).resolve().parent / "stile.css").read_text()
+        for colore in ("#F6ABA3", "#7AB8FF", "#D0A9FF"):
+            self.assertIn(colore, stile)
+        self.assertIn(".pill.diverso", stile)
+        self.assertNotIn("#B5D69A", stile)
+        self.assertIn("«Più dura»", LEGGIMI)
+        self.assertIn("mai «più difficile»", LEGGIMI)
+
     def test_fatti_del_reel_dall_app(self):
         """Testi, schermate e colori si prendono dal repository dell'app, in sola lettura e senza aprire i file .env."""
         self.assertIn("`nardy18/talyon` in sola lettura", passo(6))
