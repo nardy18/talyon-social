@@ -1,6 +1,6 @@
 App per coach di streetlifting e calisthenics: vedi a colpo d'occhio come sono andate le serie.
 
-Nella vista del coach ogni serie si colora rispetto a quella che hai scritto: rosso con la freccia su se è stata più difficile, verde con la freccia giù se è stata più facile. Tocchi la cella e rivedi il prescritto.
+Nella vista del coach ogni serie si colora rispetto a quella che hai scritto: rosso con la freccia su se è stata più dura, blu con la freccia giù se è stata più facile. Tocchi la cella e rivedi il prescritto.
 
 Seguici per non perdere l'anteprima gratuita.
 

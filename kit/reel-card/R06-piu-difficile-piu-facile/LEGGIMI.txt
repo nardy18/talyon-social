@@ -1,0 +1,23 @@
+Talyon · R06 «Più dura, più facile» nello stile «card che si trasforma» (8 dicembre 2026)
+
+composition.html  l'animazione: una pagina HTML calcolata fotogramma per fotogramma (window.render(t)), 1080×1920, 28 s.
+                  Il gancio «Back-off 3 × 3 @8» → «Ha fatto quello che avevi scritto?», la sessione di Luca vista dal coach
+                  (la quarta serie di back-off in rosso, il clic apre «Prescritto: @8»), la sessione di Anna (due serie in blu,
+                  un carico in viola, due clic sui prescritti), la legenda, poi «Ogni serie, a colpo d'occhio.» e
+                  «Cosa cambiare, lo decidi tu.». Le card delle sessioni si aprono verso il basso quando arriva la tabella.
+music.py          la musica (120 BPM, la minore, 28 s, loop, clic del cursore): python3 music.py out/musica.wav
+render.py         il render di un pezzo: python3 render.py 0 840 out/part1.mp4 (Chrome + ffmpeg, 60 fps)
+preview.py        fotogrammi di prova: python3 preview.py 6.8,9.6 out/prova.jpg 2 0.4
+crop.py           ritagli a misura piena: python3 crop.py 9.6 80,330,1000,1200 out/ritaglio.jpg
+fonts/            Manrope e Barlow Condensed (pacchetti @fontsource, come nell'app)
+
+Unione: ffmpeg concat delle due parti (0-840 e 840-1680), poi l'audio in AAC 256k con -c:v copy.
+Copertina: il fotogramma a 9,6 s (la serie più dura di Luca col prescritto aperto).
+
+Colori del tema chiaro dell'app (src/theme/tokens.css): più dura testo #a8372d su #e0564a al 16%, più facile #1d64b0 al 16%,
+diversa #6d3fb0 al 16%; icone ChevronsUp, ChevronsDown e Diff come nella revisione della sessione.
+Testi dell'app usati (src/locales/it.json e SessionReviewPage): «Settimana 4 · Giorno 2», «Ramp 1 → @8 · Back-off 3 × 3 @8 ·
+−10 kg dal ramping» (forma abbreviata della prescrizione), «3 di 3 serie fatte · 1 di ramping», «1 più dura», «RPE medio 8,5
+(prescritto 8)», «4 di 4 serie fatte», «2 più facili», «RIR medio 2,5 (prescritto 2)», le colonne «Serie», «Rep / Tempo»,
+«Carico», «RPE / RIR», i tipi «Ramping» e «Back-off», «Prescritto: …», «Legenda», «Più dura del prescritto», «Più facile del
+prescritto», «Diverso dal prescritto». Le medie sono calcolate come in review.ts (anche la serie di ramping, che ha un esito).

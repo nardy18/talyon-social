@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Talyon · R06 «Più dura, più facile» · card che si trasforma</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  --bg: #eef0e9; --card: #ffffff; --well: #eef0e9; --surface2: #e4e8dd; --border: #d3d9c9; --border-strong: #8e9a80;
+  --text: #1b2115; --muted: #545e49; --text3: #6b7560; --brand: #41502f; --copper: #bd7b40;
+  --harder: #a8372d; --easier: #1d64b0; --diff: #6d3fb0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: 'Manrope', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.abs { position: absolute; }
+#box { position: absolute; z-index: 1; }
+#thread { position: absolute; z-index: 2; border-radius: 6px; overflow: hidden; }
+#thread .track { position: absolute; inset: 0; background: rgba(255,255,255,0.16); }
+#thread .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.scene { position: absolute; z-index: 3; left: 0; top: 0; }
+.scene > * { position: absolute; }
+.logo { position: absolute; z-index: 4; overflow: visible; }
+#cursor { position: absolute; z-index: 20; left: 0; top: 0; width: 46px; height: 64px; transform-origin: 4px 4px; }
+
+/* testi */
+.lbl { font-size: 28px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; letter-spacing: 0.005em; white-space: nowrap; }
+.presc { font-size: 27px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.pilltext { color: #fff; font-size: 34px; font-weight: 650; white-space: nowrap; letter-spacing: 0.005em; }
+.okc { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* riepilogo dell'esercizio, come nella revisione della sessione */
+.sum { display: flex; flex-wrap: wrap; column-gap: 34px; row-gap: 8px; }
+.sum > span { display: inline-flex; align-items: center; gap: 6px; font-size: 27px; font-weight: 650; white-space: nowrap; line-height: 40px; }
+.sum > span.h { color: var(--harder); }
+.sum > span.e { color: var(--easier); }
+
+/* tabella delle serie */
+.th { position: absolute; top: 0; font-size: 23px; font-weight: 700; color: var(--text3); white-space: nowrap; }
+.line { height: 2px; background: var(--surface2); }
+.row > * { position: absolute; }
+.setn { font-size: 31px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.kind { font-size: 22px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.cellv { height: 56px; padding: 0 12px; border-radius: 14px; display: inline-flex; align-items: center; font-size: 31px; font-weight: 700;
+  font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.cellv .ic { display: inline-flex; align-items: center; overflow: hidden; width: 0; height: 30px; flex-shrink: 0; }
+.cellv .ic svg { flex-shrink: 0; }
+.planned { font-size: 26px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+/* legenda */
+.leg { display: flex; align-items: center; gap: 26px; }
+.leg .cellv { min-width: 0; }
+.legt { font-size: 30px; font-weight: 750; white-space: nowrap; }
+
+/* chiusura: sito e pulsante */
+#site { position: absolute; z-index: 4; left: 0; top: 0; width: 1080px; text-align: center; font-size: 46px; font-weight: 800;
+  letter-spacing: 0.01em; color: var(--text); white-space: nowrap; }
+#cta { position: absolute; z-index: 4; left: 0; top: 0; height: 100px; padding: 0 52px 0 42px; border-radius: 50px; display: flex; align-items: center;
+  gap: 16px; background: var(--brand); color: #fff; font-size: 38px; font-weight: 800; white-space: nowrap; overflow: hidden;
+  box-shadow: 0 18px 32px -16px rgba(65,80,47,0.8); }
+#ctaShine { position: absolute; left: 0; top: -24px; bottom: -24px; width: 96px; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.34), rgba(255,255,255,0)); }
+#ctaRing { position: absolute; z-index: 3; left: 0; top: 0; border: 4px solid rgba(65,80,47,0.5); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Logo: simbolo e scritta del lockup verticale per fondo chiaro -->
+  <svg id="mark" class="logo" viewBox="16 14.92 88 89.59" aria-hidden="true">
+    <defs>
+      <linearGradient id="cuBar" gradientUnits="userSpaceOnUse" x1="0" y1="22.6" x2="0" y2="28.6"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="cuRim" gradientUnits="userSpaceOnUse" x1="51.5" y1="85.5" x2="68.5" y2="102.5"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="cuFace" gradientUnits="userSpaceOnUse" x1="53" y1="87" x2="67" y2="101"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M26.98 22.6L20 22.6A3 3 0 0 0 20 28.6L28.62 28.6ZM40.19 22.6L79.81 22.6L78.68 28.6L41.32 28.6ZM93.02 22.6L100 22.6A3 3 0 0 1 100 28.6L91.38 28.6Z" fill="url(#cuBar)"/>
+    <path d="M50.5 94.01a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM57.7 94.01a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z" fill="url(#cuRim)" fill-rule="evenodd"/>
+    <path d="M52.4 94.01a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0ZM56.6 94.01a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="url(#cuFace)" fill-rule="evenodd"/>
+    <path d="M60 55.55L42.55 43.13L38.13 19.8A5 5 0 0 0 28.39 22.05L35.03 46.36A4 4 0 0 0 36.63 48.73L51.76 59.16L54.66 84.4A11 11 0 0 1 65.34 84.4L68.24 59.16L83.37 48.73A4 4 0 0 0 84.97 46.36L91.61 22.05A5 5 0 0 0 81.87 19.8L77.45 43.13Z" fill="#242B1D"/>
+  </svg>
+  <svg id="word" class="logo" viewBox="-2 -12 225.2 67" aria-hidden="true">
+    <defs>
+      <linearGradient id="wmBar" gradientUnits="userSpaceOnUse" x1="0" y1="-5.2" x2="0" y2="0"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="wmRim" gradientUnits="userSpaceOnUse" x1="110.8" y1="40.9" x2="122.2" y2="52.3"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="wmFace" gradientUnits="userSpaceOnUse" x1="112" y1="42.1" x2="121" y2="51.1"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M95.16 -5.2L93.09 -5.2A2.6 2.6 0 0 0 93.09 0L96.52 0ZM106.15 -5.2L126.83 -5.2L125.79 0L107.19 0ZM137.82 -5.2L139.89 -5.2A2.6 2.6 0 0 1 139.89 0L136.46 0Z" fill="url(#wmBar)"/>
+    <path d="M110.09 46.6a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM114.89 46.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z" fill="url(#wmRim)" fill-rule="evenodd"/>
+    <path d="M111.39 46.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0ZM114.09 46.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#wmFace)" fill-rule="evenodd"/>
+    <path d="M0 0L36 0L36 6.4L21.6 6.4L21.6 40L14.4 40L14.4 6.4L0 6.4ZM31.85 40L48.15 0L55.55 0L71.85 40L64.29 40L60.87 31.6L42.83 31.6L39.41 40ZM51.85 9.47L58.34 25.4L45.36 25.4ZM76.1 0L83.3 0L83.3 33.6L103.1 33.6L103.1 40L76.1 40ZM187.19 0L195.52 0L213.99 28.78L213.99 0L221.19 0L221.19 40L212.86 40L194.39 11.22L194.39 40L187.19 40ZM138.54 20a20.6 20.6 0 1 0 41.2 0a20.6 20.6 0 1 0 -41.2 0ZM145.94 20a13.2 13.2 0 1 0 26.4 0a13.2 13.2 0 1 0 -26.4 0Z" fill="#242B1D" fill-rule="evenodd"/>
+    <path d="M116.49 17.6L108.16 11L104.44 -7.65A4.2 4.2 0 0 0 96.25 -5.76L101.38 13.81A3.6 3.6 0 0 0 102.68 15.84L111.99 23.01L112.79 39.97A7.6 7.6 0 0 1 120.19 39.97L120.99 23.01L130.3 15.84A3.6 3.6 0 0 0 131.6 13.81L136.73 -5.76A4.2 4.2 0 0 0 128.54 -7.65L124.82 11Z" fill="#242B1D"/>
+  </svg>
+
+  <!-- chiusura: sito e pulsante -->
+  <div id="site">talyon.it</div>
+  <div id="ctaRing"></div>
+  <div id="cta">
+    <svg width="40" height="40" viewBox="0 0 26 24" aria-hidden="true">
+      <circle cx="10" cy="7.6" r="4.3" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M2.4 21.2c0-4.3 3.4-6.9 7.6-6.9s7.6 2.6 7.6 6.9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M21.2 6.4v7.2M17.6 10h7.2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>Seguici<div id="ctaShine"></div>
+  </div>
+
+  <div id="box"></div>
+  <div id="thread"><div class="track"></div><div class="fill"></div></div>
+
+  <!-- S1 · pillola: il gancio -->
+  <div class="scene" id="s1" style="width:820px;height:132px">
+    <div class="in" id="hookA" style="left:0;top:0;width:820px;height:132px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="pilltext">Back-off 3 × 3 @8</span>
+    </div>
+    <div id="hookB" style="left:0;top:0;width:820px;height:132px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span id="hookL" style="width:66px;height:66px;border-radius:50%;background:#fff;color:#41502f;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center">L</span>
+      <span class="pilltext">Ha fatto quello che avevi scritto?</span>
+    </div>
+  </div>
+
+  <!-- S2 · la sessione di Luca vista dal coach: una serie più dura -->
+  <div class="scene" id="s2" style="width:900px;height:840px">
+    <div class="in lbl" style="left:48px;top:46px">Luca · Settimana 4 · Giorno 2</div>
+    <div class="in title" style="left:46px;top:84px">Trazioni</div>
+    <div class="in presc" style="left:48px;top:196px">Ramp 1 → @8 · Back-off 3 × 3 @8 · −10 kg dal ramping</div>
+    <div class="sum" style="left:48px;top:254px;width:804px">
+      <span id="lS0">3 di 3 serie fatte · 1 di ramping</span>
+      <span id="lS1" class="h"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 11l-5-5-5 5M17 18l-5-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 più dura</span>
+      <span id="lS2">RPE medio 8,5 (prescritto 8)</span>
+    </div>
+    <div id="lHead" style="left:48px;top:372px;width:804px;height:36px">
+      <span class="th" style="left:12px">Serie</span><span class="th" style="left:182px">Rep / Tempo</span><span class="th" style="left:352px">Carico</span><span class="th" style="left:592px">RPE / RIR</span>
+    </div>
+    <div class="line" id="lHl" style="left:48px;top:412px;width:804px"></div>
+    <div class="row" id="lR0" style="left:48px;top:414px;width:804px;height:84px">
+      <div class="setn" style="left:12px;top:8px">1</div><div class="kind" style="left:12px;top:48px">Ramping</div>
+      <div class="cellv" style="left:170px;top:14px">1</div>
+      <div class="cellv" style="left:340px;top:14px">+62,5 kg</div>
+      <div class="cellv" style="left:580px;top:14px">@8</div>
+      <div class="line" style="left:0;top:82px;width:804px"></div>
+    </div>
+    <div class="row" id="lR1" style="left:48px;top:498px;width:804px;height:84px">
+      <div class="setn" style="left:12px;top:8px">2</div><div class="kind" style="left:12px;top:48px">Back-off</div>
+      <div class="cellv" style="left:170px;top:14px">3</div>
+      <div class="cellv" style="left:340px;top:14px">+52,5 kg</div>
+      <div class="cellv" style="left:580px;top:14px">@8</div>
+      <div class="line" style="left:0;top:82px;width:804px"></div>
+    </div>
+    <div class="row" id="lR2" style="left:48px;top:582px;width:804px;height:84px">
+      <div class="setn" style="left:12px;top:8px">3</div><div class="kind" style="left:12px;top:48px">Back-off</div>
+      <div class="cellv" style="left:170px;top:14px">3</div>
+      <div class="cellv" style="left:340px;top:14px">+52,5 kg</div>
+      <div class="cellv" style="left:580px;top:14px">@8,5</div>
+      <div class="line" style="left:0;top:82px;width:804px"></div>
+    </div>
+    <div class="row" id="lR3" style="left:48px;top:666px;width:804px;height:120px">
+      <div class="setn" style="left:12px;top:8px">4</div><div class="kind" style="left:12px;top:48px">Back-off</div>
+      <div class="cellv" style="left:170px;top:14px">3</div>
+      <div class="cellv" style="left:340px;top:14px">+52,5 kg</div>
+      <div class="cellv" id="lHot" style="left:580px;top:14px"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 11l-5-5-5 5M17 18l-5-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>@9,5</span></div>
+      <div class="planned" id="lPl" style="left:592px;top:76px">Prescritto: @8</div>
+      <div class="line" id="lL3" style="left:0;top:82px;width:804px"></div>
+    </div>
+  </div>
+
+  <!-- S3 · la sessione di Anna: serie più facili e un carico diverso -->
+  <div class="scene" id="s3" style="width:900px;height:816px">
+    <div class="in lbl" style="left:48px;top:46px">Anna · Settimana 2 · Giorno 1</div>
+    <div class="in title" style="left:46px;top:84px">Dip</div>
+    <div class="in presc" style="left:48px;top:196px">4 × 5 RIR 2 · +35 kg</div>
+    <div class="sum" style="left:48px;top:254px;width:804px">
+      <span id="aS0">4 di 4 serie fatte</span>
+      <span id="aS1" class="e"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 più facili</span>
+      <span id="aS2">RIR medio 2,5 (prescritto 2)</span>
+    </div>
+    <div id="aHead" style="left:48px;top:326px;width:804px;height:36px">
+      <span class="th" style="left:12px">Serie</span><span class="th" style="left:182px">Rep / Tempo</span><span class="th" style="left:352px">Carico</span><span class="th" style="left:592px">RPE / RIR</span>
+    </div>
+    <div class="line" id="aHl" style="left:48px;top:366px;width:804px"></div>
+    <div class="row" id="aR0" style="left:48px;top:368px;width:804px;height:120px">
+      <div class="setn" style="left:12px;top:21px">1</div>
+      <div class="cellv" style="left:170px;top:14px">5</div>
+      <div class="cellv" style="left:340px;top:14px">+35 kg</div>
+      <div class="cellv" id="aE0" style="left:580px;top:14px"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>RIR 3</span></div>
+      <div class="planned" id="aPl0" style="left:592px;top:76px">Prescritto: RIR 2</div>
+      <div class="line" id="aL0" style="left:0;top:82px;width:804px"></div>
+    </div>
+    <div class="row" id="aR1" style="left:48px;top:452px;width:804px;height:84px">
+      <div class="setn" style="left:12px;top:21px">2</div>
+      <div class="cellv" style="left:170px;top:14px">5</div>
+      <div class="cellv" style="left:340px;top:14px">+35 kg</div>
+      <div class="cellv" id="aE1" style="left:580px;top:14px"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>RIR 3</span></div>
+      <div class="line" style="left:0;top:82px;width:804px"></div>
+    </div>
+    <div class="row" id="aR2" style="left:48px;top:536px;width:804px;height:84px">
+      <div class="setn" style="left:12px;top:21px">3</div>
+      <div class="cellv" style="left:170px;top:14px">5</div>
+      <div class="cellv" style="left:340px;top:14px">+35 kg</div>
+      <div class="cellv" style="left:580px;top:14px">RIR 2</div>
+      <div class="line" style="left:0;top:82px;width:804px"></div>
+    </div>
+    <div class="row" id="aR3" style="left:48px;top:620px;width:804px;height:120px">
+      <div class="setn" style="left:12px;top:21px">4</div>
+      <div class="cellv" style="left:170px;top:14px">5</div>
+      <div class="cellv" id="aD3" style="left:340px;top:14px"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14M5 10h14M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>+37,5 kg</span></div>
+      <div class="cellv" style="left:580px;top:14px">RIR 2</div>
+      <div class="planned" id="aPl3" style="left:352px;top:76px">Prescritto: +35 kg</div>
+      <div class="line" id="aL3" style="left:0;top:82px;width:804px"></div>
+    </div>
+  </div>
+
+  <!-- S4 · la legenda dei colori -->
+  <div class="scene" id="s4" style="width:900px;height:560px">
+    <div class="in title" style="left:46px;top:62px">Legenda</div>
+    <div class="leg" id="g0" style="left:48px;top:206px">
+      <span class="cellv" style="width:236px;background:rgba(224,86,74,0.16);color:var(--harder)"><span class="ic" style="width:34px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 11l-5-5-5 5M17 18l-5-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>@9,5</span>
+      <span class="legt" style="color:var(--harder)">Più dura del prescritto</span>
+    </div>
+    <div class="leg" id="g1" style="left:48px;top:320px">
+      <span class="cellv" style="width:236px;background:rgba(29,100,176,0.16);color:var(--easier)"><span class="ic" style="width:34px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>RIR 3</span>
+      <span class="legt" style="color:var(--easier)">Più facile del prescritto</span>
+    </div>
+    <div class="leg" id="g2" style="left:48px;top:434px">
+      <span class="cellv" style="width:236px;background:rgba(109,63,176,0.16);color:var(--diff)"><span class="ic" style="width:34px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14M5 10h14M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>+37,5 kg</span>
+      <span class="legt" style="color:var(--diff)">Diverso dal prescritto</span>
+    </div>
+  </div>
+
+  <!-- S5 · pillola: la promessa -->
+  <div class="scene" id="s5" style="width:900px;height:132px">
+    <div class="in" id="endA" style="left:0;top:0;width:900px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="eyeIc"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0z" fill="none" stroke="#41502f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="#41502f" stroke-width="2.3"/></svg></span>
+      <span class="pilltext">Ogni serie, a colpo d'occhio.</span>
+    </div>
+    <div id="endB" style="left:0;top:0;width:900px;height:110px;display:flex;align-items:center;justify-content:center">
+      <span class="pilltext">Cosa cambiare, lo decidi tu.</span>
+    </div>
+  </div>
+
+  <div id="cursor">
+    <svg width="46" height="64" viewBox="0 0 46 64">
+      <path d="M4 4 L4 50 L15.5 39 L23.5 57 L32 53.5 L24.2 36 L40 36 Z" fill="#111410" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CX = 540, CY = 760;
+const E = {
+  lin: x => x,
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+  inCubic: x => x * x * x,
+  inOutCubic: x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outBack: x => { const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+};
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b, e = E.outCubic) => (t <= a ? 0 : t >= b ? 1 : e((t - a) / (b - a)));
+const lerp = (a, b, u) => a + (b - a) * u;
+const $ = id => document.getElementById(id);
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(c1, c2, u) { const a = rgb(c1), b = rgb(c2); return `rgb(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))})`; }
+// «Schiacciata» di un pulsante attorno al clic: scende in 0,06 s e torna in 0,14 s
+function press(t, tc, depth = 0.045) {
+  if (t < tc - 0.06 || t > tc + 0.16) return 1;
+  if (t < tc) return 1 - depth * E.outCubic((t - (tc - 0.06)) / 0.06);
+  return 1 - depth * (1 - E.outCubic((t - tc) / 0.16));
+}
+
+/* ---------- la card (box): 28 s, i cambi partono in levare e si posano sul battito ---------- */
+// Le card delle sessioni si aprono verso il basso quando arriva la tabella: la cima resta ferma
+const H2 = 840, T2 = CY - H2 / 2, H2A = 390;
+const H3 = 816, T3 = CY - H3 / 2, H3A = 342;
+const ST = {
+  dot: { w: 132, h: 132, r: 66, d: 1 },
+  p1:  { w: 820, h: 132, r: 66, d: 1 },
+  c2a: { w: 900, h: H2A, r: 44, d: 0, cy: T2 + H2A / 2 },
+  c2:  { w: 900, h: H2, r: 44, d: 0 },
+  c3a: { w: 900, h: H3A, r: 44, d: 0, cy: T3 + H3A / 2 },
+  c3:  { w: 900, h: H3, r: 44, d: 0 },
+  c4:  { w: 900, h: 560, r: 44, d: 0 },
+  p5:  { w: 900, h: 132, r: 66, d: 1 },
+};
+const TR = [
+  [0.12, 0.36, 'dot', 'p1'],
+  [3.00, 3.28, 'p1', 'c2a'],
+  [5.00, 5.30, 'c2a', 'c2'],
+  [10.50, 10.75, 'c2', 'c3a'],
+  [12.00, 12.30, 'c3a', 'c3'],
+  [17.50, 17.75, 'c3', 'c4'],
+  [20.50, 20.75, 'c4', 'p5'],
+  [24.00, 24.18, 'p5', 'dot'],
+];
+function boxAt(t) {
+  let cur = TR[0][2];
+  for (const [a, b, f, to] of TR) {
+    if (t < a) return { cy: CY, ...ST[cur] };
+    if (t <= b) {
+      const A = ST[f], B = ST[to];
+      const u = E.outQuint((t - a) / (b - a));
+      const ud = E.inOutCubic(clamp((t - a) / ((b - a) * 0.8)));
+      return { w: lerp(A.w, B.w, u), h: lerp(A.h, B.h, u), r: lerp(A.r, B.r, u), d: lerp(A.d, B.d, ud), cy: lerp(A.cy ?? CY, B.cy ?? CY, u) };
+    }
+    cur = to;
+  }
+  return { cy: CY, ...ST[cur] };
+}
+
+/* ---------- il filo in rame: la linea sotto il titolo delle card, nella pillola sotto il testo ---------- */
+const DIV = (top, off) => ({ x: CX - 450 + 48, y: top + off, w: 804, h: 2, p: 1, tr: 0 });
+const TH = {};
+function thStates(bar) {
+  Object.assign(TH, {
+    hide: { x: CX - 210, y: CY + 26, w: 420, h: 6, p: 0, tr: 1, o: 0 },
+    c2:   DIV(T2, 176),
+    c3:   DIV(T3, 176),
+    c4:   DIV(CY - 280, 156),
+    p5:   { x: CX - 260, y: CY + 26, w: 520, h: 6, p: 1, tr: 1 },
+    bar:  bar,
+  });
+}
+const THT = [
+  [3.00, 3.28, 'hide', 'c2'],
+  [10.50, 10.75, 'c2', 'c3'],
+  [17.50, 17.75, 'c3', 'c4'],
+  [20.50, 20.75, 'c4', 'p5'],
+  [24.00, 24.30, 'p5', 'bar'],
+];
+function threadAt(t) {
+  let cur = 'hide';
+  let st = null;
+  for (const [a, b, f, to] of THT) {
+    if (t < a) { st = { ...TH[cur] }; break; }
+    if (t <= b) {
+      const A = TH[f], B = TH[to];
+      const u = E.outQuint((t - a) / (b - a));
+      st = {};
+      for (const k of ['x', 'y', 'w', 'h', 'tr']) st[k] = lerp(A[k], B[k], u);
+      st.o = lerp(A.o === undefined ? 1 : A.o, B.o === undefined ? 1 : B.o, prog(t, a, a + (b - a) * 0.5, E.lin));
+      break;
+    }
+    cur = to;
+  }
+  if (!st) st = { ...TH[cur] };
+  if (st.o === undefined) st.o = 1;
+  st.p = 1;
+  // il filo diventa la sbarra del simbolo, poi la sbarra vera prende il suo posto
+  if (t >= 24.30) st.o = 1 - prog(t, 24.30, 24.42, E.lin);
+  if (t < 3.0) st.o = 0;
+  return st;
+}
+
+/* ---------- scene: entrata e uscita ---------- */
+const SC = [
+  ['s1', 0.26, 3.00], ['s2', 3.14, 10.50], ['s3', 10.64, 17.50], ['s4', 17.64, 20.50], ['s5', 20.64, 24.00],
+];
+const SCW = { s1: 820, s2: 900, s3: 900, s4: 900, s5: 900 };
+const kids = {};
+for (const [id] of SC) kids[id] = Array.from($(id).querySelectorAll(':scope > .in'));
+function enter(el, t, t0, dur = 0.26, dy = 14, blur = 10) {
+  const u = prog(t, t0, t0 + dur, E.outCubic);
+  el.style.opacity = u.toFixed(4);
+  el.style.filter = u < 1 ? `blur(${((1 - u) * blur).toFixed(2)}px)` : 'none';
+  el.style.translate = `0 ${((1 - u) * dy).toFixed(2)}px`;
+  return u;
+}
+function pop(el, t, t0, dur = 0.22, from = 0.86) {
+  const u = clamp((t - t0) / dur);
+  const s = u <= 0 ? from : lerp(from, 1, E.outBack(u));
+  el.style.opacity = clamp(u * 1.6).toFixed(4);
+  el.style.scale = s.toFixed(4);
+  return u;
+}
+
+/* ---------- celle colorate come nella revisione della sessione (tema chiaro) ---------- */
+const TONE = {
+  h: { bg: '224,86,74', text: '#a8372d' },   // più dura: --review-harder-base al 16%, testo --review-harder
+  e: { bg: '29,100,176', text: '#1d64b0' },  // più facile: --review-easier
+  d: { bg: '109,63,176', text: '#6d3fb0' },  // diverso: --review-diff
+};
+// la cella si accende: fondo, colore, icona che entra e un piccolo battito
+function lightUp(el, t, t0, tone, tc = null) {
+  const c = TONE[tone];
+  const u = prog(t, t0, t0 + 0.24, E.outCubic);
+  el.style.background = `rgba(${c.bg},${(0.16 * u).toFixed(3)})`;
+  el.style.color = mix('#1b2115', c.text, u);
+  const ic = el.firstElementChild;
+  ic.style.width = (34 * prog(t, t0, t0 + 0.2, E.outCubic)).toFixed(2) + 'px';
+  const p = clamp((t - t0) / 0.32);
+  const sv = ic.firstElementChild;
+  sv.style.scale = (p <= 0 ? 0.3 : lerp(0.3, 1, E.outBack(p))).toFixed(4);
+  sv.style.opacity = clamp(p * 2.2).toFixed(3);
+  const pu = clamp((t - t0) / 0.38);
+  let s = 1 + 0.08 * Math.sin(Math.PI * pu);
+  if (tc !== null) s *= press(t, tc, 0.06);
+  el.style.scale = s.toFixed(4);
+}
+// «Prescritto: …» si apre sotto la cella al clic; la riga si allunga di OPEN px
+const OPEN = 34;
+function openPlanned(el, t, t0) {
+  enter(el, t, t0, 0.22, -8, 6);
+  return prog(t, t0, t0 + 0.24, E.outCubic);
+}
+
+/* ---------- logo ---------- */
+const LK = { s: 400 / 136.701, left: CX - 200, top: CY - 147.95 * (400 / 136.701) / 2 };
+function placeLogo() {
+  const s = LK.s;
+  const mk = $('mark'), wd = $('word');
+  const mx = LK.left + (16 + 8.571 - 0.218) * s, my = LK.top + (14.92 - 14.92) * s;
+  Object.assign(mk.style, { left: mx + 'px', top: my + 'px', width: 88 * s + 'px', height: 89.59 * s + 'px' });
+  const ws = 0.609 * s;
+  const wx = LK.left + (1.218 - 2 * 0.609 - 0.218) * s, wy = LK.top + (129.594 - 12 * 0.609 - 14.92) * s;
+  Object.assign(wd.style, { left: wx + 'px', top: wy + 'px', width: 225.2 * ws + 'px', height: 67 * ws + 'px' });
+  // sbarra del simbolo in coordinate del palco (x da 17 a 103, y da 22,6 a 28,6 nel simbolo)
+  return { x: mx + (17 - 16) * s, y: my + (22.6 - 14.92) * s, w: 86 * s, h: 6 * s, p: 1, tr: 0 };
+}
+
+/* ---------- chiusura: sito e pulsante sotto il logo ---------- */
+const END = { shift: 0, siteTop: 0, ctaTop: 0, ctaLeft: 0, ctaW: 0, ctaH: 100 };
+function placeEnd() {
+  const s = LK.s, ws = 0.609 * s;
+  const markTop = parseFloat($('mark').style.top) + (17 - 14.92) * s;   // cima delle braccia del simbolo
+  const wordBottom = parseFloat($('word').style.top) + (53 + 12) * ws; // fondo del disco nella scritta
+  const site = $('site'), cta = $('cta');
+  END.siteTop = wordBottom + 50;
+  END.ctaTop = END.siteTop + site.offsetHeight + 34;
+  END.ctaW = cta.offsetWidth; END.ctaH = cta.offsetHeight;
+  END.ctaLeft = CX - END.ctaW / 2;
+  // il gruppo logo + sito + pulsante resta centrato dove stanno le card
+  END.shift = Math.round((markTop + END.ctaTop + END.ctaH) / 2 - CY);
+}
+// spostamento verso l'alto per far posto, poi ritorno alla posa dell'inizio (il loop resta senza stacchi)
+const endShift = t => -END.shift * (prog(t, 24.90, 25.40, E.inOutCubic) - prog(t, 27.44, 27.86, E.inOutCubic));
+
+/* ---------- cursore ---------- */
+let TGT = {};
+let WP = [];
+function buildPath() {
+  const P = n => (typeof n === 'string' ? TGT[n] : n);
+  WP = [
+    { t: 0.00, p: [820, 1230], o: 0 }, { t: 7.15, p: [820, 1230], o: 0 }, { t: 7.45, p: [780, 1190], o: 1 },
+    { t: 8.45, p: 'cellL', o: 1 }, { t: 8.90, p: 'cellL', o: 1 }, { t: 9.40, p: 'restL', o: 1 },
+    { t: 10.20, p: 'restL', o: 1 }, { t: 10.45, p: 'restL', o: 0 },
+    { t: 14.40, p: [850, 1250], o: 0 }, { t: 14.65, p: [820, 1210], o: 1 },
+    { t: 15.00, p: 'cellA0', o: 1 }, { t: 15.40, p: 'cellA0', o: 1 },
+    { t: 16.00, p: 'cellA3', o: 1 }, { t: 16.40, p: 'cellA3', o: 1 }, { t: 16.90, p: 'restA', o: 1 },
+    { t: 17.25, p: 'restA', o: 1 }, { t: 17.50, p: 'restA', o: 0 },
+    { t: 99, p: 'restA', o: 0 },
+  ].map(w => ({ ...w, p: P(w.p) }));
+}
+const CLICKS = [8.75, 15.25, 16.25];
+function cursorAt(t) {
+  for (let i = 0; i < WP.length - 1; i++) {
+    const a = WP[i], b = WP[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const u = (t - a.t) / (b.t - a.t);
+      const e = E.inOutCubic(u);
+      let x = lerp(a.p[0], b.p[0], e), y = lerp(a.p[1], b.p[1], e);
+      const dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], dist = Math.hypot(dx, dy);
+      if (dist > 1) { const k = Math.sin(Math.PI * e) * dist * 0.08; x += (-dy / dist) * k; y += (dx / dist) * k; }
+      return { x, y, o: lerp(a.o, b.o, E.inOutCubic(u)) };
+    }
+  }
+  const l = WP[WP.length - 1];
+  return { x: l.p[0], y: l.p[1], o: l.o };
+}
+
+function render(t) {
+  /* box */
+  const b = boxAt(t);
+  const box = $('box');
+  const boxOpacity = t < 0.09 ? 0 : t < 0.15 ? (t - 0.09) / 0.06 : (t > 24.14 ? 1 - prog(t, 24.14, 24.30, E.lin) : 1);
+  const endScale = t > 24.14 ? lerp(1, 0.55, prog(t, 24.14, 24.32, E.inCubic)) : 1;
+  Object.assign(box.style, {
+    left: (CX - b.w / 2) + 'px', top: (b.cy - b.h / 2) + 'px', width: b.w + 'px', height: b.h + 'px',
+    borderRadius: b.r + 'px', background: mix('#ffffff', '#41502f', b.d), opacity: boxOpacity.toFixed(4),
+    border: `2px solid rgba(211,217,201,${(1 - b.d).toFixed(3)})`,
+    boxShadow: `0 2px 4px rgba(20,24,16,${(0.05 * (1 - b.d)).toFixed(3)}), 0 44px 80px -40px rgba(${Math.round(lerp(20, 65, b.d))},${Math.round(lerp(24, 80, b.d))},${Math.round(lerp(16, 47, b.d))},${lerp(0.30, 0.6, b.d).toFixed(3)})`,
+    scale: endScale.toFixed(4), filter: t > 24.14 ? `blur(${(prog(t, 24.14, 24.30, E.lin) * 8).toFixed(2)}px)` : 'none',
+  });
+  const top = b.cy - b.h / 2;
+
+  /* filo in rame */
+  const th = threadAt(t);
+  const thr = $('thread');
+  Object.assign(thr.style, { left: th.x + 'px', top: th.y + 'px', width: th.w + 'px', height: th.h + 'px', opacity: th.o.toFixed(4), borderRadius: (th.h / 2) + 'px' });
+  thr.firstElementChild.style.opacity = th.tr.toFixed(3);
+  thr.lastElementChild.style.width = (th.p * 100).toFixed(3) + '%';
+  thr.lastElementChild.style.background = `linear-gradient(90deg, ${mix('#d9a06a', '#f2b879', b.d)} 0%, ${mix('#c4864b', '#d98e4a', b.d)} 55%, ${mix('#b0703a', '#bd7b40', b.d)} 100%)`;
+
+  /* scene */
+  for (const [id, tin, tout] of SC) {
+    const el = $(id);
+    const on = t >= tin - 0.01 && t <= tout + 0.14;
+    el.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    el.style.left = (CX - SCW[id] / 2) + 'px';
+    el.style.top = top + 'px';
+    const sh = parseFloat(el.style.height);
+    const ix = Math.max(0, (SCW[id] - b.w) / 2), ib = Math.max(0, sh - b.h);
+    el.style.clipPath = `inset(0px ${ix.toFixed(2)}px ${ib.toFixed(2)}px ${ix.toFixed(2)}px round ${b.r.toFixed(2)}px)`;
+    const out = prog(t, tout, tout + 0.12, E.lin);
+    el.style.opacity = (1 - out).toFixed(4);
+    el.style.filter = out > 0 ? `blur(${(out * 12).toFixed(2)}px)` : 'none';
+    kids[id].forEach((k, i) => enter(k, t, tin + i * 0.045));
+  }
+
+  /* S1: «Back-off 3 × 3 @8» diventa «Ha fatto quello che avevi scritto?» */
+  {
+    const sw = prog(t, 1.55, 1.69, E.lin);
+    const a = $('hookA');
+    if (t >= 1.55) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('hookB'), bi = prog(t, 1.59, 1.75, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+    pop($('hookL'), t, 1.62, 0.28, 0.6);
+  }
+
+  /* S2: prima la tendenza (riepilogo), poi le serie; la quarta si accende, il clic apre il prescritto */
+  {
+    enter($('lS0'), t, 3.75, 0.28, 16, 10);
+    pop($('lS1'), t, 4.25, 0.28, 0.6);
+    enter($('lS2'), t, 4.75, 0.28, 16, 10);
+    enter($('lHead'), t, 5.10, 0.26, 12, 8);
+    $('lHl').style.opacity = prog(t, 5.10, 5.30, E.lin).toFixed(3);
+    [5.25, 5.50, 5.75, 6.00].forEach((t0, i) => enter($('lR' + i), t, t0 - 0.04, 0.28, 22, 10));
+    lightUp($('lHot'), t, 6.75, 'h', 8.75);
+    const op = openPlanned($('lPl'), t, 8.80);
+    $('lL3').style.top = (82 + OPEN * op).toFixed(2) + 'px';
+  }
+
+  /* S3: le serie più facili di Anna, il carico diverso; due clic aprono i prescritti */
+  {
+    enter($('aS0'), t, 11.25, 0.28, 16, 10);
+    pop($('aS1'), t, 11.50, 0.28, 0.6);
+    enter($('aS2'), t, 11.75, 0.28, 16, 10);
+    enter($('aHead'), t, 12.10, 0.26, 12, 8);
+    $('aHl').style.opacity = prog(t, 12.10, 12.30, E.lin).toFixed(3);
+    [12.25, 12.50, 12.75, 13.00].forEach((t0, i) => enter($('aR' + i), t, t0 - 0.04, 0.28, 22, 10));
+    lightUp($('aE0'), t, 13.75, 'e', 15.25);
+    lightUp($('aE1'), t, 13.87, 'e');
+    lightUp($('aD3'), t, 14.25, 'd', 16.25);
+    const o0 = openPlanned($('aPl0'), t, 15.30);
+    $('aL0').style.top = (82 + OPEN * o0).toFixed(2) + 'px';
+    // le righe sotto la prima scendono mentre il prescritto si apre
+    for (const i of [1, 2, 3]) {
+      const r = $('aR' + i);
+      const base = 368 + 84 * i;
+      r.style.top = (base + OPEN * o0).toFixed(2) + 'px';
+    }
+    const o3 = openPlanned($('aPl3'), t, 16.30);
+    $('aL3').style.top = (82 + OPEN * o3).toFixed(2) + 'px';
+  }
+
+  /* S4: la legenda, una voce per battito */
+  {
+    [18.25, 18.75, 19.25].forEach((t0, i) => {
+      const g = $('g' + i);
+      enter(g, t, t0 - 0.04, 0.28, 20, 10);
+      pop(g.firstElementChild, t, t0, 0.3, 0.7);
+    });
+  }
+
+  /* S5: «Ogni serie, a colpo d'occhio.» diventa «Cosa cambiare, lo decidi tu.» */
+  {
+    pop($('eyeIc'), t, 20.80, 0.26, 0.5);
+    const sw = prog(t, 22.25, 22.39, E.lin);
+    const a = $('endA');
+    if (t >= 22.25) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('endB'), bi = prog(t, 22.29, 22.45, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+  }
+
+  /* logo all'inizio e alla fine */
+  {
+    const mk = $('mark'), wd = $('word');
+    if (t < 1) {
+      const u = prog(t, 0.04, 0.17, E.inCubic);
+      for (const el of [mk, wd]) { el.style.opacity = (1 - u).toFixed(4); el.style.scale = lerp(1, 0.86, u).toFixed(4); el.style.filter = u > 0 ? `blur(${(u * 14).toFixed(2)}px)` : 'none'; el.style.translate = '0 0'; }
+      mk.style.transformOrigin = `${(CX - parseFloat(mk.style.left))}px ${(CY - parseFloat(mk.style.top))}px`;
+      wd.style.transformOrigin = `${(CX - parseFloat(wd.style.left))}px ${(CY - parseFloat(wd.style.top))}px`;
+    } else {
+      const sh = endShift(t);
+      const m = clamp((t - 24.12) / 0.40);
+      mk.style.opacity = prog(t, 24.12, 24.28, E.lin).toFixed(4);
+      mk.style.scale = (m <= 0 ? 0.72 : lerp(0.72, 1, E.outBack(m))).toFixed(4);
+      mk.style.filter = t < 24.36 ? `blur(${((1 - prog(t, 24.12, 24.36, E.outCubic)) * 10).toFixed(2)}px)` : 'none';
+      mk.style.transformOrigin = '50% 50%';
+      mk.style.translate = `0 ${sh.toFixed(2)}px`;
+      const w = prog(t, 24.62, 24.90, E.outCubic);
+      wd.style.opacity = w.toFixed(4);
+      wd.style.scale = '1';
+      wd.style.translate = `0 ${((1 - w) * 26 + sh).toFixed(2)}px`;
+      wd.style.filter = w < 1 ? `blur(${((1 - w) * 8).toFixed(2)}px)` : 'none';
+    }
+  }
+
+  /* chiusura: talyon.it e pulsante «Seguici», poi via prima del loop */
+  {
+    const sh = endShift(t);
+    const site = $('site'), cta = $('cta'), ring = $('ctaRing'), shine = $('ctaShine');
+    const si = prog(t, 25.12, 25.42, E.outCubic), so = prog(t, 27.38, 27.56, E.lin);
+    site.style.top = (END.siteTop + sh).toFixed(2) + 'px';
+    site.style.opacity = (si * (1 - so)).toFixed(4);
+    site.style.filter = si < 1 || so > 0 ? `blur(${((1 - si) * 10 + so * 10).toFixed(2)}px)` : 'none';
+    site.style.translate = `0 ${((1 - si) * 18).toFixed(2)}px`;
+    const ci = clamp((t - 25.36) / 0.28), co = prog(t, 27.36, 27.54, E.lin);
+    const beat = 1 + 0.035 * Math.sin(Math.PI * clamp((t - 26.25) / 0.3));   // piccolo battito sul crash
+    const cs = (ci <= 0 ? 0.8 : lerp(0.8, 1, E.outBack(ci))) * beat * (1 - 0.06 * co);
+    Object.assign(cta.style, {
+      left: END.ctaLeft + 'px', top: (END.ctaTop + sh).toFixed(2) + 'px',
+      opacity: (clamp(ci * 1.6) * (1 - co)).toFixed(4), scale: cs.toFixed(4),
+      filter: co > 0 ? `blur(${(co * 10).toFixed(2)}px)` : 'none',
+    });
+    // riflesso che attraversa il pulsante e anello che si allarga, sul battere del crash
+    const sx = prog(t, 26.25, 26.80, E.inOutCubic);
+    shine.style.translate = `${lerp(-150, END.ctaW + 60, sx).toFixed(1)}px 0`;
+    shine.style.opacity = t > 26.25 && t < 26.80 ? 1 : 0;
+    const ru = clamp((t - 26.25) / 0.75), g = 30 * E.outCubic(ru);
+    Object.assign(ring.style, {
+      left: (END.ctaLeft - g).toFixed(2) + 'px', top: (END.ctaTop + sh - g).toFixed(2) + 'px',
+      width: (END.ctaW + 2 * g).toFixed(2) + 'px', height: (END.ctaH + 2 * g).toFixed(2) + 'px',
+      borderRadius: (END.ctaH / 2 + g).toFixed(2) + 'px',
+      opacity: t < 26.25 || ru >= 1 ? '0' : (0.9 * (1 - ru)).toFixed(3),
+    });
+  }
+
+  /* cursore */
+  {
+    const c = cursorAt(t);
+    const cur = $('cursor');
+    let s = 1;
+    for (const tc of CLICKS) s = Math.min(s, press(t, tc, 0.14));
+    Object.assign(cur.style, { left: (c.x - 4) + 'px', top: (c.y - 4) + 'px', opacity: c.o.toFixed(3), scale: s.toFixed(3) });
+  }
+}
+
+/* misure: centri delle celle cliccate nelle pose ferme, e dove il cursore si sposta per lasciar leggere */
+function rectOf(id) { return $(id).getBoundingClientRect(); }
+function measure() {
+  render(8.0);
+  { const r = rectOf('lHot'); TGT.cellL = [r.left + r.width * 0.42, r.top + r.height * 0.5]; TGT.restL = [r.right + 26, r.top - 6]; }
+  render(14.9);
+  { const r = rectOf('aE0'); TGT.cellA0 = [r.left + r.width * 0.42, r.top + r.height * 0.5]; }
+  render(15.9);
+  { const r = rectOf('aD3'); TGT.cellA3 = [r.left + r.width * 0.42, r.top + r.height * 0.5]; TGT.restA = [r.right + 130, r.bottom + 34]; }
+}
+
+window.render = render;
+document.fonts.ready.then(() => {
+  const bar = placeLogo();
+  thStates(bar);
+  placeEnd();
+  const mk = $('mark');
+  ST.dot.cy = parseFloat(mk.style.top) + parseFloat(mk.style.height) / 2;
+  WP = [{ t: 0, p: [0, 0], o: 0 }, { t: 99, p: [0, 0], o: 0 }];
+  measure();
+  buildPath();
+  const q = new URLSearchParams(location.search);
+  render(q.has('t') ? parseFloat(q.get('t')) : 0);
+  window.__targets = TGT;
+  window.__ready = true;
+});
+</script>
+</body>
+</html>
