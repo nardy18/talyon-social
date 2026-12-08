@@ -1,0 +1,20 @@
+Talyon · R05 «Lunedì mattina, chi seguire» nello stile «card che si trasforma» (8 dicembre 2026)
+
+composition.html  l'animazione: una pagina HTML calcolata fotogramma per fotogramma (window.render(t)), 1080×1920, 28 s.
+                  La Home del coach con «Atleti da seguire» (Teo, Anna, Marco R), l'ultima sessione di Anna con le pillole
+                  «più dura», la pagina di Marco R e «Assegna un programma», poi «Ti mostra chi seguire. Decidi tu.»
+music.py          la musica (120 BPM, sol maggiore, 28 s, loop, clic del cursore): python3 music.py out/musica.wav
+render.py         il render di un pezzo: python3 render.py 0 840 out/part1.mp4 (Chrome + ffmpeg, 60 fps)
+preview.py        fotogrammi di prova: python3 preview.py 6.6,10.6 out/prova.jpg 2 0.4
+crop.py           ritagli a misura piena: python3 crop.py 10.6 80,430,1000,1100 out/ritaglio.jpg
+fonts/            Manrope e Barlow Condensed (pacchetti @fontsource, come nell'app)
+
+Unione: ffmpeg concat delle due parti (0-840 e 840-1680), poi l'audio in AAC 256k con -c:v copy.
+Copertina: il fotogramma a 5,1 s (la lista completa, prima del cursore).
+
+Testi dell'app usati (src/locales/it.json): «Buongiorno», «Hai 3 atleti da seguire.», «Atleti da seguire», «Vedi tutti»,
+i motivi «Nessun allenamento da 15 giorni» (compare dopo 14 giorni), «RPE sopra il previsto negli ultimi 2 allenamenti»,
+«La scheda finisce tra 4 giorni», «Ultime sessioni», «Settimana 3 · Giorno 2», «Terminata», «8 di 8 serie», «Prescritto: …»,
+«Più dura del prescritto», «Panoramica», «Programma», «Attivo», «Settimana 4 di 4», «Assegna un programma»,
+«Assegna un programma a Marco R», «Modello», «Data di inizio», «Il programma attivo di Marco R, «Forza autunno», passerà a
+completato.», «Assegna», «Programma assegnato a Marco R.».

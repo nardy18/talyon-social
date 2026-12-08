@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Talyon · R05 «Lunedì mattina, chi seguire» · card che si trasforma</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: block; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  --bg: #eef0e9; --card: #ffffff; --well: #eef0e9; --surface2: #e4e8dd; --border: #d3d9c9; --border-strong: #8e9a80;
+  --text: #1b2115; --muted: #545e49; --brand: #41502f; --copper: #bd7b40; --harder: #a8372d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: 'Manrope', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.abs { position: absolute; }
+#box { position: absolute; z-index: 1; }
+#thread { position: absolute; z-index: 2; border-radius: 6px; overflow: hidden; }
+#thread .track { position: absolute; inset: 0; background: rgba(255,255,255,0.16); }
+#thread .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.scene { position: absolute; z-index: 3; left: 0; top: 0; }
+.scene > * { position: absolute; }
+.logo { position: absolute; z-index: 4; overflow: visible; }
+#cursor { position: absolute; z-index: 20; left: 0; top: 0; width: 46px; height: 64px; transform-origin: 4px 4px; }
+
+/* testi */
+.lbl { font-size: 28px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+.title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; letter-spacing: 0.005em; white-space: nowrap; }
+.rowlbl { font-size: 32px; font-weight: 700; white-space: nowrap; }
+.rowsub { font-size: 26px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.pilltext { color: #fff; font-size: 34px; font-weight: 650; white-space: nowrap; letter-spacing: 0.005em; }
+.dayh { font-size: 26px; font-weight: 800; color: #41502f; letter-spacing: 0.01em; white-space: nowrap; }
+.well { background: var(--well); border-radius: 24px; }
+.sep { height: 2px; background: var(--surface2); }
+.okc { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.btn { height: 88px; padding: 0 40px; border-radius: 44px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 31px; font-weight: 700; white-space: nowrap; background: var(--brand); color: #fff;
+  box-shadow: 0 14px 26px -14px rgba(65,80,47,0.75); }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; color: var(--text); }
+.meta { display: flex; align-items: center; gap: 10px; }
+.harder { height: 50px; padding: 0 18px 0 14px; border-radius: 25px; display: flex; align-items: center; gap: 8px; font-size: 26px; font-weight: 800;
+  border: 2px solid rgba(224,86,74,0.5); background: rgba(224,86,74,0.14); color: var(--harder); white-space: nowrap; }
+.active { height: 46px; padding: 0 18px; border-radius: 23px; display: flex; align-items: center; font-size: 26px; font-weight: 800;
+  background: rgba(65,80,47,0.16); color: var(--brand); white-space: nowrap; }
+#tip { z-index: 5; height: 60px; padding: 0 22px; border-radius: 16px; background: #1b2115; color: #fff; display: flex; align-items: center;
+  font-size: 26px; font-weight: 700; white-space: nowrap; box-shadow: 0 16px 28px -16px rgba(20,24,16,0.7); }
+#tip::after { content: ''; position: absolute; left: 50%; bottom: -10px; margin-left: -10px; border: 10px solid transparent; border-bottom: 0; border-top-color: #1b2115; }
+
+/* finestra Assegna */
+.field { position: absolute; left: 300px; top: 0; width: 504px; height: 76px; border-radius: 22px; background: var(--well);
+  border: 2px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 20px 0 22px; font-size: 30px; font-weight: 700; white-space: nowrap; }
+
+/* chiusura: sito e pulsante */
+#site { position: absolute; z-index: 4; left: 0; top: 0; width: 1080px; text-align: center; font-size: 46px; font-weight: 800;
+  letter-spacing: 0.01em; color: var(--text); white-space: nowrap; }
+#cta { position: absolute; z-index: 4; left: 0; top: 0; height: 100px; padding: 0 52px 0 42px; border-radius: 50px; display: flex; align-items: center;
+  gap: 16px; background: var(--brand); color: #fff; font-size: 38px; font-weight: 800; white-space: nowrap; overflow: hidden;
+  box-shadow: 0 18px 32px -16px rgba(65,80,47,0.8); }
+#ctaShine { position: absolute; left: 0; top: -24px; bottom: -24px; width: 96px; transform: skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.34), rgba(255,255,255,0)); }
+#ctaRing { position: absolute; z-index: 3; left: 0; top: 0; border: 4px solid rgba(65,80,47,0.5); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Logo: simbolo e scritta del lockup verticale per fondo chiaro -->
+  <svg id="mark" class="logo" viewBox="16 14.92 88 89.59" aria-hidden="true">
+    <defs>
+      <linearGradient id="cuBar" gradientUnits="userSpaceOnUse" x1="0" y1="22.6" x2="0" y2="28.6"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="cuRim" gradientUnits="userSpaceOnUse" x1="51.5" y1="85.5" x2="68.5" y2="102.5"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="cuFace" gradientUnits="userSpaceOnUse" x1="53" y1="87" x2="67" y2="101"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M26.98 22.6L20 22.6A3 3 0 0 0 20 28.6L28.62 28.6ZM40.19 22.6L79.81 22.6L78.68 28.6L41.32 28.6ZM93.02 22.6L100 22.6A3 3 0 0 1 100 28.6L91.38 28.6Z" fill="url(#cuBar)"/>
+    <path d="M50.5 94.01a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0ZM57.7 94.01a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z" fill="url(#cuRim)" fill-rule="evenodd"/>
+    <path d="M52.4 94.01a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0ZM56.6 94.01a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="url(#cuFace)" fill-rule="evenodd"/>
+    <path d="M60 55.55L42.55 43.13L38.13 19.8A5 5 0 0 0 28.39 22.05L35.03 46.36A4 4 0 0 0 36.63 48.73L51.76 59.16L54.66 84.4A11 11 0 0 1 65.34 84.4L68.24 59.16L83.37 48.73A4 4 0 0 0 84.97 46.36L91.61 22.05A5 5 0 0 0 81.87 19.8L77.45 43.13Z" fill="#242B1D"/>
+  </svg>
+  <svg id="word" class="logo" viewBox="-2 -12 225.2 67" aria-hidden="true">
+    <defs>
+      <linearGradient id="wmBar" gradientUnits="userSpaceOnUse" x1="0" y1="-5.2" x2="0" y2="0"><stop offset="0" stop-color="#B26A2C"/><stop offset="0.1" stop-color="#F2B879"/><stop offset="0.24" stop-color="#FFE7CC"/><stop offset="0.4" stop-color="#F2B879"/><stop offset="0.58" stop-color="#D98E4A"/><stop offset="0.76" stop-color="#B26A2C"/><stop offset="0.9" stop-color="#6B3A17"/><stop offset="1" stop-color="#9A5A28"/></linearGradient>
+      <linearGradient id="wmRim" gradientUnits="userSpaceOnUse" x1="110.8" y1="40.9" x2="122.2" y2="52.3"><stop offset="0" stop-color="#FFE7CC"/><stop offset="0.28" stop-color="#F2B879"/><stop offset="0.55" stop-color="#D98E4A"/><stop offset="0.8" stop-color="#8C5424"/><stop offset="1" stop-color="#5E3414"/></linearGradient>
+      <linearGradient id="wmFace" gradientUnits="userSpaceOnUse" x1="112" y1="42.1" x2="121" y2="51.1"><stop offset="0" stop-color="#7A4520"/><stop offset="0.38" stop-color="#B26A2C"/><stop offset="0.52" stop-color="#E3A265"/><stop offset="0.57" stop-color="#FFE2C0"/><stop offset="0.63" stop-color="#E3A265"/><stop offset="0.85" stop-color="#F2B879"/><stop offset="1" stop-color="#FFE7CC"/></linearGradient>
+    </defs>
+    <path d="M95.16 -5.2L93.09 -5.2A2.6 2.6 0 0 0 93.09 0L96.52 0ZM106.15 -5.2L126.83 -5.2L125.79 0L107.19 0ZM137.82 -5.2L139.89 -5.2A2.6 2.6 0 0 1 139.89 0L136.46 0Z" fill="url(#wmBar)"/>
+    <path d="M110.09 46.6a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0ZM114.89 46.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z" fill="url(#wmRim)" fill-rule="evenodd"/>
+    <path d="M111.39 46.6a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0ZM114.09 46.6a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#wmFace)" fill-rule="evenodd"/>
+    <path d="M0 0L36 0L36 6.4L21.6 6.4L21.6 40L14.4 40L14.4 6.4L0 6.4ZM31.85 40L48.15 0L55.55 0L71.85 40L64.29 40L60.87 31.6L42.83 31.6L39.41 40ZM51.85 9.47L58.34 25.4L45.36 25.4ZM76.1 0L83.3 0L83.3 33.6L103.1 33.6L103.1 40L76.1 40ZM187.19 0L195.52 0L213.99 28.78L213.99 0L221.19 0L221.19 40L212.86 40L194.39 11.22L194.39 40L187.19 40ZM138.54 20a20.6 20.6 0 1 0 41.2 0a20.6 20.6 0 1 0 -41.2 0ZM145.94 20a13.2 13.2 0 1 0 26.4 0a13.2 13.2 0 1 0 -26.4 0Z" fill="#242B1D" fill-rule="evenodd"/>
+    <path d="M116.49 17.6L108.16 11L104.44 -7.65A4.2 4.2 0 0 0 96.25 -5.76L101.38 13.81A3.6 3.6 0 0 0 102.68 15.84L111.99 23.01L112.79 39.97A7.6 7.6 0 0 1 120.19 39.97L120.99 23.01L130.3 15.84A3.6 3.6 0 0 0 131.6 13.81L136.73 -5.76A4.2 4.2 0 0 0 128.54 -7.65L124.82 11Z" fill="#242B1D"/>
+  </svg>
+
+  <!-- chiusura: sito e pulsante -->
+  <div id="site">talyon.it</div>
+  <div id="ctaRing"></div>
+  <div id="cta">
+    <svg width="40" height="40" viewBox="0 0 26 24" aria-hidden="true">
+      <circle cx="10" cy="7.6" r="4.3" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M2.4 21.2c0-4.3 3.4-6.9 7.6-6.9s7.6 2.6 7.6 6.9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M21.2 6.4v7.2M17.6 10h7.2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>Seguici<div id="ctaShine"></div>
+  </div>
+
+  <div id="box"></div>
+  <div id="thread"><div class="track"></div><div class="fill"></div></div>
+
+  <!-- S1 · pillola: il gancio -->
+  <div class="scene" id="s1" style="width:820px;height:132px">
+    <div class="in" id="hookA" style="left:0;top:0;width:820px;height:132px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#fff"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="pilltext">Lunedì, 8:30</span>
+    </div>
+    <div id="hookB" style="left:0;top:0;width:820px;height:132px;display:flex;align-items:center;justify-content:center;gap:16px">
+      <span id="hook20" style="height:66px;min-width:88px;padding:0 18px;border-radius:33px;background:#fff;color:#41502f;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:1;display:flex;align-items:center;justify-content:center">20</span>
+      <span class="pilltext">atleti. Da chi parti?</span>
+    </div>
+  </div>
+
+  <!-- S2 · Home del coach: Atleti da seguire -->
+  <div class="scene" id="s2" style="width:900px;height:600px">
+    <div class="in lbl" style="left:48px;top:46px">Buongiorno</div>
+    <div class="in title" style="left:46px;top:84px">Hai 3 atleti da seguire.</div>
+    <div class="in dayh" style="left:48px;top:212px">Atleti da seguire</div>
+    <div class="in" style="right:48px;top:206px;display:flex;align-items:center;gap:6px;font-size:28px;font-weight:700;color:#41502f">Vedi tutti
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#41502f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="hl2" style="left:24px;width:852px;height:96px;border-radius:24px;background:rgba(65,80,47,0.08)"></div>
+    <div id="r0" style="left:48px;top:254px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">T</div>
+      <div class="abs rowlbl" style="left:96px;top:10px">Teo</div>
+      <div class="abs meta rowsub" style="left:96px;top:54px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#545e49" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 13.5l5 5M14.5 13.5l-5 5" stroke="#545e49" stroke-width="2" stroke-linecap="round"/></svg>Nessun allenamento da 15 giorni</div>
+      <svg class="abs" style="right:0;top:36px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#8e9a80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sep" id="sp1" style="left:48px;top:352px;width:804px"></div>
+    <div id="r1" style="left:48px;top:354px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">A</div>
+      <div class="abs rowlbl" style="left:96px;top:10px">Anna</div>
+      <div class="abs meta rowsub" style="left:96px;top:54px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 8h5v5" fill="none" stroke="#545e49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>RPE sopra il previsto negli ultimi 2 allenamenti</div>
+      <svg class="abs" style="right:0;top:36px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#8e9a80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sep" id="sp2" style="left:48px;top:452px;width:804px"></div>
+    <div id="r2" style="left:48px;top:454px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">M</div>
+      <div class="abs rowlbl" style="left:96px;top:10px">Marco R</div>
+      <div class="abs meta rowsub" style="left:96px;top:54px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#545e49" stroke-width="2"/><path d="M12 9v4.4l2.6 1.6M9.5 2.8h5" fill="none" stroke="#545e49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>La scheda finisce tra 4 giorni</div>
+      <svg class="abs" style="right:0;top:36px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#8e9a80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- S3 · l'ultima sessione di Anna -->
+  <div class="scene" id="s3" style="width:900px;height:640px">
+    <div class="in lbl" style="left:48px;top:46px">Anna · Ultime sessioni</div>
+    <div class="in title" style="left:46px;top:84px">Settimana 3 · Giorno 2</div>
+    <div class="in rowsub" style="left:48px;top:160px;font-size:28px">Sabato · Terminata · 8 di 8 serie</div>
+    <div class="in well" style="left:48px;top:244px;width:804px;height:160px">
+      <div class="abs rowlbl" style="left:28px;top:20px">Trazioni</div>
+      <div class="abs rowlbl" style="left:28px;top:66px;font-size:30px">4 × 2 · +50 kg · @9,5</div>
+      <div class="abs rowsub" style="left:28px;top:112px">Prescritto: 4 × 2 · +50 kg · @8</div>
+      <div class="abs harder" id="hbA" style="right:26px;top:56px"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3L11 19M4.5 9.5L11 3L17.5 9.5" fill="none" stroke="#a8372d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>più dura</div>
+    </div>
+    <div class="in well" style="left:48px;top:420px;width:804px;height:160px">
+      <div class="abs rowlbl" style="left:28px;top:20px">Dip</div>
+      <div class="abs rowlbl" style="left:28px;top:66px;font-size:30px">4 × 3 · +60 kg · @9</div>
+      <div class="abs rowsub" style="left:28px;top:112px">Prescritto: 4 × 3 · +60 kg · @7</div>
+      <div class="abs harder" id="hbB" style="right:26px;top:56px"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3L11 19M4.5 9.5L11 3L17.5 9.5" fill="none" stroke="#a8372d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>più dura</div>
+    </div>
+    <div id="tip">Più dura del prescritto</div>
+  </div>
+
+  <!-- S4 · di nuovo la Home: Marco R -->
+  <div class="scene" id="s4" style="width:900px;height:600px">
+    <div class="in lbl" style="left:48px;top:46px">Buongiorno</div>
+    <div class="in title" style="left:46px;top:84px">Hai 3 atleti da seguire.</div>
+    <div class="in dayh" style="left:48px;top:212px">Atleti da seguire</div>
+    <div class="in" style="right:48px;top:206px;display:flex;align-items:center;gap:6px;font-size:28px;font-weight:700;color:#41502f">Vedi tutti
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#41502f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="hl4" style="left:24px;top:452px;width:852px;height:96px;border-radius:24px;background:rgba(65,80,47,0.08)"></div>
+    <div class="in" style="left:48px;top:254px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">T</div>
+      <div class="abs rowlbl" style="left:96px;top:10px">Teo</div>
+      <div class="abs meta rowsub" style="left:96px;top:54px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#545e49" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 13.5l5 5M14.5 13.5l-5 5" stroke="#545e49" stroke-width="2" stroke-linecap="round"/></svg>Nessun allenamento da 15 giorni</div>
+      <svg class="abs" style="right:0;top:36px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#8e9a80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="in sep" style="left:48px;top:352px;width:804px"></div>
+    <div class="in" style="left:48px;top:354px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">A</div>
+      <div class="abs rowlbl" style="left:96px;top:10px">Anna</div>
+      <div class="abs meta rowsub" style="left:96px;top:54px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 8h5v5" fill="none" stroke="#545e49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>RPE sopra il previsto negli ultimi 2 allenamenti</div>
+      <svg class="abs" style="right:0;top:36px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#8e9a80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="in sep" style="left:48px;top:452px;width:804px"></div>
+    <div class="in" id="r4m" style="left:48px;top:454px;width:804px;height:96px">
+      <div class="abs avatar" style="left:0;top:12px">M</div>
+      <div class="abs rowlbl" style="left:96px;top:10px">Marco R</div>
+      <div class="abs meta rowsub" style="left:96px;top:54px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#545e49" stroke-width="2"/><path d="M12 9v4.4l2.6 1.6M9.5 2.8h5" fill="none" stroke="#545e49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>La scheda finisce tra 4 giorni</div>
+      <svg class="abs" style="right:0;top:36px" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#8e9a80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- S5 · la pagina di Marco R: il programma attivo -->
+  <div class="scene" id="s5" style="width:900px;height:560px">
+    <div class="in lbl" style="left:48px;top:46px">Marco R</div>
+    <div class="in title" style="left:46px;top:84px">Panoramica</div>
+    <div class="in dayh" style="left:48px;top:212px">Programma</div>
+    <div class="in well" style="left:48px;top:252px;width:804px;height:132px">
+      <div class="abs rowlbl" style="left:28px;top:22px;font-size:34px">Forza autunno</div>
+      <div class="abs active" style="right:28px;top:22px">Attivo</div>
+      <div class="abs rowsub" style="left:28px;top:76px;font-size:28px">Settimana 4 di 4</div>
+    </div>
+    <div class="in btn" id="progBtn" style="left:48px;top:416px;width:804px">Assegna un programma</div>
+  </div>
+
+  <!-- S6 · la finestra Assegna -->
+  <div class="scene" id="s6" style="width:900px;height:580px">
+    <div class="in title" style="left:46px;top:46px;font-size:60px">Assegna un programma a Marco R</div>
+    <div class="in" style="left:48px;top:150px;width:804px;height:76px">
+      <span class="abs rowsub" style="left:0;top:22px;font-size:28px">Modello</span>
+      <div class="field">Forza · 4 settimane<svg width="26" height="26" viewBox="0 0 24 24" style="margin-left:auto"><path d="M6 9l6 6 6-6" fill="none" stroke="#545e49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="in" style="left:48px;top:242px;width:804px;height:76px">
+      <span class="abs rowsub" style="left:0;top:22px;font-size:28px">Data di inizio</span>
+      <div class="field"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#41502f" stroke-width="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#41502f" stroke-width="2.2" stroke-linecap="round"/></svg>lunedì</div>
+    </div>
+    <div class="in rowsub" style="left:48px;top:342px;width:804px;white-space:normal;line-height:1.4">Il programma attivo di Marco R, «Forza autunno», passerà a completato.</div>
+    <div class="in btn" id="assignBtn" style="right:48px;top:448px">Assegna</div>
+  </div>
+
+  <!-- S7 · pillola: assegnato, poi la promessa -->
+  <div class="scene" id="s7" style="width:900px;height:132px">
+    <div class="in" id="endA" style="left:0;top:0;width:900px;height:110px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <span class="okc" id="okChk"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 15.5L12.5 22L24 9" fill="none" stroke="#41502f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="pilltext">Programma assegnato a Marco R.</span>
+    </div>
+    <div id="endB" style="left:0;top:0;width:900px;height:110px;display:flex;align-items:center;justify-content:center">
+      <span class="pilltext">Ti mostra chi seguire. Decidi tu.</span>
+    </div>
+  </div>
+
+  <div id="cursor">
+    <svg width="46" height="64" viewBox="0 0 46 64">
+      <path d="M4 4 L4 50 L15.5 39 L23.5 57 L32 53.5 L24.2 36 L40 36 Z" fill="#111410" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CX = 540, CY = 760;
+const E = {
+  lin: x => x,
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+  inCubic: x => x * x * x,
+  inOutCubic: x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outBack: x => { const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+};
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b, e = E.outCubic) => (t <= a ? 0 : t >= b ? 1 : e((t - a) / (b - a)));
+const lerp = (a, b, u) => a + (b - a) * u;
+const $ = id => document.getElementById(id);
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mix(c1, c2, u) { const a = rgb(c1), b = rgb(c2); return `rgb(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))})`; }
+// «Schiacciata» di un pulsante attorno al clic: scende in 0,06 s e torna in 0,14 s
+function press(t, tc, depth = 0.045) {
+  if (t < tc - 0.06 || t > tc + 0.16) return 1;
+  if (t < tc) return 1 - depth * E.outCubic((t - (tc - 0.06)) / 0.06);
+  return 1 - depth * (1 - E.outCubic((t - tc) / 0.16));
+}
+
+/* ---------- la card (box): 28 s, i cambi partono in levare e si posano sul battito ---------- */
+const ST = {
+  dot: { w: 132, h: 132, r: 66, d: 1 },
+  p1:  { w: 820, h: 132, r: 66, d: 1 },
+  c2:  { w: 900, h: 600, r: 44, d: 0 },
+  c3:  { w: 900, h: 640, r: 44, d: 0 },
+  c4:  { w: 900, h: 600, r: 44, d: 0 },
+  c5:  { w: 900, h: 560, r: 44, d: 0 },
+  c6:  { w: 900, h: 580, r: 44, d: 0 },
+  p7:  { w: 900, h: 132, r: 66, d: 1 },
+};
+const TR = [
+  [0.12, 0.36, 'dot', 'p1'],
+  [3.00, 3.28, 'p1', 'c2'],
+  [7.50, 7.75, 'c2', 'c3'],
+  [12.50, 12.75, 'c3', 'c4'],
+  [15.00, 15.25, 'c4', 'c5'],
+  [17.50, 17.75, 'c5', 'c6'],
+  [20.50, 20.75, 'c6', 'p7'],
+  [24.00, 24.18, 'p7', 'dot'],
+];
+function boxAt(t) {
+  let cur = TR[0][2];
+  for (const [a, b, f, to] of TR) {
+    if (t < a) return { cy: CY, ...ST[cur] };
+    if (t <= b) {
+      const A = ST[f], B = ST[to];
+      const u = E.outQuint((t - a) / (b - a));
+      const ud = E.inOutCubic(clamp((t - a) / ((b - a) * 0.8)));
+      return { w: lerp(A.w, B.w, u), h: lerp(A.h, B.h, u), r: lerp(A.r, B.r, u), d: lerp(A.d, B.d, ud), cy: lerp(A.cy ?? CY, B.cy ?? CY, u) };
+    }
+    cur = to;
+  }
+  return { cy: CY, ...ST[cur] };
+}
+
+/* ---------- il filo in rame: la linea sotto il titolo delle card, nella pillola sotto il testo ---------- */
+const DIV = (h, off) => ({ x: CX - 450 + 48, y: CY - h / 2 + off, w: 804, h: 2, p: 1, tr: 0 });
+const TH = {};
+function thStates(bar) {
+  Object.assign(TH, {
+    hide: { x: CX - 210, y: CY + 26, w: 420, h: 6, p: 0, tr: 1, o: 0 },
+    c2:   DIV(600, 178),
+    c3:   DIV(640, 214),
+    c4:   DIV(600, 178),
+    c5:   DIV(560, 178),
+    c6:   DIV(580, 124),
+    p7:   { x: CX - 260, y: CY + 26, w: 520, h: 6, p: 1, tr: 1 },
+    bar:  bar,
+  });
+}
+const THT = [
+  [3.00, 3.28, 'hide', 'c2'],
+  [7.50, 7.75, 'c2', 'c3'],
+  [12.50, 12.75, 'c3', 'c4'],
+  [15.00, 15.25, 'c4', 'c5'],
+  [17.50, 17.75, 'c5', 'c6'],
+  [20.50, 20.75, 'c6', 'p7'],
+  [24.00, 24.30, 'p7', 'bar'],
+];
+function threadAt(t) {
+  let cur = 'hide';
+  let st = null;
+  for (const [a, b, f, to] of THT) {
+    if (t < a) { st = { ...TH[cur] }; break; }
+    if (t <= b) {
+      const A = TH[f], B = TH[to];
+      const u = E.outQuint((t - a) / (b - a));
+      st = {};
+      for (const k of ['x', 'y', 'w', 'h', 'tr']) st[k] = lerp(A[k], B[k], u);
+      st.o = lerp(A.o === undefined ? 1 : A.o, B.o === undefined ? 1 : B.o, prog(t, a, a + (b - a) * 0.5, E.lin));
+      break;
+    }
+    cur = to;
+  }
+  if (!st) st = { ...TH[cur] };
+  if (st.o === undefined) st.o = 1;
+  st.p = 1;
+  // il filo diventa la sbarra del simbolo, poi la sbarra vera prende il suo posto
+  if (t >= 24.30) st.o = 1 - prog(t, 24.30, 24.42, E.lin);
+  if (t < 3.0) st.o = 0;
+  return st;
+}
+
+/* ---------- scene: entrata e uscita ---------- */
+const SC = [
+  ['s1', 0.26, 3.00], ['s2', 3.14, 7.50], ['s3', 7.64, 12.50], ['s4', 12.64, 15.00],
+  ['s5', 15.14, 17.50], ['s6', 17.64, 20.50], ['s7', 20.64, 24.00],
+];
+const SCW = { s1: 820, s2: 900, s3: 900, s4: 900, s5: 900, s6: 900, s7: 900 };
+const kids = {};
+for (const [id] of SC) kids[id] = Array.from($(id).querySelectorAll(':scope > .in'));
+function enter(el, t, t0, dur = 0.26, dy = 14, blur = 10) {
+  const u = prog(t, t0, t0 + dur, E.outCubic);
+  el.style.opacity = u.toFixed(4);
+  el.style.filter = u < 1 ? `blur(${((1 - u) * blur).toFixed(2)}px)` : 'none';
+  el.style.translate = `0 ${((1 - u) * dy).toFixed(2)}px`;
+  return u;
+}
+function pop(el, t, t0, dur = 0.22, from = 0.86) {
+  const u = clamp((t - t0) / dur);
+  const s = u <= 0 ? from : lerp(from, 1, E.outBack(u));
+  el.style.opacity = clamp(u * 1.6).toFixed(4);
+  el.style.scale = s.toFixed(4);
+  return u;
+}
+
+/* ---------- logo ---------- */
+const LK = { s: 400 / 136.701, left: CX - 200, top: CY - 147.95 * (400 / 136.701) / 2 };
+function placeLogo() {
+  const s = LK.s;
+  const mk = $('mark'), wd = $('word');
+  const mx = LK.left + (16 + 8.571 - 0.218) * s, my = LK.top + (14.92 - 14.92) * s;
+  Object.assign(mk.style, { left: mx + 'px', top: my + 'px', width: 88 * s + 'px', height: 89.59 * s + 'px' });
+  const ws = 0.609 * s;
+  const wx = LK.left + (1.218 - 2 * 0.609 - 0.218) * s, wy = LK.top + (129.594 - 12 * 0.609 - 14.92) * s;
+  Object.assign(wd.style, { left: wx + 'px', top: wy + 'px', width: 225.2 * ws + 'px', height: 67 * ws + 'px' });
+  // sbarra del simbolo in coordinate del palco (x da 17 a 103, y da 22,6 a 28,6 nel simbolo)
+  return { x: mx + (17 - 16) * s, y: my + (22.6 - 14.92) * s, w: 86 * s, h: 6 * s, p: 1, tr: 0 };
+}
+
+/* ---------- chiusura: sito e pulsante sotto il logo ---------- */
+const END = { shift: 0, siteTop: 0, ctaTop: 0, ctaLeft: 0, ctaW: 0, ctaH: 100 };
+function placeEnd() {
+  const s = LK.s, ws = 0.609 * s;
+  const markTop = parseFloat($('mark').style.top) + (17 - 14.92) * s;   // cima delle braccia del simbolo
+  const wordBottom = parseFloat($('word').style.top) + (53 + 12) * ws; // fondo del disco nella scritta
+  const site = $('site'), cta = $('cta');
+  END.siteTop = wordBottom + 50;
+  END.ctaTop = END.siteTop + site.offsetHeight + 34;
+  END.ctaW = cta.offsetWidth; END.ctaH = cta.offsetHeight;
+  END.ctaLeft = CX - END.ctaW / 2;
+  // il gruppo logo + sito + pulsante resta centrato dove stanno le card
+  END.shift = Math.round((markTop + END.ctaTop + END.ctaH) / 2 - CY);
+}
+// spostamento verso l'alto per far posto, poi ritorno alla posa dell'inizio (il loop resta senza stacchi)
+const endShift = t => -END.shift * (prog(t, 24.90, 25.40, E.inOutCubic) - prog(t, 27.44, 27.86, E.inOutCubic));
+
+/* ---------- cursore ---------- */
+let TGT = {};
+let WP = [];
+function buildPath() {
+  const P = n => (typeof n === 'string' ? TGT[n] : n);
+  WP = [
+    { t: 0.00, p: [760, 1200], o: 0 }, { t: 5.20, p: [760, 1200], o: 0 }, { t: 5.50, p: [700, 1150], o: 1 },
+    { t: 6.80, p: 'anna', o: 1 }, { t: 7.40, p: 'anna', o: 1 }, { t: 7.90, p: [800, 1150], o: 1 },
+    { t: 9.60, p: [800, 1150], o: 1 }, { t: 10.05, p: 'badgeA', o: 1 }, { t: 11.80, p: 'badgeA', o: 1 },
+    { t: 12.20, p: [840, 1180], o: 0 }, { t: 12.80, p: [840, 1180], o: 0 }, { t: 13.10, p: [760, 1120], o: 1 },
+    { t: 14.35, p: 'marco', o: 1 }, { t: 14.90, p: 'marco', o: 1 }, { t: 15.40, p: [760, 1130], o: 1 },
+    { t: 16.80, p: 'progBtn', o: 1 }, { t: 17.37, p: 'progBtn', o: 1 }, { t: 17.85, p: [760, 1150], o: 1 },
+    { t: 19.85, p: 'assignBtn', o: 1 }, { t: 20.40, p: 'assignBtn', o: 1 }, { t: 20.90, p: [740, 1100], o: 0 },
+    { t: 99, p: [740, 1100], o: 0 },
+  ].map(w => ({ ...w, p: P(w.p) }));
+}
+const CLICKS = [7.25, 14.75, 17.25, 20.25];
+function cursorAt(t) {
+  for (let i = 0; i < WP.length - 1; i++) {
+    const a = WP[i], b = WP[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const u = (t - a.t) / (b.t - a.t);
+      const e = E.inOutCubic(u);
+      let x = lerp(a.p[0], b.p[0], e), y = lerp(a.p[1], b.p[1], e);
+      const dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], dist = Math.hypot(dx, dy);
+      if (dist > 1) { const k = Math.sin(Math.PI * e) * dist * 0.08; x += (-dy / dist) * k; y += (dx / dist) * k; }
+      return { x, y, o: lerp(a.o, b.o, E.inOutCubic(u)) };
+    }
+  }
+  const l = WP[WP.length - 1];
+  return { x: l.p[0], y: l.p[1], o: l.o };
+}
+
+function render(t) {
+  /* box */
+  const b = boxAt(t);
+  const box = $('box');
+  const boxOpacity = t < 0.09 ? 0 : t < 0.15 ? (t - 0.09) / 0.06 : (t > 24.14 ? 1 - prog(t, 24.14, 24.30, E.lin) : 1);
+  const endScale = t > 24.14 ? lerp(1, 0.55, prog(t, 24.14, 24.32, E.inCubic)) : 1;
+  Object.assign(box.style, {
+    left: (CX - b.w / 2) + 'px', top: (b.cy - b.h / 2) + 'px', width: b.w + 'px', height: b.h + 'px',
+    borderRadius: b.r + 'px', background: mix('#ffffff', '#41502f', b.d), opacity: boxOpacity.toFixed(4),
+    border: `2px solid rgba(211,217,201,${(1 - b.d).toFixed(3)})`,
+    boxShadow: `0 2px 4px rgba(20,24,16,${(0.05 * (1 - b.d)).toFixed(3)}), 0 44px 80px -40px rgba(${Math.round(lerp(20, 65, b.d))},${Math.round(lerp(24, 80, b.d))},${Math.round(lerp(16, 47, b.d))},${lerp(0.30, 0.6, b.d).toFixed(3)})`,
+    scale: endScale.toFixed(4), filter: t > 24.14 ? `blur(${(prog(t, 24.14, 24.30, E.lin) * 8).toFixed(2)}px)` : 'none',
+  });
+  const top = b.cy - b.h / 2;
+
+  /* filo in rame */
+  const th = threadAt(t);
+  const thr = $('thread');
+  Object.assign(thr.style, { left: th.x + 'px', top: th.y + 'px', width: th.w + 'px', height: th.h + 'px', opacity: th.o.toFixed(4), borderRadius: (th.h / 2) + 'px' });
+  thr.firstElementChild.style.opacity = th.tr.toFixed(3);
+  thr.lastElementChild.style.width = (th.p * 100).toFixed(3) + '%';
+  thr.lastElementChild.style.background = `linear-gradient(90deg, ${mix('#d9a06a', '#f2b879', b.d)} 0%, ${mix('#c4864b', '#d98e4a', b.d)} 55%, ${mix('#b0703a', '#bd7b40', b.d)} 100%)`;
+
+  /* scene */
+  for (const [id, tin, tout] of SC) {
+    const el = $(id);
+    const on = t >= tin - 0.01 && t <= tout + 0.14;
+    el.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    el.style.left = (CX - SCW[id] / 2) + 'px';
+    el.style.top = top + 'px';
+    const sh = parseFloat(el.style.height);
+    const ix = Math.max(0, (SCW[id] - b.w) / 2), ib = Math.max(0, sh - b.h);
+    el.style.clipPath = `inset(0px ${ix.toFixed(2)}px ${ib.toFixed(2)}px ${ix.toFixed(2)}px round ${b.r.toFixed(2)}px)`;
+    const out = prog(t, tout, tout + 0.12, E.lin);
+    el.style.opacity = (1 - out).toFixed(4);
+    el.style.filter = out > 0 ? `blur(${(out * 12).toFixed(2)}px)` : 'none';
+    kids[id].forEach((k, i) => enter(k, t, tin + i * 0.045));
+  }
+
+  /* S1: «Lunedì, 8:30» diventa «20 atleti. Da chi parti?» */
+  {
+    const sw = prog(t, 1.55, 1.69, E.lin);
+    const a = $('hookA');
+    if (t >= 1.55) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('hookB'), bi = prog(t, 1.59, 1.75, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+    pop($('hook20'), t, 1.62, 0.28, 0.6);
+  }
+
+  /* S2: i tre atleti da seguire, uno per battito; il cursore sceglie Anna */
+  {
+    [3.75, 4.25, 4.75].forEach((t0, i) => {
+      enter($('r' + i), t, t0 - 0.06, 0.30, 26, 10);
+      if (i) $('sp' + i).style.opacity = prog(t, t0 - 0.06, t0 + 0.2, E.lin).toFixed(3);
+    });
+    const hl = $('hl2');
+    hl.style.top = '352px';
+    hl.style.opacity = (prog(t, 6.72, 6.90, E.lin)).toFixed(3);
+  }
+
+  /* S3: le serie più dure di Anna, e il prescritto al passaggio del cursore */
+  {
+    pop($('hbA'), t, 8.75, 0.26, 0.6);
+    pop($('hbB'), t, 9.25, 0.26, 0.6);
+    const tp = $('tip');
+    const u = prog(t, 10.22, 10.40, E.outBack);
+    tp.style.opacity = (clamp((t - 10.22) / 0.1) * (1 - prog(t, 11.80, 11.95, E.lin))).toFixed(3);
+    tp.style.scale = lerp(0.9, 1, u).toFixed(4);
+    tp.style.translate = `0 ${((1 - u) * 10).toFixed(2)}px`;
+  }
+
+  /* S4: di nuovo la Home, il cursore va su Marco R */
+  {
+    $('hl4').style.opacity = prog(t, 14.22, 14.40, E.lin).toFixed(3);
+  }
+
+  /* S5 e S6: «Assegna un programma», poi «Assegna» */
+  $('progBtn').style.scale = press(t, 17.25).toFixed(4);
+  $('assignBtn').style.scale = press(t, 20.25).toFixed(4);
+
+  /* S7: «Programma assegnato a Marco R.» diventa «Ti mostra chi seguire. Decidi tu.» */
+  {
+    pop($('okChk'), t, 20.80, 0.26, 0.5);
+    const sw = prog(t, 22.25, 22.39, E.lin);
+    const a = $('endA');
+    if (t >= 22.25) { a.style.opacity = (1 - sw).toFixed(3); a.style.filter = `blur(${(sw * 8).toFixed(2)}px)`; }
+    const bb = $('endB'), bi = prog(t, 22.29, 22.45, E.lin);
+    bb.style.opacity = bi.toFixed(3);
+    bb.style.filter = bi < 1 ? `blur(${((1 - bi) * 8).toFixed(2)}px)` : 'none';
+  }
+
+  /* logo all'inizio e alla fine */
+  {
+    const mk = $('mark'), wd = $('word');
+    if (t < 1) {
+      const u = prog(t, 0.04, 0.17, E.inCubic);
+      for (const el of [mk, wd]) { el.style.opacity = (1 - u).toFixed(4); el.style.scale = lerp(1, 0.86, u).toFixed(4); el.style.filter = u > 0 ? `blur(${(u * 14).toFixed(2)}px)` : 'none'; el.style.translate = '0 0'; }
+      mk.style.transformOrigin = `${(CX - parseFloat(mk.style.left))}px ${(CY - parseFloat(mk.style.top))}px`;
+      wd.style.transformOrigin = `${(CX - parseFloat(wd.style.left))}px ${(CY - parseFloat(wd.style.top))}px`;
+    } else {
+      const sh = endShift(t);
+      const m = clamp((t - 24.12) / 0.40);
+      mk.style.opacity = prog(t, 24.12, 24.28, E.lin).toFixed(4);
+      mk.style.scale = (m <= 0 ? 0.72 : lerp(0.72, 1, E.outBack(m))).toFixed(4);
+      mk.style.filter = t < 24.36 ? `blur(${((1 - prog(t, 24.12, 24.36, E.outCubic)) * 10).toFixed(2)}px)` : 'none';
+      mk.style.transformOrigin = '50% 50%';
+      mk.style.translate = `0 ${sh.toFixed(2)}px`;
+      const w = prog(t, 24.62, 24.90, E.outCubic);
+      wd.style.opacity = w.toFixed(4);
+      wd.style.scale = '1';
+      wd.style.translate = `0 ${((1 - w) * 26 + sh).toFixed(2)}px`;
+      wd.style.filter = w < 1 ? `blur(${((1 - w) * 8).toFixed(2)}px)` : 'none';
+    }
+  }
+
+  /* chiusura: talyon.it e pulsante «Seguici», poi via prima del loop */
+  {
+    const sh = endShift(t);
+    const site = $('site'), cta = $('cta'), ring = $('ctaRing'), shine = $('ctaShine');
+    const si = prog(t, 25.12, 25.42, E.outCubic), so = prog(t, 27.38, 27.56, E.lin);
+    site.style.top = (END.siteTop + sh).toFixed(2) + 'px';
+    site.style.opacity = (si * (1 - so)).toFixed(4);
+    site.style.filter = si < 1 || so > 0 ? `blur(${((1 - si) * 10 + so * 10).toFixed(2)}px)` : 'none';
+    site.style.translate = `0 ${((1 - si) * 18).toFixed(2)}px`;
+    const ci = clamp((t - 25.36) / 0.28), co = prog(t, 27.36, 27.54, E.lin);
+    const beat = 1 + 0.035 * Math.sin(Math.PI * clamp((t - 26.25) / 0.3));   // piccolo battito sul crash
+    const cs = (ci <= 0 ? 0.8 : lerp(0.8, 1, E.outBack(ci))) * beat * (1 - 0.06 * co);
+    Object.assign(cta.style, {
+      left: END.ctaLeft + 'px', top: (END.ctaTop + sh).toFixed(2) + 'px',
+      opacity: (clamp(ci * 1.6) * (1 - co)).toFixed(4), scale: cs.toFixed(4),
+      filter: co > 0 ? `blur(${(co * 10).toFixed(2)}px)` : 'none',
+    });
+    // riflesso che attraversa il pulsante e anello che si allarga, sul battere del crash
+    const sx = prog(t, 26.25, 26.80, E.inOutCubic);
+    shine.style.translate = `${lerp(-150, END.ctaW + 60, sx).toFixed(1)}px 0`;
+    shine.style.opacity = t > 26.25 && t < 26.80 ? 1 : 0;
+    const ru = clamp((t - 26.25) / 0.75), g = 30 * E.outCubic(ru);
+    Object.assign(ring.style, {
+      left: (END.ctaLeft - g).toFixed(2) + 'px', top: (END.ctaTop + sh - g).toFixed(2) + 'px',
+      width: (END.ctaW + 2 * g).toFixed(2) + 'px', height: (END.ctaH + 2 * g).toFixed(2) + 'px',
+      borderRadius: (END.ctaH / 2 + g).toFixed(2) + 'px',
+      opacity: t < 26.25 || ru >= 1 ? '0' : (0.9 * (1 - ru)).toFixed(3),
+    });
+  }
+
+  /* cursore */
+  {
+    const c = cursorAt(t);
+    const cur = $('cursor');
+    let s = 1;
+    for (const tc of CLICKS) s = Math.min(s, press(t, tc, 0.14));
+    Object.assign(cur.style, { left: (c.x - 4) + 'px', top: (c.y - 4) + 'px', opacity: c.o.toFixed(3), scale: s.toFixed(3) });
+  }
+}
+
+/* misure: centri dei bersagli nelle pose ferme, il fumetto sopra la pillola «più dura» */
+function centerOf(id) { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function measure() {
+  render(6.0); { const r = $('r1').getBoundingClientRect(); TGT.anna = [r.left + 330, r.top + r.height / 2]; }
+  render(9.8); TGT.badgeA = centerOf('hbA');
+  {
+    const tip = $('tip'), sc = $('s3').getBoundingClientRect(), hb = $('hbA').getBoundingClientRect();
+    tip.style.left = (hb.left + hb.width / 2 - sc.left - tip.offsetWidth / 2) + 'px';
+    tip.style.top = (hb.top - sc.top - tip.offsetHeight - 16) + 'px';
+    tip.style.transformOrigin = '50% 100%';
+  }
+  render(13.9); { const r = $('r4m').getBoundingClientRect(); TGT.marco = [r.left + 330, r.top + r.height / 2]; }
+  render(16.4); TGT.progBtn = centerOf('progBtn');
+  render(19.5); TGT.assignBtn = centerOf('assignBtn');
+}
+
+window.render = render;
+document.fonts.ready.then(() => {
+  const bar = placeLogo();
+  thStates(bar);
+  placeEnd();
+  const mk = $('mark');
+  ST.dot.cy = parseFloat(mk.style.top) + parseFloat(mk.style.height) / 2;
+  WP = [{ t: 0, p: [0, 0], o: 0 }, { t: 99, p: [0, 0], o: 0 }];
+  measure();
+  buildPath();
+  const q = new URLSearchParams(location.search);
+  render(q.has('t') ? parseFloat(q.get('t')) : 0);
+  window.__targets = TGT;
+  window.__ready = true;
+});
+</script>
+</body>
+</html>

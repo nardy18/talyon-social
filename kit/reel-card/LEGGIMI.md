@@ -5,6 +5,7 @@ Questa cartella è per Claude. Lo stile è quello scelto da Emanuele il 5 dicemb
 - `S02-card-che-si-trasforma/`: fuori serie S2 (30 s), pubblicato il 5 dicembre 2026.
 - `R03-domenica-sera/`: R03 «Domenica sera, venti schede» (32 s), programmato per il 9 dicembre 2026.
 - `R04-palestra-senza-campo/`: R04 «Palestra senza campo» (28 s), programmato per il 16 dicembre 2026: l'allenamento dell'atleta sul telefono, senza campo.
+- `R05-lunedi-mattina-chi-seguire/`: R05 «Lunedì mattina, chi seguire» (28 s), programmato per il 23 dicembre 2026: «Atleti da seguire» nella Home del coach, la sessione di un'atleta, «Assegna un programma».
 
 Non è ancora un passo dell'attività del sabato (vedi il passo 6 di `kit/LEGGIMI.md`). Nella settimana del 7 dicembre Emanuele e Claude rifanno R04–R06 partendo da qui; poi si scrive come fare i reel del sabato.
 
