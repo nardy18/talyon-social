@@ -13,6 +13,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 PAGINA = (Path(__file__).resolve().parent / 'composition.html').as_uri()
+# Chrome se c'è, altrimenti il Chromium di Playwright (python3 -m playwright install chromium)
+CHROME = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
 
 FPS = 60
 start, end, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -31,7 +33,7 @@ ff = subprocess.Popen([
 t0 = time.time()
 with sync_playwright() as p:
     browser = p.chromium.launch(
-        executable_path='/usr/bin/google-chrome',
+        executable_path=CHROME,
         args=['--force-color-profile=srgb', '--hide-scrollbars', '--allow-file-access-from-files'],
     )
     page = browser.new_page(viewport={'width': 1080, 'height': 1920}, device_scale_factor=1)

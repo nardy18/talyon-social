@@ -28,6 +28,19 @@ class TestLeggimi(unittest.TestCase):
         self.assertIn("al massimo 3 giri", passo(6))
         self.assertIn("«Se il reel non viene bene»", passo(6))
 
+    def test_reel_nello_stile_card(self):
+        """Dal 12 dicembre 2026 il reel si fa nello stile «card che si trasforma», col video e i controlli di video.py."""
+        self.assertIn("kit/reel-card/LEGGIMI.md", passo(6))
+        self.assertIn("python3 kit/reel-card/strumenti/video.py", passo(6))
+        self.assertNotIn("non fare il reel", passo(6))
+        self.assertTrue((pathlib.Path(__file__).resolve().parent / "reel-card" / "strumenti" / "video.py").exists())
+
+    def test_fatti_del_reel_dall_app(self):
+        """Testi, schermate e colori si prendono dal repository dell'app, in sola lettura e senza aprire i file .env."""
+        self.assertIn("`nardy18/talyon` in sola lettura", passo(6))
+        self.assertIn("src/locales/it.json", passo(6))
+        self.assertIn("Non aprire mai i file `.env*`", passo(6))
+
 
 if __name__ == "__main__":
     unittest.main()

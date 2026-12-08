@@ -1,13 +1,13 @@
 # Temi dei reel
 
-Un reel a settimana: **mercoledì alle 14:00** (ora italiana; dal 25 novembre 2026, prima 18:30), tra i due caroselli del lunedì e del venerdì. Numero dispari = palco **verde**, numero pari = **grafite**. Musica: variante `(N + 1) % 4`. La scena del gancio cambia da un reel a quello dopo.
+Un reel a settimana: **mercoledì alle 14:00** (ora italiana; dal 25 novembre 2026, prima 18:30), tra i due caroselli del lunedì e del venerdì. Col modello vecchio (fino a R06): numero dispari = palco **verde**, numero pari = **grafite**, musica variante `(N + 1) % 4`, scena del gancio diversa da un reel a quello dopo.
 
 Stati, come per i caroselli: `da fare` → `in bozza` (in Metricool, aspetta l'ok di Emanuele) → `programmato` (ok ricevuto) → `pubblicato`; oppure `saltato`.
-L'attività del sabato prende sempre il **primo tema «da fare»** dall'alto. Per R04–R10 il copione è già pronto e controllato in `kit/reel/prove/rNN.json`: si parte da lì. I reel mostrano Talyon al lavoro (un momento della settimana di un coach o di un atleta, una funzione per reel); i caroselli insegnano.
+L'attività del sabato prende sempre il **primo tema «da fare»** dall'alto. Per R07–R10 in `kit/reel/prove/rNN.json` c'è un copione del modello vecchio: serve solo come idea per la storia, perché testi e fatti si prendono dall'app (passo 6 di `kit/LEGGIMI.md`). I reel mostrano Talyon al lavoro (un momento della settimana di un coach o di un atleta, una funzione per reel); i caroselli insegnano.
 
 **Fuori serie:** le righe con N che inizia per `S` sono reel fatti a mano, fuori dal modello. Occupano il loro mercoledì, non cambiano palco, musica e gancio dei reel numerati, e l'attività del sabato non li tocca.
 
-**Stile nuovo (5 dicembre 2026):** da qui tutti i reel si fanno nello stile «card che si trasforma» (tema chiaro, 60 fps, chiusura con talyon.it e «Seguici»), scelta di Emanuele. R04–R06, fatti col modello vecchio, si rifanno nella settimana del 7 dicembre; finché il kit non ha il modello nuovo, l'attività del sabato non fa il reel. Palco, musica e gancio della tabella valgono solo per il modello vecchio. I sorgenti dei reel nello stile nuovo sono in `kit/reel-card/`.
+**Stile nuovo (5 dicembre 2026):** da qui tutti i reel si fanno nello stile «card che si trasforma» (tema chiaro, 60 fps, chiusura con talyon.it e «Seguici»), scelta di Emanuele. R03 è stato rifatto in questo stile il 5 dicembre, R04–R06 l'8 dicembre; dal 12 dicembre l'attività del sabato fa i reel nuovi così (passo 6 di `kit/LEGGIMI.md`). Palco, musica e gancio della tabella valgono solo per il modello vecchio: nei reel nuovi non contano. I sorgenti dei reel nello stile nuovo sono in `kit/reel-card/`.
 
 | N | Palco | Tema | Cosa mostra | Funzione | Gancio | Stato | Data | Note |
 |---|---|---|---|---|---|---|---|---|

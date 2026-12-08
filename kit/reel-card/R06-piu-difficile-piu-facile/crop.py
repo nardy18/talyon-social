@@ -3,6 +3,7 @@
 uso: python3 crop.py TEMPI X0,Y0,X1,Y1 OUT
 """
 import io
+import os
 import sys
 
 from PIL import Image, ImageDraw
@@ -11,6 +12,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 PAGINA = (Path(__file__).resolve().parent / 'composition.html').as_uri()
+# Chrome se c'è, altrimenti il Chromium di Playwright (python3 -m playwright install chromium)
+CHROME = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
 
 times = [float(x) for x in sys.argv[1].split(',')]
 box = tuple(int(v) for v in sys.argv[2].split(','))
@@ -18,7 +21,7 @@ out = sys.argv[3]
 
 with sync_playwright() as p:
     browser = p.chromium.launch(
-        executable_path='/usr/bin/google-chrome',
+        executable_path=CHROME,
         args=['--force-color-profile=srgb', '--hide-scrollbars', '--allow-file-access-from-files'],
     )
     page = browser.new_page(viewport={'width': 1080, 'height': 1920}, device_scale_factor=1)
