@@ -1,4 +1,4 @@
-App per coach di streetlifting e calisthenics: il ramping fino alla top single.
+App per coach di streetlifting e calisthenics: le salite fino alla top single.
 
 Le salite servono a scaldare il gesto e a leggere la giornata, non a stancare. Salti grandi all'inizio e piccoli vicino alla top, ripetizioni che scendono verso la singola, recupero che si allunga. In Talyon scrivi salite, top e back-off a −15 kg: quando l'atleta trova la top, il back-off si calcola da solo.
 
