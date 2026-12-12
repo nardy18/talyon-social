@@ -1,6 +1,6 @@
 # Temi dei caroselli
 
-Due caroselli a settimana: **lunedì** e **venerdì alle 14:00** (ora italiana; giorni dal 21 novembre 2026, prima martedì e giovedì; ora dal 25 novembre, prima 18:30). Numero dispari = sfondo **verde**, numero pari = **grafite**.
+Due caroselli a settimana: **lunedì** e **venerdì alle 10:00** (ora italiana; giorni dal 21 novembre 2026, prima martedì e giovedì; alle 10:00 dal 12 dicembre, dal 25 novembre alle 14:00, prima 18:30). Numero dispari = sfondo **verde**, numero pari = **grafite**.
 
 Stati: `da fare` → `in bozza` (in Metricool, aspetta l'ok di Emanuele) → `programmato` (ok ricevuto) → `pubblicato`.
 L'attività del sabato prende sempre i **primi due temi «da fare»** dall'alto. Emanuele può cambiare l'ordine, aggiungere o togliere righe quando vuole (anche chiedendolo a Claude).
@@ -19,3 +19,5 @@ Il 14 novembre sono stati tolti il C09 «Dal foglio a Talyon» (lo stesso tema �
 | 14 | grafite | Calisthenics: programmare le tenute | front lever, planche, back lever in secondi; progressioni; in Talyon le tenute hanno il conto alla rovescia | programmato | lun 7 dic 2026 | in `caroselli/C14-tenute/`; ok di Emanuele il 28 nov (varianti in inglese) |
 | 15 | verde | Una ripetizione valida in gara | cosa guardano i giudici in trazione, dip, muscle-up e squat | da fare | | solo dal regolamento ufficiale; se non è verificabile, passa al tema dopo; saltato il 5 dic: il regolamento 2027 (VI27.1) su final-rep.com/rulebook è un file su Google Drive che non si riesce ad aprire da qui, e cambia ogni anno; saltato di nuovo il 12 dic (il file su Google Drive ancora non si apre) |
 | 16 | grafite | Verso il qualifier: le ultime 12 settimane | come si struttura il periodo prima della gara: picco, scarico, tentativi | programmato | ven 11 dic 2026 | in `caroselli/C16-verso-la-gara/`; nessuna data di gara citata; titolo dell'ultima slide «Il giorno della gara raccogli e basta» (scelta di Emanuele); ok di Emanuele il 5 dic |
+| 17 | verde | Il ramping fino alla top | come salire di carico fino alla top single senza sprecare energie: quanti salti, quante ripetizioni, quanto recupero | da fare | | proposto il 12 dic, ok di Emanuele il 12 dic |
+| 18 | grafite | La settimana di scarico | quando farla e cosa togliere: volume, intensità o tutti e due | da fare | | proposto il 12 dic, ok di Emanuele il 12 dic |

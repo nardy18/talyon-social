@@ -1,6 +1,6 @@
 # Temi dei reel
 
-Un reel a settimana: **mercoledì alle 14:00** (ora italiana; dal 25 novembre 2026, prima 18:30), tra i due caroselli del lunedì e del venerdì. Col modello vecchio (fino a R06): numero dispari = palco **verde**, numero pari = **grafite**, musica variante `(N + 1) % 4`, scena del gancio diversa da un reel a quello dopo.
+Un reel a settimana: **mercoledì alle 10:00** (ora italiana; dal 12 dicembre 2026, dal 25 novembre alle 14:00, prima 18:30), tra i due caroselli del lunedì e del venerdì. Col modello vecchio (fino a R06): numero dispari = palco **verde**, numero pari = **grafite**, musica variante `(N + 1) % 4`, scena del gancio diversa da un reel a quello dopo.
 
 Stati, come per i caroselli: `da fare` → `in bozza` (in Metricool, aspetta l'ok di Emanuele) → `programmato` (ok ricevuto) → `pubblicato`; oppure `saltato`.
 L'attività del sabato prende sempre il **primo tema «da fare»** dall'alto. Per R07–R10 in `kit/reel/prove/rNN.json` c'è un copione del modello vecchio: serve solo come idea per la storia, perché testi e fatti si prendono dall'app (passo 6 di `kit/LEGGIMI.md`). I reel mostrano Talyon al lavoro (un momento della settimana di un coach o di un atleta, una funzione per reel); i caroselli insegnano.

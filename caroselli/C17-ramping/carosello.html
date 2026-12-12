@@ -1,0 +1,181 @@
+<carosello sfondo="verde" serie="Ramping">
+<style>
+  /* Stili solo per questo carosello */
+  .scala { width: 100%; }
+  .scala text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .salite .riga { font-size: 32px; }
+  .salite .valore { color: #FFFFFF; font-weight: 600; }
+  .salite .riga.top { border-top: 1.5px solid #D98E4A; }
+  .salite .riga.top .valore { font-size: 36px; }
+  .salite .piccolo { font-size: 24px; font-weight: 500; color: rgba(255,255,255,.62); }
+
+  .grafico { width: 100%; }
+  .grafico text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .recuperi { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .recuperi .passo { display: grid; grid-template-columns: 210px 1fr 150px; align-items: center; gap: 24px; padding: 14px 30px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .recuperi .carico { font-size: 34px; font-weight: 700; font-stretch: 85%; }
+  .recuperi .barra { height: 14px; border-radius: 7px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .recuperi .barra i { display: block; height: 100%; background: rgba(255,255,255,.55); border-radius: 7px; }
+  .recuperi .tempo { font-size: 30px; font-weight: 600; text-align: right; }
+  .recuperi .passo.top { border-color: rgba(217,142,74,.8); }
+  .recuperi .passo.top .barra i { background: #D98E4A; }
+
+  .giornate { align-items: stretch; }
+  .giornate .card { flex: 1; gap: 18px; padding: 40px 34px; }
+  .giornate .quando { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .giornate .salita { font-size: 36px; font-weight: 500; color: rgba(255,255,255,.8); }
+  .giornate .freccia { width: 40px; height: 1.5px; background: #D98E4A; margin: 6px 0; }
+  .giornate .nome { font-size: 56px; }
+  .giornate .dettaglio { font-size: 32px; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-top { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <svg class="scala" viewBox="0 0 888 330" aria-hidden="true">
+    <rect x="40"  y="250" width="120" height="60"  rx="12" fill="rgba(255,255,255,.10)"/>
+    <rect x="180" y="210" width="120" height="100" rx="12" fill="rgba(255,255,255,.13)"/>
+    <rect x="320" y="170" width="120" height="140" rx="12" fill="rgba(255,255,255,.16)"/>
+    <rect x="460" y="140" width="120" height="170" rx="12" fill="rgba(255,255,255,.19)"/>
+    <rect x="600" y="118" width="120" height="192" rx="12" fill="rgba(255,255,255,.22)"/>
+    <rect x="740" y="100" width="120" height="210" rx="12" fill="rgba(217,142,74,.18)" stroke="#D98E4A" stroke-width="3"/>
+    <text x="100" y="236" text-anchor="middle" font-size="30" font-weight="600">0</text>
+    <text x="240" y="196" text-anchor="middle" font-size="30" font-weight="600">+20</text>
+    <text x="380" y="156" text-anchor="middle" font-size="30" font-weight="600">+35</text>
+    <text x="520" y="126" text-anchor="middle" font-size="30" font-weight="600">+45</text>
+    <text x="660" y="104" text-anchor="middle" font-size="30" font-weight="600">+52,5</text>
+    <text x="800" y="84"  text-anchor="middle" font-size="34" font-weight="700">+60</text>
+    <text x="800" y="290" text-anchor="middle" font-size="24" font-weight="600" letter-spacing="3">TOP</text>
+  </svg>
+  <p class="etichetta">Streetlifting</p>
+  <h1>Il ramping fino alla top.</h1>
+  <p class="sottotitolo">Come salire di carico e arrivare alla singola con l’energia intatta.</p>
+</section>
+
+<!-- 02 · Il punto di partenza -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Il punto di partenza</p>
+  <h1>Il ramping prepara, non stanca.</h1>
+  <div class="linea"></div>
+  <p class="testo">Le salite scaldano il gesto e fanno sentire il carico. <b>Ogni serie prima della top deve lasciare l’atleta più pronto, non più stanco.</b></p>
+</section>
+
+<!-- 03 · Come si sale -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Come si sale</p>
+  <h1>Salti grandi all’inizio, piccoli alla fine.</h1>
+  <div class="visual">
+    <div class="pannello salite">
+      <div class="intestazione"><span>Luca · Trazione zavorrata</span><small>Esempio</small></div>
+      <div class="riga"><span>Salita 1</span><span class="valore">+20 kg × 3</span></div>
+      <div class="riga"><span>Salita 2</span><span class="valore">+35 kg × 2</span></div>
+      <div class="riga"><span>Salita 3</span><span class="valore">+45 kg × 1</span></div>
+      <div class="riga"><span>Salita 4</span><span class="valore">+52,5 kg × 1</span></div>
+      <div class="riga top"><span>Top single</span><span class="valore">+60 kg · RPE 8</span></div>
+    </div>
+  </div>
+  <p class="testo">Lontano dalla top i salti possono essere ampi. <b>Vicino alla top si sale a piccoli passi.</b></p>
+</section>
+
+<!-- 04 · Le ripetizioni -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Le ripetizioni</p>
+  <h1>Più sale il carico, meno ripetizioni.</h1>
+  <div class="visual">
+    <svg class="grafico" viewBox="0 0 888 400" aria-hidden="true">
+      <line x1="0" y1="330" x2="888" y2="330" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <rect x="30"  y="80"  width="110" height="250" rx="12" fill="rgba(255,255,255,.20)"/>
+      <rect x="175" y="180" width="110" height="150" rx="12" fill="rgba(255,255,255,.17)"/>
+      <rect x="320" y="230" width="110" height="100" rx="12" fill="rgba(255,255,255,.14)"/>
+      <rect x="465" y="280" width="110" height="50"  rx="12" fill="rgba(255,255,255,.12)"/>
+      <rect x="610" y="280" width="110" height="50"  rx="12" fill="rgba(255,255,255,.12)"/>
+      <rect x="755" y="280" width="110" height="50"  rx="12" fill="rgba(217,142,74,.5)"/>
+      <text x="85"  y="66"  text-anchor="middle" font-size="34" font-weight="700">5</text>
+      <text x="230" y="166" text-anchor="middle" font-size="34" font-weight="700">3</text>
+      <text x="375" y="216" text-anchor="middle" font-size="34" font-weight="700">2</text>
+      <text x="520" y="266" text-anchor="middle" font-size="34" font-weight="700">1</text>
+      <text x="665" y="266" text-anchor="middle" font-size="34" font-weight="700">1</text>
+      <text x="810" y="266" text-anchor="middle" font-size="34" font-weight="700">1</text>
+      <text x="85"  y="372" text-anchor="middle" font-size="26" fill-opacity=".7">0</text>
+      <text x="230" y="372" text-anchor="middle" font-size="26" fill-opacity=".7">+20</text>
+      <text x="375" y="372" text-anchor="middle" font-size="26" fill-opacity=".7">+35</text>
+      <text x="520" y="372" text-anchor="middle" font-size="26" fill-opacity=".7">+45</text>
+      <text x="665" y="372" text-anchor="middle" font-size="26" fill-opacity=".7">+52,5</text>
+      <text x="810" y="372" text-anchor="middle" font-size="26" fill-opacity=".9">top</text>
+    </svg>
+  </div>
+  <p class="testo">Le ripetizioni scendono mentre il carico sale. <b>Le singole vicine alla top sono prove, non lavoro.</b></p>
+</section>
+
+<!-- 05 · Il recupero -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Il recupero</p>
+  <h1>Breve in basso, lungo in alto.</h1>
+  <div class="visual">
+    <div class="recuperi">
+      <div class="passo"><span class="carico">+20 kg</span><span class="barra"><i style="width:20%"></i></span><span class="tempo">1 min</span></div>
+      <div class="passo"><span class="carico">+35 kg</span><span class="barra"><i style="width:35%"></i></span><span class="tempo">1′30″</span></div>
+      <div class="passo"><span class="carico">+45 kg</span><span class="barra"><i style="width:50%"></i></span><span class="tempo">2 min</span></div>
+      <div class="passo"><span class="carico">+52,5 kg</span><span class="barra"><i style="width:75%"></i></span><span class="tempo">3 min</span></div>
+      <div class="passo top"><span class="carico">Top</span><span class="barra"><i style="width:100%"></i></span><span class="tempo">fresco</span></div>
+    </div>
+  </div>
+  <p class="testo">Un esempio, da adattare all’atleta. <b>Prima della top il recupero si allunga: alla singola si arriva freschi.</b></p>
+</section>
+
+<!-- 06 · Leggere la giornata -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Leggere la giornata</p>
+  <h1>Il ramping dice com’è la giornata.</h1>
+  <div class="visual">
+    <div class="fila giornate">
+      <div class="card"><span class="quando">Giornata buona</span><span class="salita">+45 kg vola</span><span class="freccia"></span><span class="nome">Top a +60</span><span class="dettaglio">come previsto</span></div>
+      <div class="card"><span class="quando">Giornata storta</span><span class="salita">+45 kg pesa</span><span class="freccia"></span><span class="nome">Top a +55</span><span class="dettaglio">stesso RPE 8</span></div>
+    </div>
+  </div>
+  <p class="testo">Se una salita è già dura, la top si abbassa. <b>Il ramping è il primo test del giorno.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Salite e top, già in scheda.</h1>
+  <div class="visual">
+    <div class="ancora">
+      <div class="telefono" data-tema="talyon">
+        <div class="schermo">
+          <div class="app-barra"><span class="app-logo"><svg viewBox="0 0 120 120"><use href="#mark"></use></svg></span>Talyon</div>
+          <div class="app-card"><div class="titolo">Trazione zavorrata</div><div class="dettaglio">Ramping · top · back-off</div></div>
+          <div class="app-riga"><span>+35 kg × 2</span><span class="app-spunta fatta"></span></div>
+          <div class="app-riga"><span>+52,5 kg × 1</span><span class="app-spunta fatta"></span></div>
+          <div class="app-top" id="c17-top"><span>Top · +60 kg</span><span>RPE 8</span></div>
+          <div class="app-riga" id="c17-back"><span>Back-off 3 × 3 · +45 kg</span><span class="app-spunta"></span></div>
+          <div class="app-bottone">Conferma serie</div>
+        </div>
+      </div>
+      <div class="annotazione sinistra" data-mira="c17-top">La top<br>del giorno<span class="filo"></span><span class="punto"></span></div>
+      <div class="annotazione destra" data-mira="c17-back"><span class="punto"></span><span class="filo"></span>Back-off<br>a −15 kg</div>
+    </div>
+  </div>
+  <p class="testo">Scrivi salite, top e back-off a −15 kg. <b>Quando l’atleta trova la top, il back-off si calcola da solo.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>Sali piano, arriva fresco.</h1>
+  <p class="testo">Le salite servono la top, non la sostituiscono.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+</carosello>

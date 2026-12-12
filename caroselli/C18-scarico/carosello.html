@@ -1,0 +1,149 @@
+<carosello sfondo="grafite" serie="Scarico">
+<style>
+  /* Stili solo per questo carosello */
+  .settimane { width: 100%; }
+  .settimane text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .quando { align-items: stretch; }
+  .quando .card { flex: 1; gap: 20px; padding: 46px 32px; }
+  .quando .tipo { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .quando .nome { font-size: 56px; line-height: 1.05; }
+  .quando .filo { width: 40px; height: 1.5px; background: #D98E4A; }
+  .quando .segno { font-size: 32px; font-weight: 500; color: rgba(255,255,255,.8); line-height: 1.3; }
+
+  .confronto .riga { font-size: 32px; }
+  .confronto .valore { color: #FFFFFF; font-weight: 600; }
+  .confronto .riga.scarico { border-top: 1.5px solid #D98E4A; }
+  .confronto .riga.scarico .valore { font-size: 36px; }
+  .confronto .riga.intesta { font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .confronto .piccolo { font-size: 24px; }
+
+  .carichi { display: flex; align-items: center; justify-content: center; gap: 30px; width: 100%; }
+  .carichi .card { width: 380px; align-items: center; text-align: center; gap: 14px; padding: 46px 20px; }
+  .carichi .tipo { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .carichi .kg { font-size: 130px; font-weight: 700; font-stretch: 82%; line-height: 1; }
+  .carichi .dettaglio { font-size: 30px; }
+  .carichi .card.leggero { border-color: rgba(217,142,74,.8); }
+  .carichi .freccia { width: 70px; height: 2px; background: #D98E4A; position: relative; flex-shrink: 0; }
+  .carichi .freccia::after { content: ""; position: absolute; right: -2px; top: -7px; border-left: 14px solid #D98E4A; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-nota { font-size: 14px; font-weight: 600; line-height: 1.35; padding: 10px 12px; border-radius: 12px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .app-nota small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); margin-bottom: 4px; }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <svg class="settimane" viewBox="0 0 888 330" aria-hidden="true">
+    <rect x="60"  y="150" width="150" height="160" rx="14" fill="rgba(255,255,255,.14)"/>
+    <rect x="260" y="110" width="150" height="200" rx="14" fill="rgba(255,255,255,.18)"/>
+    <rect x="460" y="70"  width="150" height="240" rx="14" fill="rgba(255,255,255,.22)"/>
+    <rect x="660" y="220" width="150" height="90"  rx="14" fill="rgba(217,142,74,.18)" stroke="#D98E4A" stroke-width="3"/>
+    <text x="135" y="136" text-anchor="middle" font-size="28" font-weight="600" fill-opacity=".8">Sett. 1</text>
+    <text x="335" y="96"  text-anchor="middle" font-size="28" font-weight="600" fill-opacity=".8">Sett. 2</text>
+    <text x="535" y="56"  text-anchor="middle" font-size="28" font-weight="600" fill-opacity=".8">Sett. 3</text>
+    <text x="735" y="206" text-anchor="middle" font-size="30" font-weight="700">Scarico</text>
+  </svg>
+  <p class="etichetta">Programmazione</p>
+  <h1>La settimana di scarico.</h1>
+  <p class="sottotitolo">Quando farla e cosa togliere per ripartire più forti.</p>
+</section>
+
+<!-- 02 · Il punto di partenza -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Il punto di partenza</p>
+  <h1>Lo scarico fa parte del programma.</h1>
+  <div class="linea"></div>
+  <p class="testo">La fatica si accumula settimana dopo settimana. <b>Una settimana più leggera lascia emergere il lavoro fatto.</b></p>
+</section>
+
+<!-- 03 · Quando -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Quando farlo</p>
+  <h1>Due modi per deciderlo.</h1>
+  <div class="visual">
+    <div class="fila quando">
+      <div class="card"><span class="tipo">In calendario</span><span class="nome">A fine blocco</span><span class="filo"></span><span class="segno">lo scrivi già quando prepari le settimane</span></div>
+      <div class="card"><span class="tipo">Quando serve</span><span class="nome">Dai segnali</span><span class="filo"></span><span class="segno">RPE che sale a parità di carico, carichi che si piantano</span></div>
+    </div>
+  </div>
+  <p class="testo">Molti coach li usano tutti e due. <b>Lo scarico in calendario, i segnali per anticiparlo.</b></p>
+</section>
+
+<!-- 04 · Togli serie -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Cosa togliere · 1</p>
+  <h1>Togli serie, tieni il carico.</h1>
+  <div class="visual">
+    <div class="pannello confronto">
+      <div class="intestazione"><span>Luca · Settimana di scarico</span><small>Esempio</small></div>
+      <div class="riga intesta"><span>Esercizio</span><span class="piccolo">serie · carico</span></div>
+      <div class="riga"><span>Dip zavorrato</span><span class="valore">5 → 2 × 3 · +70 kg</span></div>
+      <div class="riga"><span>Trazione zavorrata</span><span class="valore">4 → 2 × 3 · +50 kg</span></div>
+      <div class="riga"><span>Squat</span><span class="valore">4 → 2 × 4 · 130 kg</span></div>
+      <div class="riga scarico"><span>Carico</span><span class="valore">uguale</span></div>
+    </div>
+  </div>
+  <p class="testo">Circa metà delle serie, stesso peso. <b>L’atleta resta abituato al carico, ma recupera.</b></p>
+</section>
+
+<!-- 05 · Togli carico -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Cosa togliere · 2</p>
+  <h1>Oppure togli carico.</h1>
+  <div class="visual">
+    <div class="carichi">
+      <div class="card"><span class="tipo">Normale</span><span class="kg">150</span><span class="dettaglio">squat · 3 × 3 · RPE 8</span></div>
+      <span class="freccia"></span>
+      <div class="card leggero"><span class="tipo">Scarico</span><span class="kg">125</span><span class="dettaglio">squat · 3 × 3 · RPE 6</span></div>
+    </div>
+  </div>
+  <p class="testo">Stesse serie, carico più basso. <b>Il gesto resta allenato, la fatica scende.</b></p>
+</section>
+
+<!-- 06 · Cosa tenere -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Cosa tenere</p>
+  <h1>Non è una settimana di riposo.</h1>
+  <div class="linea"></div>
+  <p class="testo">Stessi esercizi, stessa tecnica, niente massimali. <b>Lo scarico è allenamento più leggero, non allenamento saltato.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Lo scarico, con la tua nota.</h1>
+  <div class="visual">
+    <div class="ancora">
+      <div class="telefono" data-tema="talyon">
+        <div class="schermo">
+          <div class="app-barra"><span class="app-logo"><svg viewBox="0 0 120 120"><use href="#mark"></use></svg></span>Talyon</div>
+          <div class="app-card"><div class="titolo">Dip zavorrato</div><div class="dettaglio">Settimana 4 · scarico</div></div>
+          <div class="app-nota" id="c18-nota"><small>Nota del coach</small>Settimana leggera: chiudi ogni serie con 3 ripetizioni nel serbatoio.</div>
+          <div class="app-riga" id="c18-serie"><span>Serie 1 · 3 × +70 kg</span><span class="app-spunta fatta"></span></div>
+          <div class="app-riga"><span>Serie 2 · 3 × +70 kg</span><span class="app-spunta"></span></div>
+          <div class="app-bottone">Conferma serie</div>
+        </div>
+      </div>
+      <div class="annotazione sinistra" data-mira="c18-nota">Nota<br>in evidenza<span class="filo"></span><span class="punto"></span></div>
+      <div class="annotazione destra" data-mira="c18-serie"><span class="punto"></span><span class="filo"></span>Serie già<br>compilate</div>
+    </div>
+  </div>
+  <p class="testo">Duplica la settimana e togli le serie. <b>La tua nota resta in evidenza sul telefono dell’atleta.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>Togliere al momento giusto è allenare.</h1>
+  <p class="testo">Lo scarico prepara il blocco che viene dopo.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+</carosello>
