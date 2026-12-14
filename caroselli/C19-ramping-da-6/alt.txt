@@ -1,0 +1,8 @@
+Cinque colonne che salgono, tutte da 6 ripetizioni: +10, +20, +27,5, +32,5 e la top a +35 kg in rame, sopra il titolo "Il ramping da 6 ripetizioni".
+Testo: "Il numero sono le ripetizioni." Ramping 6 non vuol dire 6 serie: ogni salita è da 6 ripetizioni e si sale di carico fino al peso più alto che l'atleta regge per 6.
+Scheda di esempio di Luca, trazione zavorrata: salite a +10, +20, +27,5 e +32,5 kg, tutte per 6, poi la top da 6 a +35 kg a RPE 9.
+Grafico a barre: l'RPE sale da 5 a 9 a ogni salita; la linea tratteggiata del tetto a RPE 9 segna la top del giorno, a +35 kg.
+I salti tra una salita e l'altra si accorciano: +10 kg, +7,5 kg, +5 kg e +2,5 kg vicino alla top.
+Due modi di salire: verso una singola le ripetizioni scendono e la top è da 1; nel ramping da 6 le ripetizioni sono fisse e la top è da 6.
+Telefono con l'app Talyon: trazione zavorrata, ramping 6 a RPE 9, salite da 6 confermate e la top del giorno a +35 kg per 6 a RPE 9.
+Simbolo di Talyon e il titolo "Stesse ripetizioni, carico che sale", con l'invito a seguire la pagina.
