@@ -1,0 +1,34 @@
+Talyon · reel S05 «Talyon propone, decidi tu» nello stile «card che si trasforma» (17 dicembre 2026, versione 1.9.0)
+
+composition.html  l'animazione: una pagina HTML calcolata fotogramma per fotogramma (window.render(t)), 1080×1920, 36 s.
+                  «Settimana 6 da scrivere»; la Home del coach con «Atleti da seguire» («2 proposte per la settimana 6»);
+                  «Talyon legge le settimane 4 e 5»; il pannello «Proposte per Luca» (Dip in giù, Pull-up in su,
+                  «Applica tutte (2)»); il builder con «Salva»; «Sul telefono di Luca ✓»; l'«Allenamento di oggi» di Luca;
+                  «Talyon lavora per te, non al posto tuo.»; la chiusura dei reel, 4 s prima della fine.
+                  Le didascalie spiegano come funziona, una alla volta sopra la card (tabella CAPS).
+music.py          la musica (120 BPM, si bemolle maggiore, 36 s, loop; clic, anelli, scorrimento): python3 music.py out/musica.wav
+render.py         il render di un pezzo: python3 render.py 0 1080 out/part1.mp4 (Chrome + ffmpeg, 60 fps, x264 veryfast)
+preview.py        fotogrammi di prova: python3 preview.py 10,15.6 out/prova.jpg 2 0.4
+crop.py           ritagli a misura piena: python3 crop.py 15.6 60,270,1020,1260 out/ritaglio.jpg
+fonts/            Manrope e Barlow Condensed (pacchetti @fontsource, come nell'app)
+
+Video e controlli col kit di talyon-social:
+  python3 kit/reel-card/strumenti/video.py CARTELLA USCITA 05 --copertina 15.6 --durata 36
+Tutti i controlli a posto il 17 dicembre (formato, 2.160 fotogrammi, −14,1 LUFS, picco vero −2,4 dB, giro senza
+stacchi, giunta delle due metà, testi dentro le zone sicure e dentro la card, copertina nel ritaglio 3:4).
+Il video del repository si chiama talyon-reel-proposte.mp4 (video.py lo scrive come talyon-reel05.mp4).
+
+Tempi: pillola «Settimana 6 da scrivere» 0,12–3,0; Home 3,0–6,75 (didascalia 3,4–6,6, tocco su Luca a 5,75);
+pillola «Talyon legge…» 6,75–8,25; pannello 8,25–22,75: didascalie 8,75 / 11,75 / 14,75 / 17,75 / 21,25, anelli sulle
+due settimane (9,25), su «RPE 9 invece di 8» (12,25), sulla proposta del Dip (15,25, badge «-2,5» a 15,30),
+l'elenco che scorre al Pull-up (16,25–16,75), proposta del Pull-up (17,0, badge «+2,5» a 17,05), anello su
+«2 incrementi» (18,25), clic su «Applica tutte (2)» a 21,75; builder 22,75–24,75 (anelli sui carichi 23,1 e 23,35,
+clic su «Salva» a 24,25, «Salvato alle 9:40»); pillola «Sul telefono di Luca» 24,75–25,75; telefono 25,75–29,25
+(didascalia 26,15–29,15, anelli su Dip e Pull-up 26,5 e 26,75); pillola finale 29,25–32 (seconda frase a 30,25);
+chiusura 32–36.
+
+Numeri d'esempio con la regola della 1.9.0: Luca pesa 75 kg. Dip a +40 con RPE 9 due settimane di fila (scritto 8):
+115 kg di carico totale × 2% = 2,3 kg, cioè 2 incrementi da 1,25 → +37,5. Pull-up a +30 con RPE 7: 105 × 2% = 2,1,
+2 incrementi → +32,5. A schermo sempre la zavorra, mai il carico totale.
+
+Dati d'esempio come nei reel: Marco (coach), Luca Bianchi, Teo. Nessun dato vero.
