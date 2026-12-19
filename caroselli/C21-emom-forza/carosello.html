@@ -1,0 +1,163 @@
+<carosello sfondo="verde" serie="EMOM per la forza">
+<style>
+  /* Stili solo per questo carosello */
+  .minuti { width: 100%; }
+  .minuti text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .scheda-emom .riga { font-size: 32px; }
+  .scheda-emom .valore { color: #FFFFFF; font-weight: 600; }
+  .scheda-emom .riga.tetto { border-top: 1.5px solid #D98E4A; }
+
+  .grafico { width: 100%; }
+  .grafico text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .momenti { width: 100%; gap: 16px; }
+  .momenti .card { flex-direction: row; align-items: center; gap: 28px; padding: 26px 32px; }
+  .momenti .card b { font-size: 56px; font-weight: 700; font-stretch: 82%; color: rgba(255,255,255,.4); width: 44px; }
+  .momenti .card .colonna { gap: 4px; }
+
+  .anello { width: 380px; height: 380px; margin: 0 auto; }
+  .anello text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-timer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px; border-radius: 16px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .app-timer small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); }
+  .app-timer strong { font-size: 46px; font-weight: 700; font-stretch: 85%; line-height: 1; }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <svg class="minuti" viewBox="0 0 888 300" aria-hidden="true">
+    <line x1="30" y1="190" x2="858" y2="190" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+    <g font-size="26" font-weight="600" text-anchor="middle" fill-opacity=".7">
+      <text x="72" y="250">1</text><text x="154" y="250">2</text><text x="236" y="250">3</text><text x="318" y="250">4</text><text x="400" y="250">5</text>
+      <text x="482" y="250">6</text><text x="564" y="250">7</text><text x="646" y="250">8</text><text x="728" y="250">9</text><text x="810" y="250">10</text>
+    </g>
+    <g fill="rgba(255,255,255,.22)">
+      <rect x="47" y="110" width="50" height="80" rx="10"/><rect x="129" y="110" width="50" height="80" rx="10"/><rect x="211" y="110" width="50" height="80" rx="10"/><rect x="293" y="110" width="50" height="80" rx="10"/><rect x="375" y="110" width="50" height="80" rx="10"/>
+      <rect x="457" y="110" width="50" height="80" rx="10"/><rect x="539" y="110" width="50" height="80" rx="10"/><rect x="621" y="110" width="50" height="80" rx="10"/><rect x="703" y="110" width="50" height="80" rx="10"/>
+    </g>
+    <rect x="785" y="110" width="50" height="80" rx="10" fill="rgba(217,142,74,.5)" stroke="#D98E4A" stroke-width="2"/>
+    <text x="444" y="70" text-anchor="middle" font-size="32" font-weight="700">10 minuti · 2 ripetizioni ogni minuto</text>
+  </svg>
+  <p class="etichetta">Streetlifting</p>
+  <h1>EMOM per la forza.</h1>
+  <p class="sottotitolo">Poche ripetizioni ogni minuto, tutte pulite.</p>
+</section>
+
+<!-- 02 · Cosa vuol dire -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Cosa vuol dire</p>
+  <h1>Ogni minuto, una serie corta.</h1>
+  <div class="linea"></div>
+  <p class="testo">EMOM è «every minute on the minute»: a ogni minuto parte una serie, il resto è recupero. <b>Per la forza, da 1 a 3 ripetizioni.</b></p>
+</section>
+
+<!-- 03 · Come si scrive -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Come si scrive</p>
+  <h1>Minuti, ripetizioni, carico.</h1>
+  <div class="visual">
+    <div class="pannello scheda-emom">
+      <div class="intestazione"><span>Luca · Dip zavorrato</span><small>Esempio</small></div>
+      <div class="riga"><span>Minuti</span><span class="valore">10</span></div>
+      <div class="riga"><span>Ripetizioni a ogni minuto</span><span class="valore">2</span></div>
+      <div class="riga"><span>Carico</span><span class="valore">+55 kg</span></div>
+      <div class="riga tetto"><span>Tetto</span><span class="valore">RPE 7</span></div>
+    </div>
+  </div>
+  <p class="testo">Venti ripetizioni pesanti in dieci minuti. <b>Nessuna serie va vicino al cedimento.</b></p>
+</section>
+
+<!-- 04 · Il carico -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Il carico giusto</p>
+  <h1>Deve reggere fino all’ultimo minuto.</h1>
+  <div class="visual">
+    <svg class="grafico" viewBox="0 0 888 400" aria-hidden="true">
+      <line x1="40" y1="330" x2="888" y2="330" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <line x1="40" y1="110" x2="888" y2="110" stroke="#D98E4A" stroke-width="2" stroke-dasharray="10 8"/>
+      <text x="40" y="92" font-size="26" font-weight="600">tetto: RPE 7</text>
+      <polyline points="80,190 165,180 250,175 335,165 420,160 505,150 590,140 675,130 760,120 845,112" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linejoin="round"/>
+      <g fill="#FFFFFF">
+        <circle cx="80" cy="190" r="9"/><circle cx="165" cy="180" r="9"/><circle cx="250" cy="175" r="9"/><circle cx="335" cy="165" r="9"/><circle cx="420" cy="160" r="9"/>
+        <circle cx="505" cy="150" r="9"/><circle cx="590" cy="140" r="9"/><circle cx="675" cy="130" r="9"/><circle cx="760" cy="120" r="9"/>
+      </g>
+      <circle cx="845" cy="112" r="11" fill="#D98E4A"/>
+      <g font-size="26" text-anchor="middle" fill-opacity=".7">
+        <text x="80" y="372">1</text><text x="165" y="372">2</text><text x="250" y="372">3</text><text x="335" y="372">4</text><text x="420" y="372">5</text>
+        <text x="505" y="372">6</text><text x="590" y="372">7</text><text x="675" y="372">8</text><text x="760" y="372">9</text><text x="845" y="372">10</text>
+      </g>
+    </svg>
+  </div>
+  <p class="testo">La fatica sale piano, minuto dopo minuto. <b>Se al minuto 5 sei già al tetto, il carico è troppo.</b></p>
+</section>
+
+<!-- 05 · Quando usarlo -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Quando usarlo</p>
+  <h1>Tre momenti in cui funziona.</h1>
+  <div class="visual">
+    <div class="pila momenti">
+      <div class="card"><b>1</b><div class="colonna"><span class="nome">Tecnica sotto carico</span><span class="dettaglio">ogni ripetizione parte da fresca</span></div></div>
+      <div class="card"><b>2</b><div class="colonna"><span class="nome">Volume pesante</span><span class="dettaglio">tante ripetizioni, poca fatica</span></div></div>
+      <div class="card"><b>3</b><div class="colonna"><span class="nome">Muscle-up zavorrato</span><span class="dettaglio">una ripetizione al minuto, tutte uguali</span></div></div>
+    </div>
+  </div>
+  <p class="testo">Serie corte e recupero fisso. <b>La qualità resta alta dalla prima all’ultima.</b></p>
+</section>
+
+<!-- 06 · Il recupero -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Il recupero</p>
+  <h1>Recuperi quello che avanza.</h1>
+  <div class="visual">
+    <svg class="anello" viewBox="0 0 380 380" aria-hidden="true">
+      <circle cx="190" cy="190" r="150" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="34"/>
+      <circle cx="190" cy="190" r="150" fill="none" stroke="#D98E4A" stroke-width="34" stroke-dasharray="157 943" transform="rotate(-90 190 190)"/>
+      <text x="190" y="170" text-anchor="middle" font-size="84" font-weight="700">50 s</text>
+      <text x="190" y="215" text-anchor="middle" font-size="28" font-weight="600" fill-opacity=".75">di recupero</text>
+      <text x="190" y="262" text-anchor="middle" font-size="28" font-weight="700">+ 10 s di serie</text>
+    </svg>
+  </div>
+  <p class="testo">Una doppia dura circa 10 secondi: il resto del minuto è recupero. <b>Più ripetizioni metti, meno ne resta.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Il segnale a ogni minuto.</h1>
+  <div class="visual">
+    <div class="ancora">
+      <div class="telefono" data-tema="talyon">
+        <div class="schermo">
+          <div class="app-barra"><span class="app-logo"><svg viewBox="0 0 120 120"><use href="#mark"></use></svg></span>Talyon</div>
+          <div class="app-card"><div class="titolo">Dip zavorrato</div><div class="dettaglio">EMOM 10 min · 2 × +55 kg</div></div>
+          <div class="app-timer" id="c21-timer"><small>Minuto 4 di 10</small><strong>0:42</strong></div>
+          <div class="app-riga" id="c21-serie"><span>Minuto 3 · 2 × +55 kg</span><span class="app-spunta fatta"></span></div>
+          <div class="app-riga"><span>Minuto 4 · 2 × +55 kg</span><span class="app-spunta"></span></div>
+          <div class="app-bottone">Conferma serie</div>
+        </div>
+      </div>
+      <div class="annotazione sinistra" data-mira="c21-timer">Segnale a<br>ogni minuto<span class="filo"></span><span class="punto"></span></div>
+      <div class="annotazione destra" data-mira="c21-serie"><span class="punto"></span><span class="filo"></span>Serie già<br>compilate</div>
+    </div>
+  </div>
+  <p class="testo">Scrivi l’EMOM in scheda. <b>L’atleta sente il segnale a ogni minuto e pensa solo alla serie.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>Ogni minuto, poche ripetizioni pulite.</h1>
+  <p class="testo">La forza si costruisce anche lontano dal limite.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+</carosello>
