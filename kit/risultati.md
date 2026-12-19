@@ -17,3 +17,9 @@ Il giro del sabato aggiunge una riga per ogni post uscito da almeno 3 giorni e n
 | sab 5 dic 2026 16:40 | reel | S2 | Una card che si trasforma | 95 | 108 | 0 | 0 | — | 4,7 | 74,4 | 12 dic 2026 |
 | lun 7 dic 2026 14:06 | carosello | 14 | Calisthenics: programmare le tenute | 47 | 105 | 1 | 0 | 0 | — | — | 12 dic 2026 |
 | mer 9 dic 2026 14:06 | reel | 3 | Domenica sera, venti schede | 76 | 104 | 0 | 1 | — | 4,6 | 87,3 | 12 dic 2026 |
+| gio 10 dic 2026 09:04 | reel | S3 | Lista d'attesa aperta | 535 | 842 | 0 | 3 | — | 4,4 | 78,9 | 19 dic 2026 |
+| ven 11 dic 2026 14:08 | carosello | 16 | Verso il qualifier: le ultime 12 settimane | 71 | 150 | 0 | 0 | 0 | — | — | 19 dic 2026 |
+| sab 12 dic 2026 09:02 | reel | S4 | Calcolatore del massimale | 235 | 319 | 1 | 0 | — | 5,7 | 73,7 | 19 dic 2026 |
+| lun 14 dic 2026 11:43 | carosello | 19 | Il ramping da N ripetizioni | 44 | 117 | 0 | 0 | 0 | — | — | 19 dic 2026 |
+| lun 14 dic 2026 19:25 | reel | — | (reel non in `reel/temi.md`, id 18115518176525004) | 117 | 161 | 0 | 0 | — | 4,6 | 84,9 | 19 dic 2026 |
+| mer 16 dic 2026 10:02 | reel | 4 | Palestra senza campo | 95 | 134 | 0 | 1 | — | 3,0 | 86,9 | 19 dic 2026 |
