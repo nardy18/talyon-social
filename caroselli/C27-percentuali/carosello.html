@@ -1,0 +1,175 @@
+<carosello sfondo="verde" serie="% del massimale">
+<style>
+  /* Stili solo per questo carosello */
+  .grafico, .minuti { width: 100%; }
+  .grafico text, .minuti text, .anello text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+  .anello { width: 380px; height: 380px; margin: 0 auto; }
+
+  .pan .riga { font-size: 32px; }
+  .pan .valore { color: #FFFFFF; font-weight: 600; }
+  .pan .riga.evid { border-top: 1.5px solid #D98E4A; }
+  .pan .piccolo { font-size: 24px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.62); }
+
+  .passi { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .passi .passo { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 24px; padding: 18px 30px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .passi .passo .k { font-size: 36px; font-weight: 700; font-stretch: 85%; }
+  .passi .passo .v { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 1.25; }
+  .passi .passo.qui { border-color: rgba(217,142,74,.8); }
+
+  .confronto { align-items: stretch; }
+  .confronto .card { flex: 1; gap: 16px; padding: 36px 32px; }
+  .confronto .quando { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .confronto .conto { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.8); line-height: 1.25; }
+  .confronto .freccia { width: 40px; height: 1.5px; background: #D98E4A; margin: 4px 0; }
+  .confronto .nome { font-size: 52px; }
+  .confronto .dettaglio { font-size: 28px; }
+  .confronto .card.giusta { border-color: rgba(217,142,74,.85); }
+
+  .momenti { width: 100%; gap: 16px; }
+  .momenti .card { flex-direction: row; align-items: center; gap: 28px; padding: 26px 32px; }
+  .momenti .card b { font-size: 56px; font-weight: 700; font-stretch: 82%; color: rgba(255,255,255,.4); width: 44px; flex-shrink: 0; }
+  .momenti .card .colonna { gap: 4px; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-timer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px; border-radius: 16px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .app-timer small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); }
+  .app-timer strong { font-size: 46px; font-weight: 700; font-stretch: 85%; line-height: 1; }
+  .app-nota { background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .app-nota small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); margin-bottom: 4px; }
+  .app-sez { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); padding-top: 4px; }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+
+  .pannello.app-coach { gap: 0; }
+  .app-coach .riga { font-size: 30px; }
+  .app-coach .valore { color: #FFFFFF; font-weight: 600; font-size: 30px; }
+  .app-coach .bottone { align-self: flex-start; margin-top: 18px; padding: 12px 28px; border-radius: 12px; background: #FFFFFF; color: #1F2225; font-size: 26px; font-weight: 700; }
+  .chips { justify-content: center; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <svg class="minuti" viewBox="0 0 888 320" aria-hidden="true">
+    <line x1="20" y1="280" x2="868" y2="280" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+    <rect x="60"  y="150" width="200" height="130" rx="12" fill="rgba(255,255,255,.14)"/>
+    <rect x="344" y="115" width="200" height="165" rx="12" fill="rgba(255,255,255,.2)"/>
+    <rect x="628" y="80"  width="200" height="200" rx="12" fill="rgba(217,142,74,.5)" stroke="#D98E4A" stroke-width="2"/>
+    <text x="160" y="130" text-anchor="middle" font-size="32" font-weight="700">70%</text>
+    <text x="444" y="95"  text-anchor="middle" font-size="32" font-weight="700">80%</text>
+    <text x="728" y="60"  text-anchor="middle" font-size="34" font-weight="700">90%</text>
+    <text x="160" y="225" text-anchor="middle" font-size="30" font-weight="600" fill-opacity=".85">120 kg</text>
+    <text x="444" y="205" text-anchor="middle" font-size="30" font-weight="600" fill-opacity=".85">135 kg</text>
+    <text x="728" y="190" text-anchor="middle" font-size="30" font-weight="600">152,5 kg</text>
+  </svg>
+  <p class="etichetta">Streetlifting</p>
+  <h1>Lavorare a % del massimale.</h1>
+  <p class="sottotitolo">Il carico si calcola dal massimale, non a occhio.</p>
+</section>
+
+<!-- 02 · Il punto di partenza -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Il punto di partenza</p>
+  <h1>La percentuale lega il carico al massimale.</h1>
+  <div class="linea"></div>
+  <p class="testo">L’80% di uno squat da 170 kg è 136 kg. <b>Quando il massimale cresce, i carichi crescono con lui.</b></p>
+</section>
+
+<!-- 03 · Le zone -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Le zone</p>
+  <h1>Ogni zona, il suo lavoro.</h1>
+  <div class="visual">
+    <div class="passi">
+      <div class="passo"><span class="k">60–70%</span><span class="v">volume e tecnica · 6–10 ripetizioni</span></div>
+      <div class="passo"><span class="k">75–85%</span><span class="v">forza · 3–6 ripetizioni</span></div>
+      <div class="passo qui"><span class="k">85–95%</span><span class="v">forza massima · 1–3 ripetizioni</span></div>
+    </div>
+  </div>
+  <p class="testo">Più alta la percentuale, meno ripetizioni. <b>Sono indicazioni, non regole: ogni atleta è diverso.</b></p>
+</section>
+
+<!-- 04 · Dal massimale ai carichi -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Come si scrive</p>
+  <h1>Dal massimale ai carichi.</h1>
+  <div class="visual">
+    <div class="pannello pan">
+      <div class="intestazione"><span>Luca · Squat</span><small>Massimale 170 kg</small></div>
+      <div class="riga"><span>5 × 5 al 75%</span><span class="valore">127,5 kg</span></div>
+      <div class="riga"><span>3 × 3 all’85%</span><span class="valore">145 kg</span></div>
+      <div class="riga evid"><span>Top single al 90%</span><span class="valore">152,5 kg</span></div>
+    </div>
+  </div>
+  <p class="testo">Si arrotonda ai dischi che hai in palestra. <b>Così i carichi salgono insieme al massimale.</b></p>
+</section>
+
+<!-- 05 · In zavorra -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In zavorra</p>
+  <h1>Alla sbarra conta anche il corpo.</h1>
+  <div class="visual">
+    <div class="fila confronto">
+      <div class="card"><span class="quando">Massimale totale</span><span class="conto">80 kg di Luca + 65 in cintura</span><span class="freccia"></span><span class="nome">145 kg</span></div>
+      <div class="card giusta"><span class="quando">L’80%</span><span class="conto">116 kg − 80 di peso corporeo</span><span class="freccia"></span><span class="nome">+36 kg</span></div>
+    </div>
+  </div>
+  <p class="testo">Nella trazione zavorrata la percentuale si calcola su corpo più zavorra. <b>Poi togli il peso del giorno.</b></p>
+</section>
+
+<!-- 06 · Il limite -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Il limite</p>
+  <h1>La percentuale non sa com’è la giornata.</h1>
+  <div class="visual">
+    <svg class="grafico" viewBox="0 0 888 380" aria-hidden="true">
+      <line x1="0" y1="320" x2="888" y2="320" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <rect x="140" y="110" width="220" height="210" rx="14" fill="rgba(255,255,255,.2)"/>
+      <rect x="528" y="110" width="220" height="210" rx="14" fill="rgba(217,142,74,.5)"/>
+      <text x="250" y="90" text-anchor="middle" font-size="30" font-weight="600" fill-opacity=".85">145 kg · 85%</text>
+      <text x="638" y="90" text-anchor="middle" font-size="30" font-weight="600" fill-opacity=".85">145 kg · 85%</text>
+      <text x="250" y="230" text-anchor="middle" font-size="48" font-weight="700">RPE 7</text>
+      <text x="638" y="230" text-anchor="middle" font-size="48" font-weight="700">RPE 9</text>
+      <text x="250" y="362" text-anchor="middle" font-size="26" fill-opacity=".75">giornata buona</text>
+      <text x="638" y="362" text-anchor="middle" font-size="26" fill-opacity=".9">giornata storta</text>
+    </svg>
+  </div>
+  <p class="testo">Stesso carico, due giornate diverse. <b>La percentuale dà il carico, l’RPE lo corregge.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Percentuale e RPE nella stessa riga.</h1>
+  <div class="visual">
+    <div class="ancora">
+      <div class="telefono" data-tema="talyon">
+        <div class="schermo">
+          <div class="app-barra"><span class="app-logo"><svg viewBox="0 0 120 120"><use href="#mark"></use></svg></span>Talyon</div>
+          <div class="app-card" id="c27-perc"><div class="titolo">Squat</div><div class="dettaglio">3 × 3 · 85% 1RM · RPE 8</div></div>
+          <div class="app-riga" id="c27-serie"><span>Serie 1 · 3 × 145 kg</span><span class="app-spunta fatta"></span></div>
+          <div class="app-riga"><span>Serie 2 · 3 × 145 kg</span><span class="app-spunta"></span></div>
+          <div class="app-riga"><span>Serie 3 · 3 × 145 kg</span><span class="app-spunta"></span></div>
+          <div class="app-bottone">Conferma serie</div>
+        </div>
+      </div>
+      <div class="annotazione sinistra" data-mira="c27-perc">% 1RM<br>e RPE<span class="filo"></span><span class="punto"></span></div>
+      <div class="annotazione destra" data-mira="c27-serie"><span class="punto"></span><span class="filo"></span>Serie già<br>compilate</div>
+    </div>
+  </div>
+  <p class="testo">Scrivi la percentuale nel builder come in palestra. <b>L’atleta trova la scheda pronta, serie per serie.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>Il massimale decide, la giornata corregge.</h1>
+  <p class="testo">Percentuale e RPE, insieme nella stessa scheda.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+
+</carosello>

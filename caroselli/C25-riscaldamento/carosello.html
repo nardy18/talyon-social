@@ -1,0 +1,170 @@
+<carosello sfondo="verde" serie="Riscaldamento">
+<style>
+  /* Stili solo per questo carosello */
+  .grafico, .minuti { width: 100%; }
+  .grafico text, .minuti text, .anello text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+  .anello { width: 380px; height: 380px; margin: 0 auto; }
+
+  .pan .riga { font-size: 32px; }
+  .pan .valore { color: #FFFFFF; font-weight: 600; }
+  .pan .riga.evid { border-top: 1.5px solid #D98E4A; }
+  .pan .piccolo { font-size: 24px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.62); }
+
+  .passi { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .passi .passo { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 24px; padding: 18px 30px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .passi .passo .k { font-size: 36px; font-weight: 700; font-stretch: 85%; }
+  .passi .passo .v { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 1.25; }
+  .passi .passo.qui { border-color: rgba(217,142,74,.8); }
+
+  .confronto { align-items: stretch; }
+  .confronto .card { flex: 1; gap: 16px; padding: 36px 32px; }
+  .confronto .quando { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .confronto .conto { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.8); line-height: 1.25; }
+  .confronto .freccia { width: 40px; height: 1.5px; background: #D98E4A; margin: 4px 0; }
+  .confronto .nome { font-size: 52px; }
+  .confronto .dettaglio { font-size: 28px; }
+  .confronto .card.giusta { border-color: rgba(217,142,74,.85); }
+
+  .momenti { width: 100%; gap: 16px; }
+  .momenti .card { flex-direction: row; align-items: center; gap: 28px; padding: 26px 32px; }
+  .momenti .card b { font-size: 56px; font-weight: 700; font-stretch: 82%; color: rgba(255,255,255,.4); width: 44px; flex-shrink: 0; }
+  .momenti .card .colonna { gap: 4px; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-timer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px; border-radius: 16px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .app-timer small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); }
+  .app-timer strong { font-size: 46px; font-weight: 700; font-stretch: 85%; line-height: 1; }
+  .app-nota { background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .app-nota small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); margin-bottom: 4px; }
+  .app-sez { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); padding-top: 4px; }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+
+  .pannello.app-coach { gap: 0; }
+  .app-coach .riga { font-size: 30px; }
+  .app-coach .valore { color: #FFFFFF; font-weight: 600; font-size: 30px; }
+  .app-coach .bottone { align-self: flex-start; margin-top: 18px; padding: 12px 28px; border-radius: 12px; background: #FFFFFF; color: #1F2225; font-size: 26px; font-weight: 700; }
+  .chips { justify-content: center; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <svg class="minuti" viewBox="0 0 888 300" aria-hidden="true">
+    <rect x="40"  y="200" width="180" height="60"  rx="12" fill="rgba(255,255,255,.12)"/>
+    <rect x="250" y="160" width="180" height="100" rx="12" fill="rgba(255,255,255,.16)"/>
+    <rect x="460" y="115" width="180" height="145" rx="12" fill="rgba(255,255,255,.2)"/>
+    <rect x="670" y="65"  width="180" height="195" rx="12" fill="rgba(217,142,74,.5)" stroke="#D98E4A" stroke-width="2"/>
+    <text x="130" y="185" text-anchor="middle" font-size="26" font-weight="600">generale</text>
+    <text x="340" y="145" text-anchor="middle" font-size="26" font-weight="600">specifico</text>
+    <text x="550" y="100" text-anchor="middle" font-size="26" font-weight="600">salite</text>
+    <text x="760" y="50"  text-anchor="middle" font-size="28" font-weight="700">lavoro</text>
+  </svg>
+  <p class="etichetta">Streetlifting</p>
+  <h1>Il riscaldamento prima della zavorra.</h1>
+  <p class="sottotitolo">I minuti che preparano la prima serie pesante.</p>
+</section>
+
+<!-- 02 · Il punto di partenza -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Il punto di partenza</p>
+  <h1>Il riscaldamento fa parte della scheda.</h1>
+  <div class="linea"></div>
+  <p class="testo">Se non è scritto, ognuno fa il suo. <b>Scritto in scheda, è uguale ogni volta e si può migliorare.</b></p>
+</section>
+
+<!-- 03 · Le tre parti -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Le tre parti</p>
+  <h1>Dal generale alla zavorra.</h1>
+  <div class="visual">
+    <div class="pila momenti">
+      <div class="card"><b>1</b><div class="colonna"><span class="nome">Generale</span><span class="dettaglio">mobilità di spalle, scapole, anche</span></div></div>
+      <div class="card"><b>2</b><div class="colonna"><span class="nome">Specifico</span><span class="dettaglio">l’alzata del giorno, a corpo libero</span></div></div>
+      <div class="card"><b>3</b><div class="colonna"><span class="nome">Salite</span><span class="dettaglio">zavorra che sale verso il lavoro</span></div></div>
+    </div>
+  </div>
+  <p class="testo">Prima il corpo, poi il movimento, poi il carico. <b>Ogni parte prepara quella dopo.</b></p>
+</section>
+
+<!-- 04 · Un esempio -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Un esempio</p>
+  <h1>Prima di una trazione pesante.</h1>
+  <div class="visual">
+    <div class="pannello pan">
+      <div class="intestazione"><span>Luca · Trazione zavorrata</span><small>Riscaldamento</small></div>
+      <div class="riga"><span>Scapular pull-up</span><span class="valore">2 × 8</span></div>
+      <div class="riga"><span>Trazione a corpo libero</span><span class="valore">2 × 5</span></div>
+      <div class="riga"><span>Salite</span><span class="valore">+15 × 3 · +30 × 2</span></div>
+      <div class="riga evid"><span>Lavoro</span><span class="valore">4 × 3 · +45 kg</span></div>
+    </div>
+  </div>
+  <p class="testo">Poche ripetizioni, mai fatica. <b>Il riscaldamento non deve togliere niente al lavoro.</b></p>
+</section>
+
+<!-- 05 · Quanto dura -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Quanto dura</p>
+  <h1>Abbastanza, non troppo.</h1>
+  <div class="visual">
+    <svg class="anello" viewBox="0 0 380 380" aria-hidden="true">
+      <circle cx="190" cy="190" r="150" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="34"/>
+      <circle cx="190" cy="190" r="150" fill="none" stroke="#D98E4A" stroke-width="34" stroke-dasharray="236 707" transform="rotate(-90 190 190)"/>
+      <text x="190" y="190" text-anchor="middle" font-size="76" font-weight="700">10–15</text>
+      <text x="190" y="240" text-anchor="middle" font-size="28" font-weight="600" fill-opacity=".75">minuti</text>
+    </svg>
+  </div>
+  <p class="testo">Più è pesante il lavoro, più salite servono. <b>Ma il riscaldamento non diventa un allenamento.</b></p>
+</section>
+
+<!-- 06 · Per alzata -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Per alzata</p>
+  <h1>Ogni alzata, il suo riscaldamento.</h1>
+  <div class="visual">
+    <div class="passi">
+      <div class="passo"><span class="k">Dip</span><span class="v">spalle e petto, dip a corpo libero</span></div>
+      <div class="passo"><span class="k">Squat</span><span class="v">anche e caviglie, squat a corpo libero</span></div>
+      <div class="passo"><span class="k">Muscle-up</span><span class="v">polsi e transizione, con l’elastico</span></div>
+    </div>
+  </div>
+  <p class="testo">La parte specifica cambia con l’esercizio. <b>Quella generale può restare uguale tutto il blocco.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Il riscaldamento, prima del lavoro.</h1>
+  <div class="visual">
+    <div class="ancora">
+      <div class="telefono" data-tema="talyon">
+        <div class="schermo">
+          <div class="app-barra"><span class="app-logo"><svg viewBox="0 0 120 120"><use href="#mark"></use></svg></span>Talyon</div>
+          <div class="app-sez" id="c25-ris">Riscaldamento</div>
+          <div class="app-riga"><span>Scapular pull-up · 2 × 8</span><span class="app-spunta fatta"></span></div>
+          <div class="app-riga"><span>Trazione · 2 × 5</span><span class="app-spunta fatta"></span></div>
+          <div class="app-card" id="c25-lav"><div class="titolo">Trazione zavorrata</div><div class="dettaglio">4 × 3 · +45 kg · RPE 8</div></div>
+          <div class="app-bottone">Conferma serie</div>
+        </div>
+      </div>
+      <div class="annotazione sinistra" data-mira="c25-ris">Il riscaldamento<br>in scheda<span class="filo"></span><span class="punto"></span></div>
+      <div class="annotazione destra" data-mira="c25-lav"><span class="punto"></span><span class="filo"></span>Poi il<br>lavoro</div>
+    </div>
+  </div>
+  <p class="testo">Scrivi il riscaldamento nel builder. <b>L’atleta lo trova prima delle serie di lavoro.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>La prima serie pesante si prepara prima.</h1>
+  <p class="testo">Dieci minuti scritti valgono più di dieci minuti a caso.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+
+</carosello>

@@ -1,0 +1,174 @@
+<carosello sfondo="verde" serie="Il fermo">
+<style>
+  /* Stili solo per questo carosello */
+  .grafico, .minuti { width: 100%; }
+  .grafico text, .minuti text, .anello text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+  .anello { width: 380px; height: 380px; margin: 0 auto; }
+
+  .pan .riga { font-size: 32px; }
+  .pan .valore { color: #FFFFFF; font-weight: 600; }
+  .pan .riga.evid { border-top: 1.5px solid #D98E4A; }
+  .pan .piccolo { font-size: 24px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.62); }
+
+  .passi { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .passi .passo { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 24px; padding: 18px 30px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .passi .passo .k { font-size: 36px; font-weight: 700; font-stretch: 85%; }
+  .passi .passo .v { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 1.25; }
+  .passi .passo.qui { border-color: rgba(217,142,74,.8); }
+
+  .confronto { align-items: stretch; }
+  .confronto .card { flex: 1; gap: 16px; padding: 36px 32px; }
+  .confronto .quando { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .confronto .conto { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.8); line-height: 1.25; }
+  .confronto .freccia { width: 40px; height: 1.5px; background: #D98E4A; margin: 4px 0; }
+  .confronto .nome { font-size: 52px; }
+  .confronto .dettaglio { font-size: 28px; }
+  .confronto .card.giusta { border-color: rgba(217,142,74,.85); }
+
+  .momenti { width: 100%; gap: 16px; }
+  .momenti .card { flex-direction: row; align-items: center; gap: 28px; padding: 26px 32px; }
+  .momenti .card b { font-size: 56px; font-weight: 700; font-stretch: 82%; color: rgba(255,255,255,.4); width: 44px; flex-shrink: 0; }
+  .momenti .card .colonna { gap: 4px; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-timer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px; border-radius: 16px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .app-timer small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); }
+  .app-timer strong { font-size: 46px; font-weight: 700; font-stretch: 85%; line-height: 1; }
+  .app-nota { background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .app-nota small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); margin-bottom: 4px; }
+  .app-sez { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); padding-top: 4px; }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+
+  .pannello.app-coach { gap: 0; }
+  .app-coach .riga { font-size: 30px; }
+  .app-coach .valore { color: #FFFFFF; font-weight: 600; font-size: 30px; }
+  .app-coach .bottone { align-self: flex-start; margin-top: 18px; padding: 12px 28px; border-radius: 12px; background: #FFFFFF; color: #1F2225; font-size: 26px; font-weight: 700; }
+  .chips { justify-content: center; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <svg class="minuti" viewBox="0 0 888 300" aria-hidden="true">
+    <polyline points="60,60 330,230" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>
+    <polyline points="560,230 828,60" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="330" y1="230" x2="560" y2="230" stroke="#D98E4A" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="330" cy="230" r="12" fill="#D98E4A"/><circle cx="560" cy="230" r="12" fill="#D98E4A"/>
+    <text x="445" y="200" text-anchor="middle" font-size="40" font-weight="700">fermo 2″</text>
+    <text x="150" y="190" text-anchor="middle" font-size="26" font-weight="600" fill-opacity=".75">discesa</text>
+    <text x="740" y="190" text-anchor="middle" font-size="26" font-weight="600" fill-opacity=".75">salita</text>
+  </svg>
+  <p class="etichetta">Streetlifting</p>
+  <h1>Il fermo: forza dove ti pianti.</h1>
+  <p class="sottotitolo">Una pausa nel punto più duro del movimento.</p>
+</section>
+
+<!-- 02 · Il punto di partenza -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Il punto di partenza</p>
+  <h1>Fermarsi è più duro che passare.</h1>
+  <div class="linea"></div>
+  <p class="testo">Nel fermo l’atleta si blocca per un tempo preciso, senza rimbalzo. <b>Toglie lo slancio e allena il punto dove si pianta.</b></p>
+</section>
+
+<!-- 03 · Dove fermarsi -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Dove fermarsi</p>
+  <h1>Il punto lo sceglie il coach.</h1>
+  <div class="visual">
+    <div class="pila momenti">
+      <div class="card"><b>1</b><div class="colonna"><span class="nome">Trazione</span><span class="dettaglio">a metà salita, o con il petto alla sbarra</span></div></div>
+      <div class="card"><b>2</b><div class="colonna"><span class="nome">Dip</span><span class="dettaglio">in basso, prima di spingere</span></div></div>
+      <div class="card"><b>3</b><div class="colonna"><span class="nome">Squat</span><span class="dettaglio">in buca, senza rimbalzo</span></div></div>
+    </div>
+  </div>
+  <p class="testo">Ci si ferma dove l’atleta rallenta nelle serie pesanti. <b>Un fermo nel punto sbagliato allena poco.</b></p>
+</section>
+
+<!-- 04 · Quanto -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Quanto dura</p>
+  <h1>Uno, due, tre secondi.</h1>
+  <div class="visual">
+    <div class="passi">
+      <div class="passo"><span class="k">1″</span><span class="v">tecnica e carichi alti</span></div>
+      <div class="passo qui"><span class="k">2″</span><span class="v">forza nel punto debole</span></div>
+      <div class="passo"><span class="k">3″</span><span class="v">più controllo, meno carico</span></div>
+    </div>
+  </div>
+  <p class="testo">Più lungo il fermo, più basso il carico. <b>Parti da 1 secondo e allunga solo se serve.</b></p>
+</section>
+
+<!-- 05 · Come si scrive -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Come si scrive</p>
+  <h1>Scrivi dove e quanto.</h1>
+  <div class="visual">
+    <div class="pannello pan">
+      <div class="intestazione"><span>Luca · Dip con fermo</span><small>Esempio</small></div>
+      <div class="riga"><span>Serie e ripetizioni</span><span class="valore">4 × 3</span></div>
+      <div class="riga evid"><span>Fermo</span><span class="valore">2″ in basso</span></div>
+      <div class="riga"><span>Carico</span><span class="valore">+50 kg</span></div>
+      <div class="riga"><span>Tetto</span><span class="valore">RPE 8</span></div>
+    </div>
+  </div>
+  <p class="testo">Durata e punto del fermo, accanto al carico. <b>Così l’atleta sa esattamente cosa fare.</b></p>
+</section>
+
+<!-- 06 · Il carico -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Il carico</p>
+  <h1>Con il fermo, meno zavorra.</h1>
+  <div class="visual">
+    <svg class="grafico" viewBox="0 0 888 400" aria-hidden="true">
+      <line x1="0" y1="330" x2="888" y2="330" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <rect x="140" y="70"  width="220" height="260" rx="14" fill="rgba(255,255,255,.2)"/>
+      <rect x="528" y="130" width="220" height="200" rx="14" fill="rgba(217,142,74,.5)"/>
+      <text x="250" y="140" text-anchor="middle" font-size="48" font-weight="700">+65</text>
+      <text x="638" y="200" text-anchor="middle" font-size="48" font-weight="700">+50</text>
+      <text x="250" y="190" text-anchor="middle" font-size="26" font-weight="600" fill-opacity=".8">kg</text>
+      <text x="638" y="250" text-anchor="middle" font-size="26" font-weight="600" fill-opacity=".8">kg</text>
+      <text x="250" y="375" text-anchor="middle" font-size="26" fill-opacity=".75">dip 4 × 3 · RPE 8</text>
+      <text x="638" y="375" text-anchor="middle" font-size="26" fill-opacity=".9">con fermo 2″ · RPE 8</text>
+    </svg>
+  </div>
+  <p class="testo">La pausa toglie lo slancio: lo stesso carico pesa di più. <b>Scala la zavorra, non la qualità della ripetizione.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Il fermo e la tua nota.</h1>
+  <div class="visual">
+    <div class="ancora">
+      <div class="telefono" data-tema="talyon">
+        <div class="schermo">
+          <div class="app-barra"><span class="app-logo"><svg viewBox="0 0 120 120"><use href="#mark"></use></svg></span>Talyon</div>
+          <div class="app-card"><div class="titolo">Dip con fermo</div><div class="dettaglio">4 × 3 · fermo 2″ · RPE 8</div></div>
+          <div class="app-nota" id="c23-nota"><small>Nota del coach</small>Fermo 2″ in basso, poi salita veloce.</div>
+          <div class="app-riga" id="c23-serie"><span>Serie 1 · 3 × +50 kg</span><span class="app-spunta fatta"></span></div>
+          <div class="app-riga"><span>Serie 2 · 3 × +50 kg</span><span class="app-spunta"></span></div>
+          <div class="app-bottone">Conferma serie</div>
+        </div>
+      </div>
+      <div class="annotazione sinistra" data-mira="c23-nota">La nota<br>in evidenza<span class="filo"></span><span class="punto"></span></div>
+      <div class="annotazione destra" data-mira="c23-serie"><span class="punto"></span><span class="filo"></span>Serie già<br>compilate</div>
+    </div>
+  </div>
+  <p class="testo">Scrivi il fermo nel builder e aggiungi una nota. <b>L’atleta la legge prima della serie.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>Dove ti pianti, lì ti fermi.</h1>
+  <p class="testo">Il fermo trasforma il punto debole in lavoro.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+
+</carosello>

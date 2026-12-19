@@ -1,0 +1,165 @@
+<carosello sfondo="grafite" serie="AMRAP">
+<style>
+  /* Stili solo per questo carosello */
+  .grafico, .minuti { width: 100%; }
+  .grafico text, .minuti text, .anello text { font-family: Saira, sans-serif; fill: #FFFFFF; }
+  .anello { width: 380px; height: 380px; margin: 0 auto; }
+
+  .pan .riga { font-size: 32px; }
+  .pan .valore { color: #FFFFFF; font-weight: 600; }
+  .pan .riga.evid { border-top: 1.5px solid #D98E4A; }
+  .pan .piccolo { font-size: 24px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.62); }
+
+  .passi { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .passi .passo { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 24px; padding: 18px 30px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .passi .passo .k { font-size: 36px; font-weight: 700; font-stretch: 85%; }
+  .passi .passo .v { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 1.25; }
+  .passi .passo.qui { border-color: rgba(217,142,74,.8); }
+
+  .confronto { align-items: stretch; }
+  .confronto .card { flex: 1; gap: 16px; padding: 36px 32px; }
+  .confronto .quando { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .confronto .conto { font-size: 30px; font-weight: 500; color: rgba(255,255,255,.8); line-height: 1.25; }
+  .confronto .freccia { width: 40px; height: 1.5px; background: #D98E4A; margin: 4px 0; }
+  .confronto .nome { font-size: 52px; }
+  .confronto .dettaglio { font-size: 28px; }
+  .confronto .card.giusta { border-color: rgba(217,142,74,.85); }
+
+  .momenti { width: 100%; gap: 16px; }
+  .momenti .card { flex-direction: row; align-items: center; gap: 28px; padding: 26px 32px; }
+  .momenti .card b { font-size: 56px; font-weight: 700; font-stretch: 82%; color: rgba(255,255,255,.4); width: 44px; flex-shrink: 0; }
+  .momenti .card .colonna { gap: 4px; }
+
+  .ancora { position: relative; }
+  .ancora .telefono { --t-larghezza: 270px; }
+  .app-timer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px; border-radius: 16px; background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); }
+  .app-timer small { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); }
+  .app-timer strong { font-size: 46px; font-weight: 700; font-stretch: 85%; line-height: 1; }
+  .app-nota { background: rgba(217,142,74,.14); border: 1px solid rgba(217,142,74,.6); border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .app-nota small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); margin-bottom: 4px; }
+  .app-sez { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-2); padding-top: 4px; }
+  .annotazione { position: absolute; width: 290px; transform: translateY(-50%); display: flex; align-items: center; font-size: 26px; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,.86); }
+  .annotazione .filo { width: 40px; height: 1.5px; background: var(--rame); flex-shrink: 0; }
+  .annotazione .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--rame); flex-shrink: 0; }
+  .annotazione.sinistra { right: calc(100% - 4px); justify-content: flex-end; text-align: right; }
+  .annotazione.sinistra .filo { margin-left: 18px; }
+  .annotazione.destra { left: calc(100% - 4px); justify-content: flex-start; }
+  .annotazione.destra .filo { margin-right: 18px; }
+
+  .pannello.app-coach { gap: 0; }
+  .app-coach .riga { font-size: 30px; }
+  .app-coach .valore { color: #FFFFFF; font-weight: 600; font-size: 30px; }
+  .app-coach .bottone { align-self: flex-start; margin-top: 18px; padding: 12px 28px; border-radius: 12px; background: #FFFFFF; color: #1F2225; font-size: 26px; font-weight: 700; }
+  .chips { justify-content: center; }
+</style>
+
+<!-- 01 · Copertina -->
+<section class="slide" data-tipo="copertina">
+  <div class="fila confronto">
+    <div class="card"><span class="quando">Trazione zavorrata</span><span class="conto">+30 kg · AMRAP</span><span class="freccia"></span><span class="nome">? ripetizioni</span></div>
+    <div class="card giusta"><span class="quando">Il risultato</span><span class="conto">tecnica pulita</span><span class="freccia"></span><span class="nome">9 ripetizioni</span></div>
+  </div>
+  <p class="etichetta">Streetlifting</p>
+  <h1>AMRAP: tutte quelle che hai.</h1>
+  <p class="sottotitolo">Una serie aperta che misura la giornata.</p>
+</section>
+
+<!-- 02 · Cosa vuol dire -->
+<section class="slide" data-tipo="testo">
+  <p class="etichetta">Cosa vuol dire</p>
+  <h1>Il numero lo decide l’atleta.</h1>
+  <div class="linea"></div>
+  <p class="testo">AMRAP è «as many reps as possible»: più ripetizioni possibili con un carico fisso. <b>Il numero che esce dice com’è la forza oggi.</b></p>
+</section>
+
+<!-- 03 · Come si scrive -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Come si scrive</p>
+  <h1>Di solito, sull’ultima serie.</h1>
+  <div class="visual">
+    <div class="pannello pan">
+      <div class="intestazione"><span>Luca · Trazione zavorrata</span><small>Esempio</small></div>
+      <div class="riga"><span>Serie 1–3</span><span class="valore">5 × +30 kg · RPE 7</span></div>
+      <div class="riga evid"><span>Serie 4</span><span class="valore">AMRAP · +30 kg</span></div>
+      <div class="riga"><span>Limite</span><span class="valore">tecnica pulita · RIR 1</span></div>
+    </div>
+  </div>
+  <p class="testo">Prima il lavoro previsto, poi l’ultima serie fino a dove regge. <b>Scrivi un limite: ci si ferma prima del cedimento.</b></p>
+</section>
+
+<!-- 04 · Leggere il numero -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Leggere il numero</p>
+  <h1>Stesso carico, più ripetizioni.</h1>
+  <div class="visual">
+    <svg class="grafico" viewBox="0 0 888 400" aria-hidden="true">
+      <line x1="0" y1="330" x2="888" y2="330" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <rect x="40"  y="150" width="160" height="180" rx="14" fill="rgba(255,255,255,.14)"/>
+      <rect x="258" y="120" width="160" height="210" rx="14" fill="rgba(255,255,255,.17)"/>
+      <rect x="476" y="120" width="160" height="210" rx="14" fill="rgba(255,255,255,.2)"/>
+      <rect x="694" y="60"  width="160" height="270" rx="14" fill="rgba(217,142,74,.5)"/>
+      <text x="120" y="210" text-anchor="middle" font-size="48" font-weight="700">6</text>
+      <text x="338" y="180" text-anchor="middle" font-size="48" font-weight="700">7</text>
+      <text x="556" y="180" text-anchor="middle" font-size="48" font-weight="700">7</text>
+      <text x="774" y="120" text-anchor="middle" font-size="48" font-weight="700">9</text>
+      <text x="120" y="372" text-anchor="middle" font-size="26" fill-opacity=".75">settimana 1</text>
+      <text x="338" y="372" text-anchor="middle" font-size="26" fill-opacity=".75">settimana 2</text>
+      <text x="556" y="372" text-anchor="middle" font-size="26" fill-opacity=".75">settimana 3</text>
+      <text x="774" y="372" text-anchor="middle" font-size="26" fill-opacity=".9">settimana 4</text>
+    </svg>
+  </div>
+  <p class="testo">Con +30 kg Luca passa da 6 a 9 ripetizioni. <b>Il numero ti dice quando è ora di alzare il carico.</b></p>
+</section>
+
+<!-- 05 · Dove non conviene -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">Dove usarlo</p>
+  <h1>Sugli esercizi semplici, sì.</h1>
+  <div class="visual">
+    <div class="pila momenti">
+      <div class="card"><b>✓</b><div class="colonna"><span class="nome">Trazione, dip, squat</span><span class="dettaglio">movimenti stabili, facili da giudicare</span></div></div>
+      <div class="card"><b>×</b><div class="colonna"><span class="nome">Muscle-up pesante</span><span class="dettaglio">la tecnica cede prima della forza</span></div></div>
+      <div class="card"><b>×</b><div class="colonna"><span class="nome">Vicino alla gara</span><span class="dettaglio">la fatica non serve, servono le singole</span></div></div>
+    </div>
+  </div>
+  <p class="testo">Quando la tecnica cede presto, l’AMRAP diventa ripetizioni brutte. <b>Usalo dove ogni ripetizione resta uguale.</b></p>
+</section>
+
+<!-- 06 · La settimana dopo -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">La settimana dopo</p>
+  <h1>Decidi prima come leggerlo.</h1>
+  <div class="visual">
+    <div class="passi">
+      <div class="passo"><span class="k">≤ 6</span><span class="v">stesso carico, si riprova</span></div>
+      <div class="passo"><span class="k">7–8</span><span class="v">+2,5 kg in cintura</span></div>
+      <div class="passo qui"><span class="k">9 o più</span><span class="v">+5 kg in cintura</span></div>
+    </div>
+  </div>
+  <p class="testo">Una regola d’esempio, scritta prima della serie. <b>Così l’AMRAP guida il carico, non l’umore del giorno.</b></p>
+</section>
+
+<!-- 07 · In Talyon -->
+<section class="slide" data-tipo="contenuto">
+  <p class="etichetta">In Talyon</p>
+  <h1>Le ripetizioni fatte, sotto gli occhi.</h1>
+  <div class="visual">
+    <div class="pannello pan app-coach">
+      <div class="intestazione"><span>Revisione · Luca · Trazione zavorrata</span></div>
+      <div class="riga"><span>Serie 1</span><span class="valore">5 × +30 kg · RPE 7</span></div>
+      <div class="riga"><span>Serie 2</span><span class="valore">5 × +30 kg · RPE 7</span></div>
+      <div class="riga"><span>Serie 3</span><span class="valore">5 × +30 kg · RPE 7,5</span></div>
+      <div class="riga evid"><span>Serie 4 · AMRAP</span><span class="valore">9 × +30 kg</span></div>
+    </div>
+  </div>
+  <p class="testo">Scrivi l’AMRAP nel builder. <b>Quante ne ha fatte lo rivedi nella revisione della sessione.</b></p>
+</section>
+
+<!-- 08 · Chiusura -->
+<section class="slide" data-tipo="chiusura">
+  <h1>Una serie aperta, un numero onesto.</h1>
+  <p class="testo">L’AMRAP ti dice com’è la forza oggi.</p>
+  <p class="invito">Seguici per non perdere l’anteprima gratuita.</p>
+</section>
+
+</carosello>
