@@ -1,0 +1,391 @@
+{
+  "video": "reel-talyon-spiegato.mp4",
+  "fps": 30,
+  "durata": 113.5,
+  "dissolvenza": 0.3,
+  "scene": [
+    {
+      "scena": "apertura",
+      "inizio": 0,
+      "fine": 4
+    },
+    {
+      "scena": "02-builder",
+      "inizio": 3.7,
+      "fine": 24.533
+    },
+    {
+      "scena": "03-appunti",
+      "inizio": 24.233,
+      "fine": 32.767
+    },
+    {
+      "scena": "04a-assegna",
+      "inizio": 32.467,
+      "fine": 35.167
+    },
+    {
+      "scena": "04b-assegnata",
+      "inizio": 34.867,
+      "fine": 37.267
+    },
+    {
+      "scena": "05-home",
+      "inizio": 36.967,
+      "fine": 41.5
+    },
+    {
+      "scena": "06-allenamento",
+      "inizio": 41.2,
+      "fine": 55.1
+    },
+    {
+      "scena": "07a-senza-rete",
+      "inizio": 54.8,
+      "fine": 58.4
+    },
+    {
+      "scena": "07b-rete",
+      "inizio": 58.1,
+      "fine": 62.7
+    },
+    {
+      "scena": "08-revisione",
+      "inizio": 62.4,
+      "fine": 67.467
+    },
+    {
+      "scena": "09-seguire",
+      "inizio": 67.167,
+      "fine": 71.367
+    },
+    {
+      "scena": "10-record",
+      "inizio": 71.067,
+      "fine": 76.3
+    },
+    {
+      "scena": "11a-lettura",
+      "inizio": 76,
+      "fine": 78.4
+    },
+    {
+      "scena": "11b-anteprima",
+      "inizio": 78.1,
+      "fine": 81.5
+    },
+    {
+      "scena": "12-proposte",
+      "inizio": 81.2,
+      "fine": 86.533
+    },
+    {
+      "scena": "13-tipi",
+      "inizio": 86.233,
+      "fine": 91.133
+    },
+    {
+      "scena": "14-mensile",
+      "inizio": 90.833,
+      "fine": 95.733
+    },
+    {
+      "scena": "15-massimali",
+      "inizio": 95.433,
+      "fine": 100.4
+    },
+    {
+      "scena": "16a-colori",
+      "inizio": 100.1,
+      "fine": 102.8
+    },
+    {
+      "scena": "16b-prima",
+      "inizio": 102.5,
+      "fine": 103.8
+    },
+    {
+      "scena": "16c-dopo",
+      "inizio": 103.5,
+      "fine": 105.9
+    },
+    {
+      "scena": "poi",
+      "inizio": 105.6,
+      "fine": 109.8
+    },
+    {
+      "scena": "chiusura",
+      "inizio": 109.5,
+      "fine": 113.5
+    }
+  ],
+  "didascalie": [
+    {
+      "testo": "Talyon spiegato in breve",
+      "sotto": "L’app per i coach di streetlifting e calisthenics",
+      "inizio": 0,
+      "fine": 4
+    },
+    {
+      "testo": "Dal PC scrivi la scheda, una riga per esercizio",
+      "inizio": 3.7,
+      "fine": 8.033
+    },
+    {
+      "testo": "Anche ramping, top single e back-off",
+      "inizio": 8.033,
+      "fine": 18.867
+    },
+    {
+      "testo": "E le note che arrivano all’atleta",
+      "inizio": 18.867,
+      "fine": 24.533
+    },
+    {
+      "testo": "Accanto alla scheda, gli appunti su Luca",
+      "sotto": "e le note che ti lascia in palestra",
+      "inizio": 24.233,
+      "fine": 32.767
+    },
+    {
+      "testo": "La assegni a Luca e scegli da quando parte",
+      "inizio": 32.467,
+      "fine": 37.267
+    },
+    {
+      "testo": "Luca apre l’app e sa cosa fare oggi",
+      "inizio": 36.967,
+      "fine": 41.5
+    },
+    {
+      "testo": "Spunta le serie: il recupero parte da solo",
+      "inizio": 41.2,
+      "fine": 45.767
+    },
+    {
+      "testo": "Se cambia carico o RPE, lo segna",
+      "inizio": 45.767,
+      "fine": 49.733
+    },
+    {
+      "testo": "E ti lascia una nota",
+      "inizio": 49.733,
+      "fine": 55.1
+    },
+    {
+      "testo": "Funziona anche senza rete",
+      "sotto": "Le serie restano sul telefono e partono da sole quando torna la rete",
+      "inizio": 54.8,
+      "fine": 62.7
+    },
+    {
+      "testo": "Tu vedi subito cosa ha cambiato, e perché",
+      "inizio": 62.4,
+      "fine": 67.467
+    },
+    {
+      "testo": "Talyon ti dice chi seguire, e perché",
+      "inizio": 67.167,
+      "fine": 71.367
+    },
+    {
+      "testo": "Luca propone un record: tu lo confermi",
+      "inizio": 71.067,
+      "fine": 76.3
+    },
+    {
+      "testo": "Schede su Fogli o Excel? Le importi",
+      "sotto": "Talyon le legge, tu controlli",
+      "inizio": 76,
+      "fine": 81.5
+    },
+    {
+      "testo": "Talyon propone i carichi della settimana dopo",
+      "sotto": "Decidi tu: Applica, Modifica o Ignora",
+      "inizio": 81.2,
+      "fine": 86.533
+    },
+    {
+      "testo": "EMOM, AMRAP, ramping, back-off, superserie, TUT",
+      "inizio": 86.233,
+      "fine": 91.133
+    },
+    {
+      "testo": "Scheda settimanale o mensile",
+      "sotto": "La mensile la scrivi una volta e scegli la data di fine",
+      "inizio": 90.833,
+      "fine": 95.733
+    },
+    {
+      "testo": "Massimali, record e skill del calisthenics",
+      "inizio": 95.433,
+      "fine": 100.4
+    },
+    {
+      "testo": "Il logo e i colori della tua palestra",
+      "inizio": 100.1,
+      "fine": 105.9
+    },
+    {
+      "testo": "E molto altro",
+      "inizio": 105.6,
+      "fine": 109.8
+    },
+    {
+      "testo": "Anteprima gratuita per coach",
+      "inizio": 109.5,
+      "fine": 113.5
+    }
+  ],
+  "gesti": [
+    {
+      "tipo": "clic",
+      "a": 5.067,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 5.1,
+      "fino": 6.333,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "clic",
+      "a": 8.633,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 8.667,
+      "fino": 10.733,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "clic",
+      "a": 15.6,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 15.633,
+      "fino": 17.167,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "clic",
+      "a": 19.867,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 19.9,
+      "fino": 22.2,
+      "scena": "02-builder"
+    },
+    {
+      "tipo": "clic",
+      "a": 25.367,
+      "scena": "03-appunti"
+    },
+    {
+      "tipo": "clic",
+      "a": 30.533,
+      "scena": "03-appunti"
+    },
+    {
+      "tipo": "clic",
+      "a": 34.767,
+      "scena": "04a-assegna"
+    },
+    {
+      "tipo": "tocco",
+      "a": 41.167,
+      "scena": "05-home"
+    },
+    {
+      "tipo": "spunta",
+      "a": 42.533,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "tocco",
+      "a": 46.1,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 46.133,
+      "fino": 46.3,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "tocco",
+      "a": 47.233,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 47.267,
+      "fino": 47.333,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "spunta",
+      "a": 48.267,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "tocco",
+      "a": 50.967,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 51,
+      "fino": 53.3,
+      "scena": "06-allenamento"
+    },
+    {
+      "tipo": "spunta",
+      "a": 55.833,
+      "scena": "07a-senza-rete"
+    },
+    {
+      "tipo": "tocco",
+      "a": 58.067,
+      "scena": "07a-senza-rete"
+    },
+    {
+      "tipo": "clic",
+      "a": 64.467,
+      "scena": "08-revisione"
+    },
+    {
+      "tipo": "clic",
+      "a": 73.267,
+      "scena": "10-record"
+    },
+    {
+      "tipo": "clic",
+      "a": 84,
+      "scena": "12-proposte"
+    },
+    {
+      "tipo": "tocco",
+      "a": 98.067,
+      "scena": "15-massimali"
+    },
+    {
+      "tipo": "clic",
+      "a": 101.333,
+      "scena": "16a-colori"
+    },
+    {
+      "tipo": "scrittura",
+      "a": 101.367,
+      "fino": 101.8,
+      "scena": "16a-colori"
+    }
+  ]
+}
