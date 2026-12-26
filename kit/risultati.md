@@ -23,3 +23,8 @@ Il giro del sabato aggiunge una riga per ogni post uscito da almeno 3 giorni e n
 | lun 14 dic 2026 11:43 | carosello | 19 | Il ramping da N ripetizioni | 44 | 117 | 0 | 0 | 0 | — | — | 19 dic 2026 |
 | lun 14 dic 2026 19:25 | reel | — | (reel non in `reel/temi.md`, id 18115518176525004) | 117 | 161 | 0 | 0 | — | 4,6 | 84,9 | 19 dic 2026 |
 | mer 16 dic 2026 10:02 | reel | 4 | Palestra senza campo | 95 | 134 | 0 | 1 | — | 3,0 | 86,9 | 19 dic 2026 |
+| ven 18 dic 2026 10:08 | carosello | 17 | Le salite fino alla top single | 70 | 159 | 0 | 0 | 0 | — | — | 26 dic 2026 |
+| sab 19 dic 2026 10:08 | reel | S5 | Talyon propone, decidi tu | 142 | 195 | 0 | 0 | — | 4,4 | 83,6 | 26 dic 2026 |
+| lun 21 dic 2026 10:10 | carosello | 18 | La settimana di scarico | 47 | 103 | 0 | 0 | 0 | — | — | 26 dic 2026 |
+| mar 22 dic 2026 10:10 | reel | S6 | Talyon spiegato in breve | 123 | 160 | 1 | 0 | — | 4,3 | 86,0 | 26 dic 2026 |
+| mer 23 dic 2026 10:06 | reel | 5 | Lunedì mattina, chi seguire | 101 | 126 | 0 | 1 | — | 3,0 | 88,9 | 26 dic 2026 |
