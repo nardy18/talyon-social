@@ -28,3 +28,7 @@ Il giro del sabato aggiunge una riga per ogni post uscito da almeno 3 giorni e n
 | lun 21 dic 2026 10:10 | carosello | 18 | La settimana di scarico | 47 | 103 | 0 | 0 | 0 | — | — | 26 dic 2026 |
 | mar 22 dic 2026 10:10 | reel | S6 | Talyon spiegato in breve | 123 | 160 | 1 | 0 | — | 4,3 | 86,0 | 26 dic 2026 |
 | mer 23 dic 2026 10:06 | reel | 5 | Lunedì mattina, chi seguire | 101 | 126 | 0 | 1 | — | 3,0 | 88,9 | 26 dic 2026 |
+| ven 25 dic 2026 10:10 | carosello | 20 | TUT: il tempo sotto tensione | 86 | 178 | 2 | 0 | 0 | — | — | 2 gen 2027 |
+| lun 28 dic 2026 10:10 | carosello | 21 | EMOM per la forza | 73 | 160 | 3 | 0 | 0 | — | — | 2 gen 2027 |
+| mar 29 dic 2026 18:31 | reel | — | (reel non in `reel/temi.md`, id 17980812564190162) | 368 | 469 | 1 | 2 | — | 4,4 | 69,0 | 2 gen 2027 |
+| mer 30 dic 2026 10:08 | reel | 6 | Più difficile, più facile | 113 | 149 | 1 | 0 | — | 3,9 | 77,7 | 2 gen 2027 |
